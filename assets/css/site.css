@@ -287,6 +287,35 @@ main{display:block;min-height:70vh;outline:none}
 .cozum-adim li{counter-increment:ca;position:relative;padding:.5em 0 .5em 2.4em;border-top:1px dashed var(--cizgi);margin:0}
 .cozum-adim li::before{content:counter(ca);position:absolute;left:0;top:.55em;width:1.65em;height:1.65em;border-radius:50%;background:var(--yuzey-2);color:var(--metin-2);font-size:.85rem;font-weight:600;display:grid;place-items:center}
 .cozum-adim li>:last-child{margin-bottom:0}
+
+/* Devre çizimi ödevi */
+.cizim-odev-kart{background:var(--yuzey);border:1px solid var(--cizgi);border-inline-start:4px solid var(--bant,var(--pcb));border-radius:10px;padding:18px 20px}
+.cizim-odev-kart.tamam{border-color:var(--basari)}
+.cizim-odev-bas{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:.4em}
+.cizim-odev-bas h3{margin:0;font-size:1.15rem}
+.cizim-odev-bas .rozet svg{width:.9em;height:.9em;vertical-align:-.1em}
+.cizim-odev-metin>:last-child{margin-bottom:.4em}
+.cizim-odev-kart h4,.odev-panel h4{margin:.9em 0 .3em;font-size:.82rem;font-weight:600;color:var(--metin-3)}
+.kosul-liste{list-style:none;padding:0;margin:0 0 .8em}
+.kosul-liste li{position:relative;margin:0;padding:.34em 0;padding-inline-start:1.9em;border-top:1px dashed var(--cizgi)}
+.kosul-liste li:first-child{border-top:0}
+.kosul-liste:not(.canli) li::before{content:"";position:absolute;inset-inline-start:.2em;top:.72em;width:.78em;height:.78em;border-radius:50%;border:2px solid var(--bant,var(--pcb));box-sizing:border-box}
+.kosul-isaret{position:absolute;inset-inline-start:0;top:.42em;width:1.3em;height:1.3em;border-radius:50%;border:2px dashed var(--cizgi-koyu);box-sizing:border-box;display:grid;place-items:center;font-size:.72rem;font-weight:700;line-height:1}
+.kosul-liste li.ok .kosul-isaret{background:var(--basari);border:2px solid var(--basari);color:#fff}
+.kosul-liste li.yok{color:var(--metin-2)}
+.kosul-liste small{color:var(--metin-3)}
+details.ipucu-kutu{margin:0 0 .9em}
+details.ipucu-kutu>summary{cursor:pointer;font-weight:600;color:var(--uyari);list-style:none;display:inline-flex;align-items:center;gap:6px}
+details.ipucu-kutu>summary::-webkit-details-marker{display:none}
+details.ipucu-kutu>summary::before{content:"";width:0;height:0;border:5px solid transparent;border-inline-start:7px solid currentColor;transition:transform .15s}
+details.ipucu-kutu[open]>summary::before{transform:rotate(90deg) translateX(2px)}
+details.ipucu-kutu>p{margin:.4em 0 0;padding:.5em .8em;border-radius:6px;background:var(--uyari-zemin)}
+.odev-panel{border-bottom:2px solid var(--altin)}
+.odev-panel.basarili{border-bottom-color:var(--basari)}
+.odev-panel h3{margin-top:0}
+.odev-panel-metin{font-size:.9rem;color:var(--metin-2)}
+.odev-panel-metin p,.odev-panel-metin ul,.odev-panel-metin ol{margin:.3em 0}
+.odev-panel .kosul-liste{font-size:.9rem}
 .sonuc-kutu{margin-top:.6em;padding:.6em .9em;border-radius:6px;background:var(--basari-zemin);color:var(--metin);font-weight:600}
 .sonuc-kutu::before{content:"Sonuç: ";color:var(--basari)}
 details.cozum{margin-top:12px;border-top:1px solid var(--cizgi);padding-top:10px}
