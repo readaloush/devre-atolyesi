@@ -1,0 +1,198 @@
+/* Devre Atölyesi: devre şemasını SVG olarak çizer (ders figürleri, ana sayfa, çizim aracı) */
+(function () {
+  'use strict';
+  const DA = window.DA;
+  const G = DA.IZGARA;
+  const f = (n) => Math.round(n * 10) / 10;
+  let sayac = 0;
+  const yaziGen = (m) => String(m).length * 6.7;
+
+  /* Parça etiketlerinin konumu: etiket yönüne göre sola, sağa, üste ya da alta yaslanır */
+  DA.etiketler = function (p, o) {
+    o = o || {};
+    const s = DA.semboller[p.t];
+    if (!s || s.etiketYok || !s.etiketYer) return [];
+    const [lx, ly] = DA.don(s.etiketYer[0], s.etiketYer[1], p.r, p.m);
+    const ax = p.x * G + lx, ay = p.y * G + ly;
+    const satir = [];
+    if (!s.tekEtiket && !o.adGizle) satir.push({ m: p.id, c: 'ad' });
+    const dv = s.deger(p);
+    if (dv && !o.degerGizle && !p.degerGizle) satir.push({ m: dv, c: 'deger' });
+    if (!satir.length) return [];
+    let anchor, ys;
+    if (Math.abs(lx) >= Math.abs(ly)) {
+      anchor = lx >= 0 ? 'start' : 'end';
+      const y0 = ay - (satir.length - 1) * 7.5 + 4.5;
+      ys = satir.map((_, i) => y0 + i * 15);
+    } else if (ly < 0) {
+      anchor = 'middle';
+      ys = satir.map((_, i) => ay - (satir.length - 1 - i) * 15);
+    } else {
+      anchor = 'middle';
+      ys = satir.map((_, i) => ay + 10 + i * 15);
+    }
+    return satir.map((sx, i) => ({ x: ax, y: ys[i], metin: sx.m, sinif: sx.c, anchor }));
+  };
+
+  DA.cizimSvg = function (devre, o) {
+    o = o || {};
+    const sonuc = o.sonuc && o.sonuc.tamam ? o.sonuc : null;
+    const ag = (sonuc && sonuc.ag) || o.ag || DA.ag(devre);
+    const id = 'sm' + (++sayac);
+    let bx1 = Infinity, by1 = Infinity, bx2 = -Infinity, by2 = -Infinity;
+    const genis = (a, b, c, d) => { if (a < bx1) bx1 = a; if (b < by1) by1 = b; if (c > bx2) bx2 = c; if (d > by2) by2 = d; };
+    const arka = [], parcalar = [], yazilar = [];
+    const dolu = [];
+
+    for (const p of devre.parcalar) {
+      const s = DA.semboller[p.t];
+      if (!s) continue;
+      const k = DA.parcaKutu(p);
+      if (p.t !== 'NOT') { genis(k[0], k[1], k[2], k[3]); dolu.push([k[0] + 2, k[1] + 2, k[2] - 2, k[3] - 2]); }
+      const don = 'translate(' + p.x * G + ',' + p.y * G + ') rotate(' + 90 * (p.r || 0) + ')' + (p.m ? ' scale(-1,1)' : '');
+      const sec = o.secili && o.secili.has(p.id);
+      const tik = o.tiklanir && o.tiklanir.indexOf(p.t) >= 0;
+      const kt = s.kutu;
+      let alan = '<rect class="parca-alan" x="' + kt[0] + '" y="' + kt[1] + '" width="' + (kt[2] - kt[0]) + '" height="' + (kt[3] - kt[1]) + '" rx="4"/>';
+      if (p.t === 'NOT') {
+        const w = Math.max(40, yaziGen(p.metin || '') + 12);
+        alan = '<rect class="parca-alan" x="' + f(-w / 2) + '" y="-12" width="' + f(w) + '" height="24" rx="4"/>';
+        genis(p.x * G - w / 2, p.y * G - 12, p.x * G + w / 2, p.y * G + 12);
+        dolu.push([p.x * G - w / 2, p.y * G - 12, p.x * G + w / 2, p.y * G + 12]);
+      }
+      const ipucu = tik && p.t === 'S' ? '<rect class="anahtar-ipucu" x="-24" y="-22" width="48" height="32" rx="6"/>' : '';
+      parcalar.push('<g class="parca' + (sec ? ' secili' : '') + (tik ? ' tiklanir' : '') + '" data-id="' + DA.esc(p.id) + '" transform="' + don + '">' + alan + ipucu + s.ciz(p) + '</g>');
+      if (s.icYazi) yazilar.push('<text class="ic" x="' + p.x * G + '" y="' + (p.y * G + 5.5) + '" text-anchor="middle">' + s.icYazi + '</text>');
+      if (s.icMetin) yazilar.push('<text class="ic" x="' + p.x * G + '" y="' + (p.y * G + 5) + '" text-anchor="middle">' + DA.esc(s.icMetin(p)) + '</text>');
+      if (p.t === 'NOT') yazilar.push('<text class="not-metin" x="' + p.x * G + '" y="' + (p.y * G + 4.5) + '" text-anchor="middle">' + DA.esc(p.metin || '') + '</text>');
+
+      if (sonuc && sonuc.parca[p.id]) {
+        const r = sonuc.parca[p.id];
+        if (p.t === 'LED' && r.I > 2e-4) {
+          const renk = (DA.ledRenk[p.renk] || DA.ledRenk.kirmizi).hex;
+          const op = Math.min(1, r.I / 0.012);
+          arka.push('<circle class="parlama" cx="' + p.x * G + '" cy="' + p.y * G + '" r="24" fill="' + renk + '" opacity="' + f(0.3 + 0.6 * op) + '" filter="url(#' + id + '-p)"/>');
+        }
+        if (p.t === 'LAMBA') {
+          const pn = DA.oku(p.p) || 1;
+          const op = Math.min(1, Math.abs(r.P) / pn);
+          if (op > 0.03) arka.push('<circle class="parlama" cx="' + p.x * G + '" cy="' + p.y * G + '" r="26" fill="#FFD54A" opacity="' + f(0.25 + 0.65 * op) + '" filter="url(#' + id + '-p)"/>');
+        }
+      }
+      for (const e of DA.etiketler(p, o)) {
+        const w = yaziGen(e.metin);
+        const x0 = e.anchor === 'start' ? e.x : e.anchor === 'end' ? e.x - w : e.x - w / 2;
+        genis(x0, e.y - 12, x0 + w, e.y + 4);
+        dolu.push([x0, e.y - 12, x0 + w, e.y + 4]);
+        yazilar.push('<text class="' + e.sinif + '" x="' + f(e.x) + '" y="' + f(e.y) + '" text-anchor="' + e.anchor + '">' + DA.esc(e.metin) + '</text>');
+      }
+    }
+
+    const kablolar = [];
+    (devre.kablolar || []).forEach((w, i) => {
+      const [x1, y1, x2, y2] = w.map((n) => n * G);
+      genis(Math.min(x1, x2), Math.min(y1, y2), Math.max(x1, x2), Math.max(y1, y2));
+      const sec = o.seciliKablo && o.seciliKablo.has(i);
+      kablolar.push('<line class="kablo' + (sec ? ' secili' : '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
+      if (o.editor) kablolar.push('<line class="kablo-isabet" data-k="' + i + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
+    });
+    const dugumler = ag.kavsak.map(([x, y]) => '<circle class="dugum" cx="' + x * G + '" cy="' + y * G + '" r="3.4"/>').join('');
+    const bosPin = o.bosGoster ? ag.bosPinler.filter((q) => q.p.t !== 'NOT').map((q) => '<circle class="pin-bos" cx="' + q.x * G + '" cy="' + q.y * G + '" r="3.2"/>').join('') : '';
+
+    /* Düğüm gerilimi etiketleri: her düğümde en uzun (tercihen yatay) kablonun ortasına */
+    if (sonuc && o.gerilimler !== false) {
+      const pinSay = new Map();
+      for (const q of ag.pinler) pinSay.set(q.n, (pinSay.get(q.n) || 0) + 1);
+      /* Besleme sembolünün düğümü zaten kendi etiketinde yazıyor: tekrar etme */
+      for (const q of ag.pinler) if (q.p.t === 'VCC') pinSay.set(q.n, 0);
+      const adaylar = new Map();
+      for (const w of ag.kablolar) {
+        const n = ag.noktaDugum.get(w[0] + ',' + w[1]);
+        if (!n || (pinSay.get(n) || 0) < 2) continue;
+        if (o.gerilimSec && o.gerilimSec.indexOf(n) < 0) continue;
+        const yatay = w[1] === w[3];
+        const L = Math.abs(w[2] - w[0]) + Math.abs(w[3] - w[1]);
+        if (!adaylar.has(n)) adaylar.set(n, []);
+        adaylar.get(n).push({ puan: L * (yatay ? 1.6 : 1), x: (w[0] + w[2]) / 2 * G, y: (w[1] + w[3]) / 2 * G, yatay });
+      }
+      /* Kablosuz, yalnızca pinleri üst üste gelen düğümler: etiketi pin noktasının yanına koy */
+      for (const q of ag.pinler) {
+        const n = q.n;
+        if (!n || (pinSay.get(n) || 0) < 2 || q.p.t === 'NOT') continue;
+        if (o.gerilimSec && o.gerilimSec.indexOf(n) < 0) continue;
+        if (adaylar.has(n) && !adaylar.get(n)[0].nokta) continue;
+        if (!adaylar.has(n)) adaylar.set(n, []);
+        adaylar.get(n).push({ puan: 0, x: q.x * G, y: q.y * G, nokta: true });
+      }
+      const cakisir = (r) => dolu.some((d) => r[0] < d[2] && r[2] > d[0] && r[1] < d[3] && r[3] > d[1]);
+      for (const [n, liste] of adaylar) {
+        liste.sort((a, b) => b.puan - a.puan);
+        const metin = DA.si(sonuc.gerilim[n], 'V', 3);
+        const w = metin.length * 6.1 + 10;
+        let sec = null;
+        for (const e of liste) {
+          const mx = e.x, my = e.y;
+          const yerler = e.nokta
+            ? [[mx + 9, my - 8.5], [mx - 9 - w, my - 8.5], [mx + 9, my - 27], [mx + 9, my + 10], [mx - 9 - w, my - 27], [mx - 9 - w, my + 10], [mx - w / 2, my - 30], [mx - w / 2, my + 13]]
+            : e.yatay
+            ? [[mx - w / 2, my - 23], [mx - w / 2, my + 6], [mx - w - 6, my - 23], [mx + 6, my - 23], [mx - w - 6, my + 6], [mx + 6, my + 6]]
+            : [[mx + 7, my - 8.5], [mx - 7 - w, my - 8.5], [mx + 7, my - 30], [mx + 7, my + 13], [mx - 7 - w, my - 30], [mx - 7 - w, my + 13]];
+          for (const a of yerler) { if (!cakisir([a[0], a[1], a[0] + w, a[1] + 17])) { sec = a; break; } }
+          if (sec) break;
+        }
+        if (!sec) { const e = liste[0]; sec = e.yatay ? [e.x - w / 2, e.y - 23] : [e.x + (e.nokta ? 9 : 7), e.y - 8.5]; }
+        const [tx, ty] = sec;
+        dolu.push([tx, ty, tx + w, ty + 17]);
+        genis(tx, ty, tx + w, ty + 17);
+        yazilar.push('<g class="gerilim-etiket"><rect x="' + f(tx) + '" y="' + f(ty) + '" width="' + f(w) + '" height="17" rx="3"/><text x="' + f(tx + w / 2) + '" y="' + f(ty + 12.5) + '" text-anchor="middle">' + metin + '</text></g>');
+      }
+    }
+
+    const pay = o.pay === undefined ? 14 : o.pay;
+    let vb;
+    if (o.izgara) vb = [0, 0, o.izgara.w * G, o.izgara.h * G];
+    else {
+      if (!isFinite(bx1)) { bx1 = 0; by1 = 0; bx2 = 200; by2 = 120; }
+      vb = [bx1 - pay, by1 - pay, bx2 - bx1 + 2 * pay, by2 - by1 + 2 * pay];
+    }
+    const olcek = o.olcek || 1;
+    let defs = '<filter id="' + id + '-p" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>';
+    let izgara = '';
+    if (o.izgara) {
+      defs += '<pattern id="' + id + '-iz" x="-10" y="-10" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="izgara-nokta" cx="10" cy="10" r="1.4"/></pattern>';
+      izgara = '<rect class="izgara-zemin" x="0" y="0" width="' + vb[2] + '" height="' + vb[3] + '" fill="url(#' + id + '-iz)"/>';
+    }
+    const boyut = o.izgara ? ' width="' + f(vb[2] * olcek) + '" height="' + f(vb[3] * olcek) + '"' : ' width="' + f(vb[2] * olcek) + '"';
+    return '<svg class="sema' + (o.sinif ? ' ' + o.sinif : '') + (o.editor ? ' editor' : '') + '" xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.map(f).join(' ') + '"' + boyut + ' role="img" aria-label="' + DA.esc(o.etiket || 'Devre şeması') + '"><defs>' + defs + '</defs>' + izgara + arka.join('') + kablolar.join('') + parcalar.join('') + dugumler + bosPin + yazilar.join('') + (o.ekstra || '') + '</svg>';
+  };
+
+  /* Dışa aktarma için CSS değişkenlerinden bağımsız stil */
+  DA.disaAktarStili = function () {
+    return '<style>.sema{color:#1B2420}.parca-cizim,.cizgi{fill:none;stroke:#1B2420;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.k3{stroke-width:3.2}.k4{stroke-width:4.2}.dolu{fill:#1B2420;stroke:#1B2420;stroke-width:1.2;stroke-linejoin:round}.kablo{stroke:#1B2420;stroke-width:2;stroke-linecap:round}.dugum{fill:#1B2420}text{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:13px;fill:#3E4B45}text.ad{fill:#1B2420;font-weight:700}text.ic{fill:#1B2420;font-size:15px;font-weight:700}.gerilim-etiket rect{fill:#FFF3C9;stroke:#C69320}.gerilim-etiket text{fill:#4A3A07;font-size:11.5px;font-weight:700}.parca-alan,.kablo-isabet,.pin-bos,.izgara-zemin,.anahtar-ipucu{display:none}</style>';
+  };
+
+  /* Bir devre tanımından (kısa yazımdan) çizilebilir devre üretir */
+  DA.devreKur = function (t) {
+    const parcalar = (t.p || t.parcalar || []).map((a) => {
+      if (!Array.isArray(a)) return Object.assign({}, a);
+      const [tip, ad, x, y, r, ozellik] = a;
+      const s = DA.semboller[tip];
+      const p = Object.assign({ t: tip, id: ad, x, y, r: r || 0, m: false }, s ? JSON.parse(JSON.stringify(s.varsayilan)) : {});
+      if (ozellik !== undefined && ozellik !== null) {
+        if (typeof ozellik === 'object') Object.assign(p, ozellik);
+        else if (tip === 'NOT') p.metin = ozellik;
+        else if (tip === 'LED') p.renk = ozellik;
+        else if (tip === 'Z') p.vz = ozellik;
+        else if (tip === 'S') p.kapali = !!ozellik;
+        else p.v = String(ozellik);
+      }
+      return p;
+    });
+    const kablolar = [];
+    for (const yol of t.w || t.kablolar || []) {
+      if (yol.length === 4 && !Array.isArray(yol[0])) { kablolar.push(yol.slice()); continue; }
+      for (let i = 0; i + 3 < yol.length; i += 2) kablolar.push([yol[i], yol[i + 1], yol[i + 2], yol[i + 3]]);
+    }
+    return { ad: t.ad || '', aciklama: t.aciklama || '', parcalar, kablolar };
+  };
+})();
