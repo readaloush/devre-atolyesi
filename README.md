@@ -1,12 +1,12 @@
 # Devre Atölyesi
 
-Elektroniği paket paket öğrenmek için Türkçe bir site. Her derste konu anlatımı, formüller, çözümlü örnekler, ödevler ve adım adım çözümleri, kısa bir test var. Öğrendiklerini hesaplayıcılarla ve tarayıcıda çalışan devre çizim aracıyla hemen deneyebilirsin.
+Elektroniği paket paket öğrenmek için Türkçe bir site. Her derste konu anlatımı, formüller, çözümlü örnekler, ödevler ve adım adım çözümleri, kısa bir test ve dersin sonunda bir devre çizimi ödevi var. Öğrendiklerini hesaplayıcılarla ve tarayıcıda çalışan devre çizim aracıyla hemen deneyebilirsin.
 
 **Siteyi aç:** https://readaloush.github.io/devre-atolyesi/
 
 ## İçindekiler
 
-**8 paket, 31 ders.** Toplam 115 formül kartı, 96 çözümlü örnek, 134 ödev (hepsinin çözümüyle) ve 95 test sorusu.
+**8 paket, 31 ders.** Toplam 115 formül kartı, 96 çözümlü örnek, 134 ödev (hepsinin çözümüyle), 95 test sorusu ve 31 devre çizimi ödevi.
 
 | Paket | Dersler |
 |---|---|
@@ -18,6 +18,8 @@ Elektroniği paket paket öğrenmek için Türkçe bir site. Her derste konu anl
 | 6. MOSFET | N-kanal ve P-kanal; N-MOSFET ile anahtarlama ve PWM; P-MOSFET ile yüksek taraf anahtar ve ters polarite koruması; BJT mi MOSFET mi |
 | 7. Op-amp | İdeal op-amp ve karşılaştırıcı; eviren, evirmeyen yükselteç ve gerilim izleyici; toplayıcı ve fark yükselteci |
 | 8. Uygulamalı devreler | Gerilim regülatörleri; 555 zamanlayıcı; mikrodenetleyici girişleri; mikrodenetleyici çıkışları ve yük sürme |
+
+**Devre çizimi ödevleri:** Her dersin sonunda, o derste öğrenilenleri kullanan bir devre kurma ödevi var. Ödev çizim aracında açılır; sen devreyi kurdukça koşullar (örneğin "LED akımı 9 ile 11 mA arası", "anahtar açıkken transistör kesimde") devre çözülerek tek tek kontrol edilir. Her ödevin açıklamalı bir örnek çözümü var.
 
 **Araçlar**
 
@@ -44,6 +46,7 @@ assets/
   js/cozucu.js        DC devre çözücü
   js/cizim.js         şemaları SVG olarak çizer
   js/devreler.js      örnek devreler
+  js/cizim-odevleri.js  derslerin devre çizimi ödevleri ve kontrolleri
   js/hesap.js         hesaplayıcılar
   js/editor.js        devre çizim aracı
   js/elemanlar.js     eleman ansiklopedisi
