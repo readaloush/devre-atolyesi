@@ -55,7 +55,7 @@
     return isFinite(x1) ? [x1, y1, x2, y2] : null;
   }
   function ornekYukle(id) {
-    const t = DA.devreler[id];
+    const t = DA.devreBul ? DA.devreBul(id) : DA.devreler[id];
     if (!t) return null;
     const d = DA.devreKur(t);
     const b = sinir(d);
@@ -71,16 +71,27 @@
       surukle: null, kaydirma: null, gecmis: [], ileri: [], sonuc: null, canli: DA.depo.al('da-editor-canli', true), gerilimler: DA.depo.al('da-editor-gerilim', true),
       izgara: { w: 56, h: 36 }, olcek: 1, gorev: null,
     };
+    const odevAnahtar = q.get('odev');
+    const odevTanim = odevAnahtar && DA.cizimOdevleri ? DA.cizimOdevleri[odevAnahtar] : null;
+    const odevDers = odevTanim ? DA.dersBul.apply(null, odevAnahtar.split('/')) : null;
+    st.odev = odevTanim ? { anahtar: odevAnahtar, tanim: odevTanim, url: odevDers ? DA.dersAdresi(odevDers.paket, odevDers.ders) : '#/paketler', dersAd: odevDers ? odevDers.ders.ad : '' } : null;
+    const ODEV_DEPO = 'da-odev-cizim';
+    const depoYaz = () => {
+      if (st.odev) { const t = DA.depo.al(ODEV_DEPO, {}) || {}; t[st.odev.anahtar] = st.devre; DA.depo.yaz(ODEV_DEPO, t); } else DA.depo.yaz('da-editor', st.devre);
+    };
     let yuklenen = null;
-    if (q.get('d')) { try { yuklenen = temizDevre(JSON.parse(b64.coz(q.get('d')))); } catch (e) { yuklenen = null; } }
+    if (st.odev) yuklenen = temizDevre((DA.depo.al(ODEV_DEPO, {}) || {})[st.odev.anahtar]) || { parcalar: [], kablolar: [] };
+    else if (q.get('d')) { try { yuklenen = temizDevre(JSON.parse(b64.coz(q.get('d')))); } catch (e) { yuklenen = null; } }
     if (!yuklenen && q.get('ornek')) yuklenen = ornekYukle(q.get('ornek'));
     if (!yuklenen) yuklenen = temizDevre(DA.depo.al('da-editor', null));
-    if (!yuklenen || (!yuklenen.parcalar.length && !yuklenen.kablolar.length)) yuklenen = ornekYukle('npn-anahtar');
+    if (!st.odev && (!yuklenen || (!yuklenen.parcalar.length && !yuklenen.kablolar.length))) yuklenen = ornekYukle('npn-anahtar');
     st.devre = yuklenen;
 
     const palet = PALET.map(([g, ts]) => '<h3>' + g + '</h3>' + ts.map((t) => '<button type="button" class="palet-oge" data-tip="' + t + '" title="' + esc(DA.semboller[t].ad) + '">' + DA.sembolSvg(t, { pay: 6 }) + '<span>' + kisaAd[t] + '</span></button>').join('')).join('');
     const ornekSec = '<select class="duz" id="ed-ornek" aria-label="Örnek devre yükle"><option value="">Örnek devre yükle</option>' + DA.ornekSira.map((id) => '<option value="' + id + '">' + esc(DA.devreler[id].ad) + '</option>').join('') + '</select>';
-    kok.innerHTML = '<div class="kap cizim-sayfa"><div class="cizim-bas"><div><h1>Devre çizimi</h1><p>Elemanı seç, tuvale tıkla. Kablo modunda uçları birleştir. Devre her değişiklikte DC olarak çözülür.</p></div>' + ornekSec + '</div>' +
+    kok.innerHTML = '<div class="kap cizim-sayfa"><div class="cizim-bas">' + (st.odev
+        ? '<div><h1>Çizim ödevi: ' + esc(st.odev.tanim.ad) + '</h1><p><a href="' + st.odev.url + '">' + esc(st.odev.dersAd) + '</a> dersinin ödevi. Devreyi kur; koşullar sağdaki panelde sen çizdikçe kontrol edilir.</p></div>'
+        : '<div><h1>Devre çizimi</h1><p>Elemanı seç, tuvale tıkla. Kablo modunda uçları birleştir. Devre her değişiklikte DC olarak çözülür.</p></div>') + ornekSec + '</div>' +
       '<div class="cizim-arac" role="toolbar" aria-label="Çizim araçları">' +
       '<button type="button" class="arac-dugme" data-mod="sec" title="Seç ve taşı (V)">' + DA.ikon.imlec + 'Seç <kbd>V</kbd></button>' +
       '<button type="button" class="arac-dugme" data-mod="kablo" title="Kablo çiz (W)">' + DA.ikon.kablo + 'Kablo <kbd>W</kbd></button><span class="ayrac"></span>' +
@@ -100,9 +111,9 @@
       '<button type="button" class="arac-dugme" data-is="paylas" title="Devreyi bağlantı olarak kopyala">Bağlantıyı kopyala</button></div>' +
       '<div class="cizim-govde"><div class="cizim-palet" aria-label="Eleman paleti">' + palet + '</div>' +
       '<div><div class="cizim-tuval" id="ed-tuval" tabindex="0" aria-label="Çizim alanı"></div><div class="cizim-durum" id="ed-durum"></div></div>' +
-      '<div class="cizim-panel" id="ed-panel"><div id="ed-ozellik"></div><div id="ed-sonuc"></div><div id="ed-gorev"></div></div></div></div>';
+      '<div class="cizim-panel" id="ed-panel"><div id="ed-odev"></div><div id="ed-ozellik"></div><div id="ed-sonuc"></div><div id="ed-gorev"></div></div></div></div>';
 
-    const tuval = DA.$('#ed-tuval', kok), durum = DA.$('#ed-durum', kok), panelOz = DA.$('#ed-ozellik', kok), panelSon = DA.$('#ed-sonuc', kok), panelGor = DA.$('#ed-gorev', kok);
+    const tuval = DA.$('#ed-tuval', kok), durum = DA.$('#ed-durum', kok), panelOz = DA.$('#ed-ozellik', kok), panelSon = DA.$('#ed-sonuc', kok), panelGor = DA.$('#ed-gorev', kok), panelOdev = DA.$('#ed-odev', kok);
     if (tuval.clientWidth && tuval.clientWidth < 600) st.olcek = 0.75;
 
     const bul = (id) => st.devre.parcalar.find((p) => p.id === id);
@@ -123,7 +134,7 @@
     }
     function degisti(panelDe) {
       if (st.canli) coz();
-      DA.depo.yaz('da-editor', st.devre);
+      depoYaz();
       ciz();
       if (panelDe) ozellikCiz();
       sonucCiz();
@@ -252,7 +263,33 @@
       panelSon.innerHTML = h;
       gorevCiz();
     }
+    function odevCiz() {
+      if (!st.odev) { panelOdev.innerHTML = ''; return; }
+      const o = st.odev.tanim;
+      const r = DA.odevDegerlendir(o, st.devre);
+      const onceden = DA.ilerleme.gorev('ders:' + st.odev.anahtar);
+      const ornek = ornekYukle('odev:' + st.odev.anahtar);
+      const kopya = !!ornek && JSON.stringify(ornek) === JSON.stringify(st.devre);
+      panelOdev.innerHTML = '<div class="panel-bolum odev-panel' + (r.hepsi ? ' basarili' : '') + '"><h3>Ödev: ' + esc(o.ad) + '</h3><div class="odev-panel-metin">' + o.metin + '</div>' +
+        '<h4>Koşullar</h4><ul class="kosul-liste canli">' + r.kosullar.map((x) => '<li class="' + (x.ok ? 'ok' : 'yok') + '"><span class="kosul-isaret" aria-hidden="true">' + (x.ok ? '✓' : '') + '</span><span>' + x.ad +
+          (x.olcum ? ' <small>(' + esc(x.olcum) + ')</small>' : '') + '<span class="gizli">: ' + (x.ok ? 'sağlandı' : 'henüz sağlanmadı') + '</span></span></li>').join('') + '</ul>' +
+        (r.hepsi ? (kopya && !onceden ? '<p class="panel-mesaj">Bu, örnek çözümün kendisi. Ödevin tamamlanmış sayılması için devreyi kendin kur ya da örneği değiştirip koşulları yine sağla.</p>' : '<p class="panel-mesaj iyi">Bütün koşullar sağlandı. Ödev tamamlandı.</p>') : '') +
+        '<details class="ipucu-kutu"><summary>İpucu</summary><p>' + o.ipucu + '</p></details>' +
+        '<p class="dugme-sira"><a class="dugme kucuk ikincil" href="' + st.odev.url + '?b=b-cizim">Derse dön</a><button type="button" class="dugme kucuk ikincil" data-odev-cozum>Örnek çözümü yükle</button></p></div>';
+      if (r.hepsi && !onceden && !kopya) { DA.ilerleme.gorev('ders:' + st.odev.anahtar, true); DA.bildir('Ödev tamamlandı: ' + o.ad); }
+    }
+    panelOdev.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-odev-cozum]');
+      if (!b || !st.odev) return;
+      if (!b.dataset.onay) { b.dataset.onay = '1'; b.textContent = 'Çizimin değişecek (Geri al ile dönebilirsin). Yüklemek için tekrar bas'; return; }
+      const d = ornekYukle('odev:' + st.odev.anahtar);
+      if (!d) return;
+      kaydet(); st.devre = d; st.secili.clear(); st.seciliKablo.clear(); degisti(true);
+      DA.bildir('Örnek çözüm yüklendi');
+    });
     function gorevCiz() {
+      odevCiz();
+      if (st.odev) { panelGor.innerHTML = ''; return; }
       let h = '<div class="panel-bolum"><h3>Devre görevleri</h3><p>Bir görev seç, devreyi kur ve kontrol et.</p>';
       h += GOREVLER.map((g) => {
         const tamam = DA.ilerleme.gorev(g.id);
@@ -532,7 +569,7 @@
     ciz();
     ozellikCiz();
     sonucCiz();
-    return () => { document.removeEventListener('keydown', tus); DA.depo.yaz('da-editor', st.devre); };
+    return () => { document.removeEventListener('keydown', tus); depoYaz(); };
   }
 
   DA.editor = { sayfa };

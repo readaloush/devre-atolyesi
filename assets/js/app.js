@@ -66,7 +66,7 @@
   /* Ders içeriğindeki devre ve hesaplayıcı yer tutucularını doldur */
   DA.icerikIsle = function (kok) {
     DA.$$('[data-devre]', kok).forEach((el) => {
-      const t = DA.devreler[el.dataset.devre];
+      const t = DA.devreBul ? DA.devreBul(el.dataset.devre) : DA.devreler[el.dataset.devre];
       if (!t) return;
       const d = DA.devreKur(t);
       if (el.dataset.ayar) { try { const a = JSON.parse(el.dataset.ayar); d.parcalar.forEach((p) => { if (a[p.id]) Object.assign(p, a[p.id]); }); } catch (e) { /* yoksay */ } }
@@ -120,6 +120,7 @@
       '<li><b>Çözümlü örneği takip et</b><span>Her adımda hangi formülün neden kullanıldığına bak.</span></li>' +
       '<li><b>Ödevi kendin çöz</b><span>Kâğıt kalemle ya da hesaplayıcıyla. Takılırsan formül listesine dön.</span></li>' +
       '<li><b>Çözümle karşılaştır, testi yap</b><span>Çözdüğün ödevleri işaretle; ilerlemen bu tarayıcıda saklanır.</span></li>' +
+      '<li><b>Devreyi kendin kur</b><span>Her dersin sonundaki çizim ödevini çizim aracında kur; koşullar sen çizdikçe kontrol edilir.</span></li>' +
       '</ol></section></div>';
     kok.innerHTML = html;
     kahramanDevre();
@@ -194,7 +195,7 @@
   }
 
   /* ---------- Ders ---------- */
-  function dersSayfa(kok, [pid, did]) {
+  function dersSayfa(kok, [pid, did], q) {
     const bul = DA.dersBul(pid, did);
     if (!bul) return bulunamadi(kok);
     const { paket: p, ders: d, sira } = bul;
@@ -205,6 +206,7 @@
     const idx = tum.findIndex((x) => x.paket === p && x.ders === d);
     const onceki = tum[idx - 1], sonraki = tum[idx + 1];
     const ornekler = d.ornekler || [], odevler = d.odevler || [], test = d.test || [], formuller = d.formuller || [];
+    const cizimOdev = DA.cizimOdevleri && DA.cizimOdevleri[k];
 
     let h = '<div class="kap sayfa ders-duzen" style="--bant:var(--r' + p.no + ')">';
     h += '<aside class="ders-yan" aria-label="Paket dersleri"><a class="yan-paket" href="#/paket/' + p.id + '"><span class="bant"></span>Paket ' + p.no + ': ' + esc(p.ad) + '</a><ol class="yan-dersler">' +
@@ -214,10 +216,10 @@
 
     h += '<article class="ders"><header class="ders-bas"><nav class="kirinti" aria-label="Konum"><a href="#/paketler">Dersler</a><span aria-hidden="true">/</span><a href="#/paket/' + p.id + '">' + esc(p.ad) + '</a></nav>' +
       '<h1>' + esc(d.ad) + '</h1><ul class="ders-meta"><li>Ders ' + no + '</li>' + (d.sure ? '<li>Yaklaşık ' + d.sure + ' dakika</li>' : '') +
-      '<li>' + ornekler.length + ' çözümlü örnek</li><li>' + odevler.length + ' ödev</li></ul></header>';
+      '<li>' + ornekler.length + ' çözümlü örnek</li><li>' + odevler.length + ' ödev</li>' + (cizimOdev ? '<li>Çizim ödevi</li>' : '') + '</ul></header>';
     h += '<nav class="ders-sekme" aria-label="Ders bölümleri"><button type="button" data-git="b-anlatim">Anlatım</button>' + (formuller.length ? '<button type="button" data-git="b-formuller">Formüller</button>' : '') +
       (ornekler.length ? '<button type="button" data-git="b-ornekler">Örnekler</button>' : '') + (odevler.length ? '<button type="button" data-git="b-odevler">Ödevler</button>' : '') +
-      (test.length ? '<button type="button" data-git="b-test">Test</button>' : '') + '</nav>';
+      (test.length ? '<button type="button" data-git="b-test">Test</button>' : '') + (cizimOdev ? '<button type="button" data-git="b-cizim">Çizim ödevi</button>' : '') + '</nav>';
 
     h += '<section class="ders-bolum" id="b-anlatim"><h2>Konu anlatımı</h2>';
     if (d.hedefler && d.hedefler.length) h += '<ul class="hedefler" aria-label="Bu derste öğreneceklerin">' + d.hedefler.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
@@ -245,6 +247,17 @@
         '<fieldset class="test-soru" data-test="' + i + '"><legend>' + (i + 1) + '. ' + t.s + '</legend><div class="secenekler">' +
         t.c.map((c, j) => '<label class="secenek"><input type="radio" name="t' + i + '" value="' + j + '"><span>' + c + '</span></label>').join('') +
         '</div><p class="geri-bildirim" aria-live="polite"></p></fieldset>').join('') + '<p class="test-skor" id="test-skor" aria-live="polite"></p></section>';
+    }
+
+    if (cizimOdev) {
+      const odevBitti = DA.ilerleme.gorev('ders:' + k);
+      h += '<section class="ders-bolum cizim-odev" id="b-cizim"><h2>Devre çizimi ödevi</h2><p>Dersi bitirmeden önce öğrendiklerini bir devre kurarak dene. Ödevi çizim aracında aç: sen devreyi kurdukça koşullar tek tek kontrol edilir.</p>' +
+        '<div class="cizim-odev-kart' + (odevBitti ? ' tamam' : '') + '"><div class="cizim-odev-bas"><h3>' + esc(cizimOdev.ad) + '</h3>' + (odevBitti ? '<span class="rozet yesil">' + DA.ikon.tik + ' Tamamlandı</span>' : '') + '</div>' +
+        '<div class="cizim-odev-metin">' + cizimOdev.metin + '</div><h4>Koşullar</h4><ul class="kosul-liste">' + cizimOdev.kosullar.map((x) => '<li>' + x.ad + '</li>').join('') + '</ul>' +
+        '<details class="ipucu-kutu"><summary>İpucu</summary><p>' + cizimOdev.ipucu + '</p></details>' +
+        '<p class="dugme-sira"><a class="dugme" href="#/cizim?odev=' + k + '">' + (odevBitti ? 'Çizimini aç' : 'Çizim aracında başla') + '</a></p>' +
+        '<details class="cozum"><summary>Örnek çözümü göster</summary><figure data-devre="odev:' + k + '" data-yazi="Bu devre bütün koşulları sağlar; başka doğru çözümler de olabilir."></figure>' +
+        '<ol class="cozum-adim">' + cizimOdev.aciklama.map((a) => '<li>' + a + '</li>').join('') + '</ol></details></div></section>';
     }
 
     const bitti = DA.ilerleme.dersBitti(k);
@@ -291,6 +304,10 @@
       document.getElementById('ders-bitir').focus();
       if (DA.ilerleme.dersBitti(k)) DA.bildir('Ders tamamlandı olarak işaretlendi');
     });
+    if (q && q.get('b')) {
+      const hedef = document.getElementById(q.get('b'));
+      if (hedef) setTimeout(() => hedef.scrollIntoView({ block: 'start' }), 30);
+    }
   }
 
   function formulKart(f) {
@@ -348,6 +365,7 @@
     for (const x of DA.sozluk || []) dizin.push({ tur: 'Sözlük', ad: x.t, alt: temiz(x.a).slice(0, 90), url: '#/sozluk', metin: x.t + ' ' + (x.e || '') + ' ' + temiz(x.a) });
     for (const x of DA.etkinlikler || []) dizin.push({ tur: 'Etkinlik', ad: x.ad, alt: x.aciklama, url: '#/etkinlik/' + x.id, metin: x.ad + ' ' + x.aciklama });
     for (const id of DA.ornekSira) { const t = DA.devreler[id]; dizin.push({ tur: 'Örnek devre', ad: t.ad, alt: t.aciklama, url: '#/cizim?ornek=' + id, metin: t.ad + ' ' + t.aciklama }); }
+    for (const { paket, ders } of DA.tumDersler()) { const k = paket.id + '/' + ders.id, o = (DA.cizimOdevleri || {})[k]; if (o) dizin.push({ tur: 'Çizim ödevi', ad: o.ad, alt: ders.ad, url: '#/cizim?odev=' + k, metin: o.ad + ' ' + temiz(o.metin) }); }
   }
   const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/[ıi̇]/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
   function ara(sorgu) {
