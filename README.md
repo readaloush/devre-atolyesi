@@ -1,8 +1,14 @@
 # Devre Atölyesi
 
-Elektroniği paket paket öğrenmek için Türkçe bir site. Her derste konu anlatımı, formüller, çözümlü örnekler, ödevler ve adım adım çözümleri, kısa bir test ve dersin sonunda bir devre çizimi ödevi var. Öğrendiklerini hesaplayıcılarla ve tarayıcıda çalışan devre çizim aracıyla hemen deneyebilirsin.
+Elektroniği paket paket öğrenmek için Türkçe ve Arapça bir site. Her derste konu anlatımı, formüller, çözümlü örnekler, ödevler ve adım adım çözümleri, kısa bir test ve dersin sonunda bir devre çizimi ödevi var. Öğrendiklerini hesaplayıcılarla ve tarayıcıda çalışan devre çizim aracıyla hemen deneyebilirsin.
 
 **Siteyi aç:** https://readaloush.github.io/devre-atolyesi/
+
+## Arapça sürüm
+
+Sağ üstteki **TR / AR** düğmesiyle dil değişir. Arapça sürüm sağdan sola dizilir; terimler Arapça yazılır ve gerektiği yerde İngilizce karşılıkları parantez içinde verilir. Sayılar 1, 2, 3 rakamlarıyla ve ondalık noktayla yazılır, formüller soldan sağa kalır.
+
+Çeviri paket paket ilerliyor. Arayüz, hesaplayıcılar, devre çizim aracı, elemanlar, sözlük, etkinlikler, bütün devre çizimi ödevleri ve 1. paket Arapça; diğer paketlerin çevirisi sürüyor.
 
 ## İçindekiler
 
@@ -33,7 +39,7 @@ Elektroniği paket paket öğrenmek için Türkçe bir site. Her derste konu anl
 
 ## Nasıl çalışır?
 
-Saf HTML, CSS ve JavaScript; derleme adımı yok. Dersler `paketler/` klasöründeki JavaScript dosyalarında duruyor. Devre çözücü, düğüm gerilimi yöntemiyle (MNA) çalışır; diyot, LED, zener, BJT, MOSFET ve op-amp parçalı doğrusal modellerle hesaplanır. Formüller KaTeX ile çizilir; yazı tipleri ve KaTeX sitenin içinde olduğu için dışarıdan hiçbir şey yüklenmez.
+Saf HTML, CSS ve JavaScript; derleme adımı yok. Dersler `paketler/` klasöründeki JavaScript dosyalarında duruyor. Devre çözücü, düğüm gerilimi yöntemiyle (MNA) çalışır; diyot, LED, zener, BJT, MOSFET ve op-amp parçalı doğrusal modellerle hesaplanır. Formüller KaTeX ile çizilir; yazı tipleri ve KaTeX sitenin içinde olduğu için dışarıdan hiçbir şey yüklenmez. Arapça dosyalar `assets/js/ar/` ve `paketler/ar/` klasörlerinde; Türkçe dosyalardaki metinlerin Arapçalarıyla değiştirilmesiyle üretilir.
 
 Bilgisayarında açmak için `index.html` dosyasını tarayıcıda açman yeterli.
 
@@ -53,12 +59,13 @@ assets/
   js/sozluk.js        sözlük
   js/etkinlik.js      oyunlar ve görevler
   js/app.js           sayfalar ve yönlendirme
+  js/ar/              Arapça sürümün dosyaları
   katex/, fonts/      formül ve yazı tipi dosyaları
-paketler/             8 paketin dersleri
+paketler/             8 paketin dersleri (paketler/ar/ altında Arapçaları)
 ```
 
 ## Hazırlayan
 
 **Read Aloush**: [readaloush.com](https://readaloush.com), [GitHub](https://github.com/readaloush)
 
-Kullanılan açık kaynaklar: [KaTeX](https://katex.org) (MIT lisansı), Barlow ve Barlow Semi Condensed yazı tipleri (SIL Open Font License 1.1), Roboto (SIL Open Font License 1.1).
+Kullanılan açık kaynaklar: [KaTeX](https://katex.org) (MIT lisansı), Barlow ve Barlow Semi Condensed yazı tipleri (SIL Open Font License 1.1), Roboto ve IBM Plex Sans Arabic (SIL Open Font License 1.1).

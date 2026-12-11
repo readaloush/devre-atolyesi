@@ -14,9 +14,12 @@
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-  (function(){var t=null;try{t=localStorage.getItem('da-tema');}catch(e){}
+  (function(){var d=document.documentElement,t=null,l=null;try{t=localStorage.getItem('da-tema');l=localStorage.getItem('da-dil');}catch(e){}
   if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){t='koyu';}
-  document.documentElement.setAttribute('data-tema',t||'acik');})();
+  d.setAttribute('data-tema',t||'acik');
+  if(l!=='tr'&&l!=='ar'){l=/^ar\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'ar':'tr';}
+  d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
+  if(l==='ar'){d.classList.add('yukleniyor');setTimeout(function(){d.classList.remove('yukleniyor');},4000);}})();
 </script>
 </head>
 <body>
@@ -37,6 +40,7 @@
       <a href="#/sozluk" data-bolum="sozluk">Sözlük</a>
     </nav>
     <div class="ust-arac">
+      <div class="dil-sec" role="group" aria-label="Dil"><button type="button" data-dil="tr" lang="tr">TR</button><button type="button" data-dil="ar" lang="ar">AR</button></div>
       <button class="ikon-dugme" id="ara-ac" type="button" aria-label="Sitede ara" title="Ara (/)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
       </button>
@@ -76,27 +80,14 @@
   </div>
 </div>
 
-<script src="assets/katex/katex.min.js" defer></script>
-<script src="assets/katex/contrib/auto-render.min.js" defer></script>
-<script src="assets/js/core.js" defer></script>
-<script src="assets/js/semboller.js" defer></script>
-<script src="assets/js/cozucu.js" defer></script>
-<script src="assets/js/cizim.js" defer></script>
-<script src="assets/js/devreler.js" defer></script>
-<script src="assets/js/cizim-odevleri.js" defer></script>
-<script src="paketler/p1-temel-kavramlar.js" defer></script>
-<script src="paketler/p2-direnc.js" defer></script>
-<script src="paketler/p3-kondansator-bobin.js" defer></script>
-<script src="paketler/p4-diyotlar.js" defer></script>
-<script src="paketler/p5-bjt-transistor.js" defer></script>
-<script src="paketler/p6-mosfet.js" defer></script>
-<script src="paketler/p7-op-amp.js" defer></script>
-<script src="paketler/p8-uygulamali-devreler.js" defer></script>
-<script src="assets/js/hesap.js" defer></script>
-<script src="assets/js/editor.js" defer></script>
-<script src="assets/js/elemanlar.js" defer></script>
-<script src="assets/js/sozluk.js" defer></script>
-<script src="assets/js/etkinlik.js" defer></script>
-<script src="assets/js/app.js" defer></script>
+<script>
+  /* Dile göre betikleri sırayla yükle: Türkçe ya da Arapça (ar/) sürümler */
+  (function(){var a=document.documentElement.lang==='ar'?'ar/':'';
+  var y=function(f){document.write('<script src="'+f+'" defer><\/script>');};
+  y('assets/katex/katex.min.js');y('assets/katex/contrib/auto-render.min.js');
+  ['core','semboller','cozucu','cizim','devreler','cizim-odevleri'].forEach(function(f){y('assets/js/'+a+f+'.js');});
+  ['p1-temel-kavramlar','p2-direnc','p3-kondansator-bobin','p4-diyotlar','p5-bjt-transistor','p6-mosfet','p7-op-amp','p8-uygulamali-devreler'].forEach(function(f){y('paketler/'+a+f+'.js');});
+  ['hesap','editor','elemanlar','sozluk','etkinlik','app'].forEach(function(f){y('assets/js/'+a+f+'.js');});})();
+</script>
 </body>
 </html>
