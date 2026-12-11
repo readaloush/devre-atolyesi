@@ -3,188 +3,188 @@
   'use strict';
   const h = String.raw;
   window.DA.paket({
-    no: 3, id: 'kondansator-bobin', ad: 'Kondansatör ve bobin',
-    ozet: 'Yük ve enerji depolayan elemanlar: kapasite, kodlar, RC zaman sabiti, bobinin ters gerilimi ve AC\'de reaktans.',
+    no: 3, id: 'kondansator-bobin', ad: 'المكثّف والملف',
+    ozet: 'مكوّنات تخزّن الشحنة والطاقة: السعة، والرموز، والثابت الزمني RC، والجهد العكسي للملف، والمفاعلة في التيار المتناوب.',
     dersler: [
       {
-        id: 'kondansator-temelleri', ad: 'Kondansatör nedir?', sure: 30, kisa: 'Kapasite, türler, kodlar ve DC\'deki davranış',
-        hedefler: ['Kondansatörün yükü nasıl depoladığını anlamak', 'Q = C · V ilişkisini kullanmak', 'Kondansatör türlerini, kodlarını ve gerilim değerini tanımak', 'DC\'de açık devre gibi davranmasının ne demek olduğunu kavramak'],
+        id: 'kondansator-temelleri', ad: 'ما المكثّف؟', sure: 30, kisa: 'السعة والأنواع والرموز وسلوكه في التيار المستمر',
+        hedefler: ['فهم كيف يخزّن المكثّف الشحنة', 'استخدام العلاقة Q = C · V', 'التعرّف على أنواع المكثّفات ورموزها وجهدها المقنّن', 'فهم معنى أنه يتصرف كدائرة مفتوحة في التيار المستمر'],
         anlatim: h`
-<p>Kondansatör (kapasitör), aralarında yalıtkan bir malzeme (<b>dielektrik</b>) bulunan iki iletken plakadan oluşur. Uçlarına gerilim uygulanınca bir plakada artı, diğerinde eksi yük birikir. Bu yük, kaynak çekilse bile bir süre plakalarda kalır: kondansatör enerjiyi elektrik alanında depolar.</p>
-<h3>Kapasite</h3>
-<p>Bir kondansatörün birim gerilim başına ne kadar yük tuttuğuna <b>kapasite</b> denir: \(C = Q / V\). Birimi <b>farad</b>'dır (F). Bir farad çok büyük bir değerdir; pratikte pF, nF ve µF kullanılır. Kapasite, plaka alanı büyüdükçe ve plakalar arası uzaklık küçüldükçe artar.</p>
-<h3>Türleri</h3>
-<table><thead><tr><th>Tür</th><th>Tipik aralık</th><th>Not</th></tr></thead><tbody>
-<tr><td>Seramik</td><td>1 pF ile 100 µF</td><td>Kutupsuz, ucuz, küçük. Dekuplaj için standart.</td></tr>
-<tr><td>Film (polyester, polipropilen)</td><td>1 nF ile 10 µF</td><td>Kararlı, ses ve zamanlama devreleri için.</td></tr>
-<tr><td>Alüminyum elektrolitik</td><td>1 µF ile 100 mF</td><td>Kutuplu, büyük kapasite; besleme filtreleri.</td></tr>
-<tr><td>Tantal</td><td>0,1 µF ile 1000 µF</td><td>Kutuplu, küçük boyut; ters bağlanınca yanabilir.</td></tr>
-<tr><td>Süperkapasitör</td><td>0,1 F ile 1000 F</td><td>Düşük gerilimli (2,7 V gibi) enerji depolama.</td></tr></tbody></table>
-<div class="kutu dikkat"><b>Kutup ve gerilim</b>Elektrolitik ve tantal kondansatörler kutupludur; gövdedeki şerit eksi ucu gösterir. Ters bağlanırsa ya da üzerinde yazan çalışma gerilimi aşılırsa ısınır, şişer, patlayabilir. Çalışma gerilimini devredeki gerilimin en az 1,5 katı seç.</div>
-<h3>Kodlar</h3>
-<p>Küçük kondansatörlerin üzerinde değer yerine üç haneli bir kod yazar. Kod <b>pikofarad</b> cinsindendir: ilk iki hane rakam, üçüncü hane sıfır sayısıdır. 104 = 10 ve dört sıfır = 100 000 pF = 100 nF. Arkasından gelen harf toleransı söyler: J ±%5, K ±%10, M ±%20.</p>
+<p>يتكوّن المكثّف من لوحين موصلين بينهما مادة عازلة (<b>العازل الكهربائي</b>). عندما يُطبّق جهد على طرفيه تتجمع شحنة موجبة على أحد اللوحين وسالبة على الآخر. وتبقى هذه الشحنة على اللوحين مدة حتى لو أُبعد المصدر: فالمكثّف يخزّن الطاقة في مجال كهربائي.</p>
+<h3>السعة</h3>
+<p>مقدار الشحنة التي يحتفظ بها المكثّف لكل فولت يسمى <b>السعة</b>: \(C = Q / V\). ووحدتها <b>الفاراد</b> (F). الفاراد الواحد قيمة كبيرة جدًا؛ وفي التطبيق تُستخدم pF وnF وµF. وتزداد السعة كلما كبرت مساحة اللوحين وصغرت المسافة بينهما.</p>
+<h3>الأنواع</h3>
+<table><thead><tr><th>النوع</th><th>المجال النموذجي</th><th>ملاحظة</th></tr></thead><tbody>
+<tr><td>سيراميكي</td><td>من 1 pF إلى 100 µF</td><td>بلا قطبية، رخيص، صغير. هو المعيار لمكثّفات الفصل.</td></tr>
+<tr><td>فيلمي (بوليستر، بولي بروبيلين)</td><td>من 1 nF إلى 10 µF</td><td>مستقر، لدوائر الصوت والتوقيت.</td></tr>
+<tr><td>كهرلي ألومنيوم</td><td>من 1 µF إلى 100 mF</td><td>له قطبية، سعة كبيرة؛ لمرشحات التغذية.</td></tr>
+<tr><td>تنتالوم</td><td>من 0.1 µF إلى 1000 µF</td><td>له قطبية، حجمه صغير؛ قد يحترق إذا وُصل معكوسًا.</td></tr>
+<tr><td>مكثّف فائق</td><td>من 0.1 F إلى 1000 F</td><td>تخزين طاقة بجهد منخفض (مثل 2.7 V).</td></tr></tbody></table>
+<div class="kutu dikkat"><b>القطبية والجهد</b>المكثّفات الكهرلية والتنتالوم لها قطبية؛ والشريط على الجسم يدل على الطرف السالب. إذا وُصلت معكوسًا أو تجاوزت جهد التشغيل المكتوب عليها سخنت وانتفخت وقد تنفجر. اختر جهد تشغيل يساوي 1.5 ضعف جهد الدائرة على الأقل.</div>
+<h3>الرموز</h3>
+<p>على المكثّفات الصغيرة يُكتب رمز من ثلاث خانات بدل القيمة. والرمز <b>بالبيكوفاراد</b>: الخانتان الأوليان رقمان، والثالثة عدد الأصفار. 104 = 10 وأربعة أصفار = 100 000 pF = 100 nF. والحرف الذي يليه يدل على السماحية: J ±5%، K ±10%، M ±20%.</p>
 <div data-hesap="kkod"></div>
-<h3>DC'de ve değişen gerilimde</h3>
-<p>Boş bir kondansatöre gerilim uygulanınca önce büyük bir akım akar, kondansatör doldukça akım azalır ve sonunda durur. <b>Dolmuş bir kondansatörden DC akım geçmez</b>; kararlı durumda açık devre gibidir. Ama gerilim değişiyorsa akım akar: akım, gerilimin ne kadar hızlı değiştiğiyle orantılıdır (\(i = C \cdot dv/dt\)). Kondansatörün gerilimi aniden değişemez; bu özellik onu filtrelerin ve zamanlama devrelerinin temel taşı yapar.</p>
-<h3>Nerelerde kullanılır?</h3>
-<ul><li><b>Dekuplaj</b>: her entegrenin besleme bacağına yakın bir 100 nF. Entegre anlık akım çektiğinde bu akımı yakından sağlar, besleme hattındaki gürültüyü bastırır.</li>
-<li><b>Filtre</b>: doğrultucu çıkışını düzleştirmek (Paket 4), sinyallerdeki gürültüyü süzmek.</li>
-<li><b>Zamanlama</b>: bir dirençle birlikte gecikme ve osilatör yapmak (RC dersi, 555 dersi).</li>
-<li><b>Kuplaj</b>: iki katı arasında DC'yi engelleyip sinyali geçirmek.</li></ul>`,
+<h3>في التيار المستمر والجهد المتغير</h3>
+<p>عند تطبيق جهد على مكثّف فارغ يجري أولًا تيار كبير، ثم يقل التيار كلما امتلأ المكثّف، ويتوقف في النهاية. <b>المكثّف المشحون لا يمرّر تيارًا مستمرًا</b>؛ فهو في الحالة المستقرة كدائرة مفتوحة. لكن إذا كان الجهد يتغير جرى تيار: والتيار يتناسب مع سرعة تغيّر الجهد (\(i = C \cdot dv/dt\)). ولا يمكن لجهد المكثّف أن يتغير فجأة؛ وهذه الخاصية تجعله حجر الأساس في المرشحات ودوائر التوقيت.</p>
+<h3>أين يُستخدم؟</h3>
+<ul><li><b>الفصل (decoupling)</b>: مكثّف 100 nF قرب طرف التغذية في كل دائرة متكاملة. عندما تسحب الدائرة تيارًا لحظيًا يعطيها هذا التيار من قرب، ويخمد الضجيج على خط التغذية.</li>
+<li><b>الترشيح</b>: تنعيم خرج المقوّم (الحزمة 4)، وتصفية الضجيج من الإشارات.</li>
+<li><b>التوقيت</b>: صنع تأخير ومذبذب مع مقاومة (درس RC، ودرس 555).</li>
+<li><b>الربط (coupling)</b>: منع التيار المستمر بين مرحلتين مع تمرير الإشارة.</li></ul>`,
         formuller: [
-          { ad: 'Kapasite', tex: h`C = \frac{Q}{V}`, degiskenler: [['C', 'kapasite', 'F'], ['Q', 'depolanan yük', 'C'], ['V', 'gerilim', 'V']] },
-          { ad: 'Paralel plaka', tex: h`C = \varepsilon_0 \varepsilon_r \frac{A}{d}`, degiskenler: [['A', 'plaka alanı', 'm²'], ['d', 'plakalar arası uzaklık', 'm'], [h`\varepsilon_r`, 'dielektriğin bağıl geçirgenliği', '']], not: h`\(\varepsilon_0 = 8{,}85 \times 10^{-12}\) F/m.` },
-          { ad: 'Kondansatör akımı', tex: h`i = C \frac{dv}{dt}`, degiskenler: [['i', 'kondansatör akımı', 'A'], [h`dv/dt`, 'gerilimin değişim hızı', 'V/s']], not: 'Gerilim sabitse akım sıfırdır.' },
+          { ad: 'السعة', tex: h`C = \frac{Q}{V}`, degiskenler: [['C', 'kapasite', 'F'], ['Q', 'الشحنة المخزّنة', 'C'], ['V', 'gerilim', 'V']] },
+          { ad: 'اللوحان المتوازيان', tex: h`C = \varepsilon_0 \varepsilon_r \frac{A}{d}`, degiskenler: [['A', 'مساحة اللوح', 'm²'], ['d', 'المسافة بين اللوحين', 'm'], [h`\varepsilon_r`, 'السماحية النسبية للعازل', '']], not: h`\(\varepsilon_0 = 8.85 \times 10^{-12}\) F/m.` },
+          { ad: 'تيار المكثّف', tex: h`i = C \frac{dv}{dt}`, degiskenler: [['i', 'تيار المكثّف', 'A'], [h`dv/dt`, 'سرعة تغيّر الجهد', 'V/s']], not: 'إذا كان الجهد ثابتًا فالتيار صفر.' },
         ],
         ornekler: [
-          { soru: h`<p>100 µF'lık bir kondansatör 12 V'a dolduruluyor. Ne kadar yük depolar?</p>`, adimlar: [h`Q = C · V = 100 · 10<sup>−6</sup> F · 12 V`, h`Q = 1,2 · 10<sup>−3</sup> C = 1,2 mC`], sonuc: '1,2 mC' },
-          { soru: h`<p>Üzerinde 473 ve 222 yazan kondansatörlerin değerleri nedir?</p>`, adimlar: [h`473: 47 ve üç sıfır = 47 000 pF = 47 nF`, h`222: 22 ve iki sıfır = 2200 pF = 2,2 nF`], sonuc: '47 nF ve 2,2 nF' },
-          { soru: h`<p>10 µF'lık bir kondansatörün gerilimi 1 ms içinde düzgün olarak 5 V artıyor. Bu sırada akım kaçtır?</p>`, adimlar: [h`dv/dt = 5 V / 0,001 s = 5000 V/s`, h`i = C · dv/dt = 10 · 10<sup>−6</sup> · 5000 = 0,05 A`], sonuc: '50 mA' },
+          { soru: h`<p>يُشحن مكثّف 100 µF إلى 12 V. ما الشحنة التي يخزّنها؟</p>`, adimlar: [h`Q = C · V = 100 · 10<sup>−6</sup> F · 12 V`, h`Q = 1.2 · 10<sup>−3</sup> C = 1.2 mC`], sonuc: '1.2 mC' },
+          { soru: h`<p>ما قيم المكثّفات المكتوب عليها 473 و222؟</p>`, adimlar: [h`473: 47 وثلاثة أصفار = 47 000 pF = 47 nF`, h`222: 22 وصفران = 2200 pF = 2.2 nF`], sonuc: '47 nF و2.2 nF' },
+          { soru: h`<p>يرتفع جهد مكثّف 10 µF بانتظام 5 V خلال 1 ms. كم التيار في هذه الأثناء؟</p>`, adimlar: [h`dv/dt = 5 V / 0.001 s = 5000 V/s`, h`i = C · dv/dt = 10 · 10<sup>−6</sup> · 5000 = 0.05 A`], sonuc: '50 mA' },
         ],
         odevler: [
-          { soru: h`<p>470 µF, 25 V'luk bir elektrolitik kondansatör 16 V'a dolu. Depoladığı yük ne kadardır?</p>`, cevap: '7,52 mC', cozum: [h`Q = 470 · 10<sup>−6</sup> · 16 = 7,52 · 10<sup>−3</sup> C`], zorluk: 'kolay' },
-          { soru: h`<p>Şu kodları çöz: 101, 334, 2n2.</p>`, cevap: '100 pF; 330 nF; 2,2 nF', cozum: [h`101: 10 ve bir sıfır = 100 pF`, h`334: 33 ve dört sıfır = 330 000 pF = 330 nF`, h`2n2: n virgül yerinde ve nano birimini gösterir = 2,2 nF`], zorluk: 'kolay' },
-          { soru: h`<p>100 nF'lık bir kondansatörün gerilimi 1 µs'de 1 V değişiyor. Bu anlık akım ne kadardır? Bu sonuç dekuplaj kondansatörleri hakkında ne söylüyor?</p>`, cevap: '0,1 A', cozum: [h`dv/dt = 1 V / 10<sup>−6</sup> s = 10<sup>6</sup> V/s`, h`i = 100 · 10<sup>−9</sup> · 10<sup>6</sup> = 0,1 A`, h`Küçük bir kondansatör bile çok kısa sürelerde yüksek akım verebilir; entegrenin anlık akım ihtiyacını bu yüzden yakındaki dekuplaj kondansatörü karşılar.`], zorluk: 'orta' },
-          { soru: h`<p>12 V'luk bir besleme hattına elektrolitik kondansatör koyacaksın. 16 V'luk mu, 25 V'luk mu seçersin? Neden?</p>`, cevap: '25 V', cozum: [h`1,5 kat pay ile en az 18 V çalışma gerilimi gerekir.`, h`16 V sınıra çok yakın, gerilimdeki dalgalanmalar ve ani yükselmeler kondansatörü zorlar; 25 V seçilir.`], zorluk: 'kolay' },
+          { soru: h`<p>مكثّف كهرلي 470 µF و25 V مشحون إلى 16 V. ما الشحنة التي يخزّنها؟</p>`, cevap: '7.52 mC', cozum: [h`Q = 470 · 10<sup>−6</sup> · 16 = 7.52 · 10<sup>−3</sup> C`], zorluk: 'kolay' },
+          { soru: h`<p>فكّ هذه الرموز: 101، 334، 2n2.</p>`, cevap: '100 pF؛ 330 nF؛ 2.2 nF', cozum: [h`101: 10 وصفر واحد = 100 pF`, h`334: 33 وأربعة أصفار = 330 000 pF = 330 nF`, h`2n2: الحرف n في مكان الفاصلة ويدل على وحدة النانو = 2.2 nF`], zorluk: 'kolay' },
+          { soru: h`<p>يتغير جهد مكثّف 100 nF بمقدار 1 V خلال 1 µs. كم هذا التيار اللحظي؟ وماذا تقول هذه النتيجة عن مكثّفات الفصل؟</p>`, cevap: '0.1 A', cozum: [h`dv/dt = 1 V / 10<sup>−6</sup> s = 10<sup>6</sup> V/s`, h`i = 100 · 10<sup>−9</sup> · 10<sup>6</sup> = 0.1 A`, h`حتى المكثّف الصغير يستطيع إعطاء تيار كبير في أزمنة قصيرة جدًا؛ ولهذا يلبّي مكثّف الفصل القريب حاجة الدائرة المتكاملة اللحظية إلى التيار.`], zorluk: 'orta' },
+          { soru: h`<p>ستضع مكثّفًا كهرليًا على خط تغذية 12 V. هل تختار 16 V أم 25 V؟ ولماذا؟</p>`, cevap: '25 V', cozum: [h`مع هامش 1.5 ضعف يلزم جهد تشغيل 18 V على الأقل.`, h`القيمة 16 V قريبة جدًا من الحد، وتموّجات الجهد وقفزاته المفاجئة ترهق المكثّف؛ فتُختار 25 V.`], zorluk: 'kolay' },
         ],
         test: [
-          { s: 'Dolmuş bir kondansatör DC gerilimde nasıl davranır?', c: ['Kısa devre gibi', 'Açık devre gibi', 'Direnç gibi', 'Pil gibi akım üretir'], d: 1, a: 'Dolduktan sonra DC akım geçmez.' },
-          { s: '104 kodlu kondansatör kaç nF\'tır?', c: ['10 nF', '100 nF', '1 nF', '104 nF'], d: 1, a: '10 × 10<sup>4</sup> pF = 100 000 pF = 100 nF.' },
-          { s: 'Elektrolitik kondansatör ters bağlanırsa ne olur?', c: ['Kapasitesi iki katına çıkar', 'Normal çalışır', 'Isınır, şişer, patlayabilir', 'Bobin gibi davranır'], d: 2, a: 'Kutupludur; ters gerilim yalıtkan tabakayı bozar.' },
+          { s: 'كيف يتصرف المكثّف المشحون مع الجهد المستمر؟', c: ['كدائرة قصر', 'كدائرة مفتوحة', 'كمقاومة', 'يولّد تيارًا كالبطارية'], d: 1, a: 'بعد أن يُشحن لا يمرّ التيار المستمر.' },
+          { s: 'كم nF قيمة المكثّف ذي الرمز 104؟', c: ['10 nF', '100 nF', '1 nF', '104 nF'], d: 1, a: '10 × 10<sup>4</sup> pF = 100 000 pF = 100 nF.' },
+          { s: 'ماذا يحدث إذا وُصل المكثّف الكهرلي معكوسًا؟', c: ['تتضاعف سعته', 'يعمل بشكل طبيعي', 'يسخن وينتفخ وقد ينفجر', 'يتصرف كملف'], d: 2, a: 'له قطبية؛ والجهد العكسي يتلف الطبقة العازلة.' },
         ],
       },
       {
-        id: 'seri-paralel-kondansator', ad: 'Seri, paralel kondansatör ve enerji', sure: 25, kisa: 'Kondansatörleri birleştirmek ve depolanan enerji',
-        hedefler: ['Paralel ve seri kondansatörlerin eşdeğerini bulmak', 'Seri kondansatörlerde gerilimin nasıl paylaşıldığını hesaplamak', 'Kondansatörde depolanan enerjiyi hesaplamak', 'Büyük kondansatörlerin neden tehlikeli olabileceğini bilmek'],
+        id: 'seri-paralel-kondansator', ad: 'المكثّفات على التوالي والتوازي والطاقة', sure: 25, kisa: 'الجمع بين المكثّفات والطاقة المخزّنة',
+        hedefler: ['إيجاد مكافئ المكثّفات على التوازي وعلى التوالي', 'حساب كيفية تقاسم الجهد في المكثّفات الموصولة على التوالي', 'حساب الطاقة المخزّنة في المكثّف', 'معرفة لماذا قد تكون المكثّفات الكبيرة خطرة'],
         anlatim: h`
-<p>Kondansatörlerde bağlantı kuralları dirençlerin tam tersidir.</p>
-<h3>Paralel bağlantı</h3>
-<p>Paralel bağlı kondansatörlerin plakaları yan yana gelir, toplam plaka alanı büyür. Kapasiteler doğrudan toplanır: \(C_{top} = C_1 + C_2 + \dots\). Bir besleme hattına 100 nF ile 10 µF'ı birlikte koymak hem hızlı hem büyük bir yük deposu sağlar.</p>
-<h3>Seri bağlantı</h3>
-<p>Seri bağlantı plakalar arasındaki uzaklığı artırmak gibidir; toplam kapasite küçülür: \(\dfrac{1}{C_{top}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dots\). Seri kondansatörlerin hepsinde <b>aynı yük</b> birikir. Bu yüzden gerilim, kapasiteyle <b>ters orantılı</b> paylaşılır: küçük kondansatör büyük gerilim alır.</p>
+<p>قواعد التوصيل في المكثّفات عكس المقاومات تمامًا.</p>
+<h3>التوصيل على التوازي</h3>
+<p>في المكثّفات الموصولة على التوازي تصطف الألواح جنبًا إلى جنب، فتكبر المساحة الكلية للألواح. وتُجمع السعات مباشرة: \(C_{T} = C_1 + C_2 + \dots\). ووضع 100 nF مع 10 µF معًا على خط تغذية يعطي مخزن شحنة سريعًا وكبيرًا في آن واحد.</p>
+<h3>التوصيل على التوالي</h3>
+<p>التوصيل على التوالي يشبه زيادة المسافة بين الألواح؛ فتصغر السعة الكلية: \(\dfrac{1}{C_{T}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dots\). وفي كل المكثّفات الموصولة على التوالي تتجمع <b>الشحنة نفسها</b>. لذلك يُقسم الجهد <b>بتناسب عكسي</b> مع السعة: المكثّف الصغير يأخذ جهدًا كبيرًا.</p>
 \[ V_1 = V \cdot \frac{C_2}{C_1 + C_2} \]
-<p>İki eşit kondansatör seri bağlanırsa kapasite yarıya iner, gerilim dayanımı iki katına çıkar. Yüksek gerilimli devrelerde bu yapılır, ama kaçak akımlar eşit olmadığı için her kondansatöre paralel eşitleme dirençleri konur.</p>
+<p>إذا وُصل مكثّفان متساويان على التوالي انخفضت السعة إلى النصف وتضاعف تحمّل الجهد. ويُفعل هذا في دوائر الجهد العالي، لكن لأن تيارات التسرّب غير متساوية توضع مقاومات موازنة على التوازي مع كل مكثّف.</p>
 <div data-hesap="seri-paralel"></div>
-<h3>Depolanan enerji</h3>
-<p>Kondansatörde depolanan enerji gerilimin karesiyle artar:</p>
+<h3>الطاقة المخزّنة</h3>
+<p>الطاقة المخزّنة في المكثّف تزداد مع مربع الجهد:</p>
 \[ E = \tfrac{1}{2} C V^2 \]
-<div class="kutu dikkat"><b>Kapalı cihazda bile</b>Güç kaynaklarındaki büyük kondansatörler cihaz kapatıldıktan sonra uzun süre dolu kalabilir. Dokunmadan önce ölç ve gerekirse bir dirençle boşalt; kısa devre ederek boşaltmak kıvılcım çıkarır ve kondansatöre zarar verir.</div>`,
+<div class="kutu dikkat"><b>حتى والجهاز مطفأ</b>المكثّفات الكبيرة في مزوّدات الطاقة قد تبقى مشحونة مدة طويلة بعد إطفاء الجهاز. قِس قبل اللمس، وفرّغها بمقاومة إن لزم؛ أما تفريغها بدائرة قصر فيُحدث شرارة ويضرّ المكثّف.</div>`,
         formuller: [
-          { ad: 'Paralel kondansatörler', tex: h`C_{top} = C_1 + C_2 + \dots + C_n`, degiskenler: [['C_{top}', 'eşdeğer kapasite', 'F']] },
-          { ad: 'Seri kondansatörler', tex: h`\frac{1}{C_{top}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots + \frac{1}{C_n}`, degiskenler: [['C_{top}', 'eşdeğer kapasite', 'F']], not: h`İki kondansatör için \(C_{top} = C_1 C_2 / (C_1 + C_2)\).` },
-          { ad: 'Seri iki kondansatörde gerilim payı', tex: h`V_1 = V \cdot \frac{C_2}{C_1 + C_2}`, degiskenler: [['V_1', 'C1 üzerindeki gerilim', 'V']], not: 'Paydaki kapasite diğer kondansatörünkidir.' },
-          { ad: 'Depolanan enerji', tex: h`E = \tfrac{1}{2} C V^2`, degiskenler: [['E', 'enerji', 'J'], ['C', 'kapasite', 'F'], ['V', 'gerilim', 'V']] },
+          { ad: 'المكثّفات على التوازي', tex: h`C_{T} = C_1 + C_2 + \dots + C_n`, degiskenler: [['C_{T}', 'السعة المكافئة', 'F']] },
+          { ad: 'المكثّفات على التوالي', tex: h`\frac{1}{C_{T}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots + \frac{1}{C_n}`, degiskenler: [['C_{T}', 'السعة المكافئة', 'F']], not: h`لمكثّفين: \(C_{T} = C_1 C_2 / (C_1 + C_2)\).` },
+          { ad: 'حصة الجهد في مكثّفين على التوالي', tex: h`V_1 = V \cdot \frac{C_2}{C_1 + C_2}`, degiskenler: [['V_1', 'الجهد على C1', 'V']], not: 'السعة في البسط هي سعة المكثّف الآخر.' },
+          { ad: 'الطاقة المخزّنة', tex: h`E = \tfrac{1}{2} C V^2`, degiskenler: [['E', 'enerji', 'J'], ['C', 'kapasite', 'F'], ['V', 'gerilim', 'V']] },
         ],
         ornekler: [
-          { soru: h`<p>10 µF ve 22 µF'lık iki kondansatörün paralel ve seri eşdeğerini bul.</p>`, adimlar: [h`Paralel: 10 + 22 = 32 µF`, h`Seri: (10 · 22) / (10 + 22) = 220 / 32 = 6,875 µF`], sonuc: 'Paralel 32 µF, seri yaklaşık 6,9 µF' },
-          { soru: h`<p>1 µF ve 2 µF seri bağlanıp 12 V'a dolduruluyor. Her birinin gerilimi nedir?</p>`, adimlar: [h`C<sub>top</sub> = (1 · 2) / 3 = 0,667 µF`, h`Q = 0,667 µF · 12 V = 8 µC (ikisinde de aynı)`, h`V<sub>1</sub> = 8 µC / 1 µF = 8 V; V<sub>2</sub> = 8 µC / 2 µF = 4 V`], sonuc: '1 µF\'ta 8 V, 2 µF\'ta 4 V: küçük kondansatör büyük gerilim alır.' },
-          { soru: h`<p>4700 µF'lık kondansatör 50 V'a dolu. Ne kadar enerji depolar?</p>`, adimlar: [h`E = 0,5 · 4700 · 10<sup>−6</sup> · 50²`, h`E = 0,5 · 0,0047 · 2500 = 5,875 J`], sonuc: 'Yaklaşık 5,9 J' },
+          { soru: h`<p>أوجد المكافئ على التوازي وعلى التوالي لمكثّفين 10 µF و22 µF.</p>`, adimlar: [h`التوازي: 10 + 22 = 32 µF`, h`التوالي: (10 · 22) / (10 + 22) = 220 / 32 = 6.875 µF`], sonuc: 'التوازي 32 µF، والتوالي نحو 6.9 µF' },
+          { soru: h`<p>يوصل 1 µF و2 µF على التوالي ويُشحنان إلى 12 V. كم جهد كلٍّ منهما؟</p>`, adimlar: [h`C<sub>T</sub> = (1 · 2) / 3 = 0.667 µF`, h`Q = 0.667 µF · 12 V = 8 µC (هي نفسها في الاثنين)`, h`V<sub>1</sub> = 8 µC / 1 µF = 8 V; V<sub>2</sub> = 8 µC / 2 µF = 4 V`], sonuc: 'على 1 µF يكون 8 V، وعلى 2 µF يكون 4 V: المكثّف الصغير يأخذ جهدًا كبيرًا.' },
+          { soru: h`<p>مكثّف 4700 µF مشحون إلى 50 V. كم الطاقة التي يخزّنها؟</p>`, adimlar: [h`E = 0.5 · 4700 · 10<sup>−6</sup> · 50²`, h`E = 0.5 · 0.0047 · 2500 = 5.875 J`], sonuc: 'نحو 5.9 J' },
         ],
         odevler: [
-          { soru: h`<p>Üç tane 100 nF paralel ve seri bağlanırsa eşdeğerler ne olur?</p>`, cevap: 'Paralel 300 nF, seri yaklaşık 33,3 nF', cozum: [h`Paralel: 3 · 100 = 300 nF`, h`Seri eşit n kondansatör: C / n = 33,3 nF`], zorluk: 'kolay' },
-          { soru: h`<p>100 µF ve 220 µF seri bağlanıp 9 V'a dolduruluyor. Eşdeğer kapasite, yük ve gerilimler nedir?</p>`, cevap: '68,75 µF; 618,75 µC; 6,19 V ve 2,81 V', cozum: [h`C = (100 · 220) / 320 = 68,75 µF`, h`Q = 68,75 µF · 9 V = 618,75 µC`, h`V<sub>100</sub> = 618,75 / 100 = 6,19 V; V<sub>220</sub> = 618,75 / 220 = 2,81 V`, h`Kontrol: 6,19 + 2,81 = 9 V`], zorluk: 'orta' },
-          { soru: h`<p>1 F'lık süperkapasitör 5 V'tan 2 V'a kadar boşalırken ne kadar enerji verir?</p>`, cevap: '10,5 J', cozum: [h`Başta: 0,5 · 1 · 25 = 12,5 J; sonda: 0,5 · 1 · 4 = 2 J`, h`Verilen enerji: 12,5 − 2 = 10,5 J`, h`Enerji gerilimin karesiyle gittiği için, gerilimin ilk yarısında enerjinin dörtte üçü harcanır.`], zorluk: 'orta' },
-          { soru: h`<p>2,2 µF gerekiyor ama elinde yalnızca 4,7 µF'lık kondansatörler var. En yakın değeri nasıl elde edersin?</p>`, cevap: 'İki tane 4,7 µF seri: 2,35 µF', cozum: [h`İki eşit kondansatör seri bağlanınca kapasite yarıya iner: 4,7 / 2 = 2,35 µF`, h`Bu, 2,2 µF'a %7 farkla yakındır; çoğu filtre ve zamanlama işi için yeterlidir.`], zorluk: 'kolay' },
+          { soru: h`<p>إذا وُصلت ثلاثة مكثّفات 100 nF على التوازي ثم على التوالي فكم يكون المكافئ في كل حالة؟</p>`, cevap: 'التوازي 300 nF، والتوالي نحو 33.3 nF', cozum: [h`التوازي: 3 · 100 = 300 nF`, h`n مكثّفات متساوية على التوالي: C / n = 33.3 nF`], zorluk: 'kolay' },
+          { soru: h`<p>يوصل 100 µF و220 µF على التوالي ويُشحنان إلى 9 V. ما السعة المكافئة والشحنة والجهود؟</p>`, cevap: '68.75 µF؛ 618.75 µC؛ 6.19 V و2.81 V', cozum: [h`C = (100 · 220) / 320 = 68.75 µF`, h`Q = 68.75 µF · 9 V = 618.75 µC`, h`V<sub>100</sub> = 618.75 / 100 = 6.19 V؛ V<sub>220</sub> = 618.75 / 220 = 2.81 V`, h`تحقّق: 6.19 + 2.81 = 9 V`], zorluk: 'orta' },
+          { soru: h`<p>كم الطاقة التي يعطيها مكثّف فائق 1 F عند تفريغه من 5 V إلى 2 V؟</p>`, cevap: '10.5 J', cozum: [h`في البداية: 0.5 · 1 · 25 = 12.5 J؛ وفي النهاية: 0.5 · 1 · 4 = 2 J`, h`الطاقة المعطاة: 12.5 − 2 = 10.5 J`, h`لأن الطاقة تتبع مربع الجهد تُستهلك ثلاثة أرباع الطاقة في النصف الأول من الجهد.`], zorluk: 'orta' },
+          { soru: h`<p>تحتاج إلى 2.2 µF، لكن ليس معك إلا مكثّفات 4.7 µF. كيف تحصل على أقرب قيمة؟</p>`, cevap: 'اثنان 4.7 µF على التوالي: 2.35 µF', cozum: [h`عند وصل مكثّفين متساويين على التوالي تنخفض السعة إلى النصف: 4.7 / 2 = 2.35 µF`, h`وهذا قريب من 2.2 µF بفرق 7%؛ ويكفي لمعظم أعمال الترشيح والتوقيت.`], zorluk: 'kolay' },
         ],
         test: [
-          { s: 'Paralel bağlı kondansatörlerin eşdeğeri nasıl bulunur?', c: ['Kapasiteler toplanır', 'Terslerinin toplamının tersi alınır', 'En küçüğü seçilir', 'Ortalaması alınır'], d: 0, a: 'Paralelde plaka alanı büyür; kapasiteler toplanır.' },
-          { s: 'Eşit iki kondansatör seri bağlanırsa kapasite ne olur?', c: ['İki katına çıkar', 'Aynı kalır', 'Yarıya iner', 'Sıfır olur'], d: 2, a: 'Seri eşit n kondansatör: C / n.' },
-          { s: 'Gerilim iki katına çıkarsa kondansatördeki enerji ne olur?', c: ['İki katına çıkar', 'Dört katına çıkar', 'Değişmez', 'Yarıya iner'], d: 1, a: h`\(E = \tfrac12 CV^2\): gerilimin karesiyle artar.` },
+          { s: 'كيف يُوجد مكافئ المكثّفات الموصولة على التوازي؟', c: ['تُجمع السعات', 'يؤخذ مقلوب مجموع مقلوباتها', 'تُختار أصغرها', 'يؤخذ متوسطها'], d: 0, a: 'في التوازي تكبر مساحة الألواح؛ فتُجمع السعات.' },
+          { s: 'إذا وُصل مكثّفان متساويان على التوالي فماذا تصبح السعة؟', c: ['تتضاعف', 'تبقى كما هي', 'تنخفض إلى النصف', 'تصبح صفرًا'], d: 2, a: 'n مكثّفات متساوية على التوالي: C / n.' },
+          { s: 'إذا تضاعف الجهد فماذا يحدث لطاقة المكثّف؟', c: ['تتضاعف', 'تصبح أربعة أضعاف', 'لا تتغير', 'تنخفض إلى النصف'], d: 1, a: h`\(E = \tfrac12 CV^2\): تزداد مع مربع الجهد.` },
         ],
       },
       {
-        id: 'rc-devresi', ad: 'RC devresi: şarj ve deşarj', sure: 35, kisa: 'Zaman sabiti, gecikme ve basit filtre',
-        hedefler: ['Zaman sabiti τ = R · C\'nin anlamını kavramak', 'Dolma ve boşalma eğrilerinden gerilimi hesaplamak', 'Belirli bir gerilime ulaşma süresini bulmak', 'RC\'yi gecikme, sıçrama filtresi ve alçak geçiren filtre olarak kullanmak'],
+        id: 'rc-devresi', ad: 'دائرة RC: الشحن والتفريغ', sure: 35, kisa: 'الثابت الزمني والتأخير ومرشح بسيط',
+        hedefler: ['فهم معنى الثابت الزمني τ = R · C', 'حساب الجهد من منحنيي الشحن والتفريغ', 'إيجاد زمن الوصول إلى جهد معيّن', 'استخدام RC للتأخير ولترشيح ارتداد الزر ومرشحًا منخفض التمرير'],
         anlatim: h`
-<p>Bir kondansatör bir direnç üzerinden dolduğunda gerilimi bir anda değil, giderek yavaşlayan bir eğriyle artar. Bu eğrinin hızını tek bir sayı belirler: <b>zaman sabiti</b>.</p>
+<p>عندما يُشحن مكثّف عبر مقاومة لا يرتفع جهده دفعة واحدة، بل على منحنى يتباطأ تدريجيًا. وسرعة هذا المنحنى يحددها عدد واحد: <b>الثابت الزمني</b>.</p>
 \[ \tau = R \cdot C \]
-<p>Ohm ile faradın çarpımı saniyedir: 10 kΩ ile 100 µF, \(10\,000 \cdot 0{,}0001 = 1\) s eder.</p>
-<figure data-devre="rc-devre" data-gerilim="1" data-yazi="DC çözüm son durumu gösterir: uzun süre sonra kondansatör kaynak gerilimine dolar ve akım sıfıra iner."></figure>
-<h3>Dolma (şarj)</h3>
-<p>Boş bir kondansatör, \(V\) kaynağına \(R\) üzerinden bağlandığında gerilimi şöyle artar:</p>
+<p>حاصل ضرب الأوم في الفاراد ثانية: 10 kΩ مع 100 µF تعطي \(10\,000 \cdot 0.0001 = 1\) s.</p>
+<figure data-devre="rc-devre" data-gerilim="1" data-yazi="حل DC يعرض الحالة النهائية: بعد مدة طويلة يُشحن المكثّف إلى جهد المصدر وينزل التيار إلى الصفر."></figure>
+<h3>الشحن</h3>
+<p>عندما يوصل مكثّف فارغ بمصدر \(V\) عبر \(R\) يرتفع جهده هكذا:</p>
 \[ v(t) = V\left(1 - e^{-t/\tau}\right) \]
-<table><thead><tr><th>Süre</th><th>1τ</th><th>2τ</th><th>3τ</th><th>4τ</th><th>5τ</th></tr></thead><tbody>
-<tr><td>Dolma oranı</td><td>%63,2</td><td>%86,5</td><td>%95,0</td><td>%98,2</td><td>%99,3</td></tr></tbody></table>
-<p>Pratikte <b>5τ sonra kondansatör dolmuş</b> kabul edilir. Başlangıçta boş kondansatör kısa devre gibidir; ilk anda akım \(V/R\)'dir ve sonra üstel olarak azalır: \(i(t) = (V/R)\, e^{-t/\tau}\).</p>
-<h3>Boşalma (deşarj)</h3>
-<p>\(V_0\) gerilimine dolu kondansatör bir direnç üzerinden boşalırken gerilim \(v(t) = V_0\, e^{-t/\tau}\) ile azalır. Bir τ sonra başlangıcın %36,8'ine iner.</p>
-<h3>Belirli bir gerilime ne zaman ulaşır?</h3>
-<p>Dolma formülünü \(t\) için çözünce: \(t = -\tau \ln\left(1 - \dfrac{v}{V}\right)\). Yarıya ulaşma süresi \(\tau \ln 2 \approx 0{,}693\,\tau\)'dur; 555 zamanlayıcıdaki 0,693 sayısı buradan gelir.</p>
-<h3>Nerelerde kullanılır?</h3>
-<ul><li><b>Gecikme</b>: devre enerjilenince bir girişi birkaç milisaniye geç yükseltmek (reset devreleri).</li>
-<li><b>Buton sıçrama filtresi</b>: buton basıldığında kontaklar birkaç milisaniye titreşir; 10 kΩ ve 100 nF (τ = 1 ms) bu titreşimi yumuşatır.</li>
-<li><b>Alçak geçiren filtre</b>: direncin arkasına toprağa bir kondansatör koyunca yüksek frekanslı gürültü kondansatörden toprağa kaçar. Kesim frekansı \(f_c = 1 / (2\pi R C)\)'dir; bu frekansta sinyal yaklaşık %70'ine düşer.</li></ul>
+<table><thead><tr><th>الزمن</th><th>1τ</th><th>2τ</th><th>3τ</th><th>4τ</th><th>5τ</th></tr></thead><tbody>
+<tr><td>نسبة الشحن</td><td>63.2%</td><td>86.5%</td><td>95.0%</td><td>98.2%</td><td>99.3%</td></tr></tbody></table>
+<p>في التطبيق <b>يُعدّ المكثّف مشحونًا بعد 5τ</b>. وفي البداية يكون المكثّف الفارغ كدائرة قصر؛ فالتيار في اللحظة الأولى \(V/R\)، ثم يتناقص أُسّيًا: \(i(t) = (V/R)\, e^{-t/\tau}\).</p>
+<h3>التفريغ</h3>
+<p>عندما يُفرَّغ مكثّف مشحون إلى الجهد \(V_0\) عبر مقاومة ينخفض الجهد وفق \(v(t) = V_0\, e^{-t/\tau}\). وبعد τ واحد ينزل إلى 36.8% من قيمته الأولى.</p>
+<h3>متى يبلغ جهدًا معيّنًا؟</h3>
+<p>بحل علاقة الشحن بالنسبة إلى \(t\): \(t = -\tau \ln\left(1 - \dfrac{v}{V}\right)\). وزمن الوصول إلى النصف \(\tau \ln 2 \approx 0.693\,\tau\)؛ ومن هنا يأتي العدد 0.693 في المؤقّت 555.</p>
+<h3>أين يُستخدم؟</h3>
+<ul><li><b>التأخير</b>: رفع دخل بعد بضعة أجزاء من الألف من الثانية من وصول الطاقة إلى الدائرة (دوائر إعادة الضبط).</li>
+<li><b>ترشيح ارتداد الزر</b>: عند الضغط على زر تهتز التلامسات بضعة أجزاء من الألف من الثانية؛ و10 kΩ مع 100 nF (τ = 1 ms) تنعّم هذا الاهتزاز.</li>
+<li><b>المرشح منخفض التمرير</b>: عند وضع مكثّف إلى الأرضي بعد المقاومة يتسرّب الضجيج عالي التردد عبر المكثّف إلى الأرضي. وتردد القطع \(f_c = 1 / (2\pi R C)\)؛ وعند هذا التردد تنخفض الإشارة إلى نحو 70% من قيمتها.</li></ul>
 <div data-hesap="rc"></div>`,
         formuller: [
-          { ad: 'Zaman sabiti', tex: h`\tau = R \cdot C`, degiskenler: [[h`\tau`, 'zaman sabiti', 's'], ['R', 'direnç', 'Ω'], ['C', 'kapasite', 'F']] },
-          { ad: 'Dolma', tex: h`v(t) = V\left(1 - e^{-t/\tau}\right)`, degiskenler: [['v(t)', 't anındaki kondansatör gerilimi', 'V'], ['V', 'kaynak gerilimi', 'V']] },
-          { ad: 'Boşalma', tex: h`v(t) = V_0\, e^{-t/\tau}`, degiskenler: [['V_0', 'başlangıç gerilimi', 'V']] },
-          { ad: 'Belirli gerilime ulaşma süresi', tex: h`t = -\tau \ln\!\left(1 - \frac{v}{V}\right)`, degiskenler: [['v', 'ulaşılmak istenen gerilim', 'V']] },
-          { ad: 'RC kesim frekansı', tex: h`f_c = \frac{1}{2\pi R C}`, degiskenler: [['f_c', 'kesim frekansı', 'Hz']] },
+          { ad: 'الثابت الزمني', tex: h`\tau = R \cdot C`, degiskenler: [[h`\tau`, 'الثابت الزمني', 's'], ['R', 'المقاومة', 'Ω'], ['C', 'kapasite', 'F']] },
+          { ad: 'الشحن', tex: h`v(t) = V\left(1 - e^{-t/\tau}\right)`, degiskenler: [['v(t)', 'جهد المكثّف في اللحظة t', 'V'], ['V', 'جهد المصدر', 'V']] },
+          { ad: 'التفريغ', tex: h`v(t) = V_0\, e^{-t/\tau}`, degiskenler: [['V_0', 'الجهد الابتدائي', 'V']] },
+          { ad: 'زمن الوصول إلى جهد معيّن', tex: h`t = -\tau \ln\!\left(1 - \frac{v}{V}\right)`, degiskenler: [['v', 'الجهد المراد الوصول إليه', 'V']] },
+          { ad: 'تردد القطع لدائرة RC', tex: h`f_c = \frac{1}{2\pi R C}`, degiskenler: [['f_c', 'تردد القطع', 'Hz']] },
         ],
         ornekler: [
-          { soru: h`<p>R = 10 kΩ, C = 100 µF, kaynak 5 V. Zaman sabiti nedir? 1 s sonra kondansatör gerilimi kaç volttur?</p>`, adimlar: [h`τ = 10 000 · 0,0001 = 1 s`, h`v(1 s) = 5 · (1 − e<sup>−1</sup>) = 5 · 0,632 = 3,16 V`, h`5τ = 5 s sonra yaklaşık 4,97 V: dolmuş sayılır`], sonuc: 'τ = 1 s; 3,16 V' },
-          { soru: h`<p>Bir mikrodenetleyici girişi 2 V'u "1" olarak görüyor. Giriş 3,3 V'a 100 kΩ ve 1 µF üzerinden dolarsa ne kadar sonra "1" okunur?</p>`, adimlar: [h`τ = 100 000 · 10<sup>−6</sup> = 0,1 s`, h`t = −0,1 · ln(1 − 2 / 3,3) = −0,1 · ln(0,394)`, h`ln(0,394) = −0,931 → t = 0,093 s`], sonuc: 'Yaklaşık 93 ms' },
-          { soru: h`<p>1 kΩ ve 100 nF ile kurulan alçak geçiren filtrenin kesim frekansı nedir?</p>`, adimlar: [h`f<sub>c</sub> = 1 / (2π · 1000 · 100 · 10<sup>−9</sup>)`, h`= 1 / (6,283 · 10<sup>−4</sup>) = 1592 Hz`], sonuc: 'Yaklaşık 1,6 kHz' },
+          { soru: h`<p>R = 10 kΩ وC = 100 µF والمصدر 5 V. ما الثابت الزمني؟ وكم فولتًا جهد المكثّف بعد 1 s؟</p>`, adimlar: [h`τ = 10 000 · 0.0001 = 1 s`, h`v(1 s) = 5 · (1 − e<sup>−1</sup>) = 5 · 0.632 = 3.16 V`, h`بعد 5τ = 5 s يكون نحو 4.97 V: يُعدّ مشحونًا`], sonuc: 'τ = 1 s؛ 3.16 V' },
+          { soru: h`<p>دخل متحكّم دقيق يعتبر 2 V منطق "1". إذا شُحن الدخل إلى 3.3 V عبر 100 kΩ و1 µF، فبعد كم يُقرأ "1"؟</p>`, adimlar: [h`τ = 100 000 · 10<sup>−6</sup> = 0.1 s`, h`t = −0.1 · ln(1 − 2 / 3.3) = −0.1 · ln(0.394)`, h`ln(0.394) = −0.931 → t = 0.093 s`], sonuc: 'نحو 93 ms' },
+          { soru: h`<p>ما تردد القطع لمرشح منخفض التمرير مبني من 1 kΩ و100 nF؟</p>`, adimlar: [h`f<sub>c</sub> = 1 / (2π · 1000 · 100 · 10<sup>−9</sup>)`, h`= 1 / (6.283 · 10<sup>−4</sup>) = 1592 Hz`], sonuc: 'نحو 1.6 kHz' },
         ],
         odevler: [
-          { soru: h`<p>R = 47 kΩ, C = 10 µF. Zaman sabitini ve dolma süresini (5τ) bul.</p>`, cevap: 'τ = 0,47 s; 5τ = 2,35 s', cozum: [h`τ = 47 000 · 10 · 10<sup>−6</sup> = 0,47 s`, h`5τ = 2,35 s`], zorluk: 'kolay' },
-          { soru: h`<p>9 V'a dolu 100 µF'lık kondansatör 10 kΩ üzerinden boşalıyor. 2 s sonra gerilimi kaçtır?</p>`, cevap: 'Yaklaşık 1,22 V', cozum: [h`τ = 10 000 · 0,0001 = 1 s`, h`v = 9 · e<sup>−2</sup> = 9 · 0,135 = 1,22 V`], zorluk: 'kolay' },
-          { soru: h`<p>Buton sıçrama filtresinde 10 kΩ ve 100 nF kullanılıyor. Zaman sabiti ve tam yerleşme süresi nedir?</p>`, cevap: 'τ = 1 ms; yaklaşık 5 ms', cozum: [h`τ = 10 000 · 100 · 10<sup>−9</sup> = 10<sup>−3</sup> s = 1 ms`, h`5τ = 5 ms; buton titreşimleri genellikle bu süreden kısadır.`], zorluk: 'kolay' },
-          { soru: h`<p>R = 10 kΩ ile kesim frekansı 1 kHz olan bir alçak geçiren filtre için kondansatör kaç olmalı? E12'den seç ve gerçek kesim frekansını bul.</p>`, cevap: 'Yaklaşık 15,9 nF; 15 nF seçilir, f<sub>c</sub> ≈ 1,06 kHz', cozum: [h`C = 1 / (2π · R · f<sub>c</sub>) = 1 / (6,283 · 10 000 · 1000) = 15,9 nF`, h`E12: 15 nF; f<sub>c</sub> = 1 / (6,283 · 10 000 · 15 · 10<sup>−9</sup>) = 1061 Hz`], zorluk: 'orta' },
-          { soru: h`<p>Bir LED, 5 V'luk bir RC devresindeki kondansatör gerilimi 2,5 V'a ulaşınca yanıyor. C = 100 µF ile 5 saniyelik gecikme için R ne olmalı?</p>`, cevap: 'Yaklaşık 72 kΩ (68 kΩ ile 4,7 s, 75 kΩ ile 5,2 s)', cozum: [h`Yarıya ulaşma süresi t = 0,693 · τ`, h`τ = 5 / 0,693 = 7,21 s`, h`R = τ / C = 7,21 / 0,0001 = 72,1 kΩ`, h`E24'te 68 kΩ (4,7 s) ya da 75 kΩ (5,2 s). Elektrolitik kondansatörün toleransı %20 olabileceği için süre zaten kesin olmaz.`], zorluk: 'zor' },
+          { soru: h`<p>R = 47 kΩ وC = 10 µF. أوجد الثابت الزمني وزمن الشحن (5τ).</p>`, cevap: 'τ = 0.47 s؛ 5τ = 2.35 s', cozum: [h`τ = 47 000 · 10 · 10<sup>−6</sup> = 0.47 s`, h`5τ = 2.35 s`], zorluk: 'kolay' },
+          { soru: h`<p>مكثّف 100 µF مشحون إلى 9 V يُفرَّغ عبر 10 kΩ. كم جهده بعد 2 s؟</p>`, cevap: 'نحو 1.22 V', cozum: [h`τ = 10 000 · 0.0001 = 1 s`, h`v = 9 · e<sup>−2</sup> = 9 · 0.135 = 1.22 V`], zorluk: 'kolay' },
+          { soru: h`<p>في مرشح ارتداد الزر تُستخدم 10 kΩ و100 nF. ما الثابت الزمني وزمن الاستقرار الكامل؟</p>`, cevap: 'τ = 1 ms؛ ونحو 5 ms', cozum: [h`τ = 10 000 · 100 · 10<sup>−9</sup> = 10<sup>−3</sup> s = 1 ms`, h`5τ = 5 ms؛ واهتزازات الزر عادةً أقصر من هذه المدة.`], zorluk: 'kolay' },
+          { soru: h`<p>كم يجب أن يكون المكثّف لمرشح منخفض التمرير تردد قطعه 1 kHz مع R = 10 kΩ؟ اختره من E12 وأوجد تردد القطع الحقيقي.</p>`, cevap: 'نحو 15.9 nF؛ يُختار 15 nF، وf<sub>c</sub> ≈ 1.06 kHz', cozum: [h`C = 1 / (2π · R · f<sub>c</sub>) = 1 / (6.283 · 10 000 · 1000) = 15.9 nF`, h`E12: 15 nF؛ f<sub>c</sub> = 1 / (6.283 · 10 000 · 15 · 10<sup>−9</sup>) = 1061 Hz`], zorluk: 'orta' },
+          { soru: h`<p>يضيء LED عندما يبلغ جهد المكثّف في دائرة RC بجهد 5 V قيمة 2.5 V. كم يجب أن تكون R لتأخير 5 ثوانٍ مع C = 100 µF؟</p>`, cevap: 'نحو 72 kΩ (مع 68 kΩ يكون 4.7 s، ومع 75 kΩ يكون 5.2 s)', cozum: [h`زمن الوصول إلى النصف t = 0.693 · τ`, h`τ = 5 / 0.693 = 7.21 s`, h`R = τ / C = 7.21 / 0.0001 = 72.1 kΩ`, h`من E24: 68 kΩ (4.7 s) أو 75 kΩ (5.2 s). ولأن سماحية المكثّف الكهرلي قد تبلغ 20% فالزمن ليس دقيقًا أصلًا.`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'τ = 1 ms olan bir RC devresinde 1 ms sonra kondansatör son gerilimin yaklaşık yüzde kaçına ulaşır?', c: ['%50', '%63', '%86', '%100'], d: 1, a: h`\(1 - e^{-1} \approx 0{,}632\).` },
-          { s: 'Kaç zaman sabiti sonra kondansatör dolmuş kabul edilir?', c: ['1τ', '2τ', '5τ', '10τ'], d: 2, a: '5τ sonra fark %1\'in altındadır.' },
-          { s: 'Direnç iki katına çıkarsa dolma süresi ne olur?', c: ['Yarıya iner', 'Değişmez', 'İki katına çıkar', 'Dört katına çıkar'], d: 2, a: 'τ = R · C; R ile doğru orantılı.' },
+          { s: 'في دائرة RC ثابتها الزمني τ = 1 ms، إلى نحو كم في المئة من الجهد النهائي يصل المكثّف بعد 1 ms؟', c: ['50%', '63%', '86%', '100%'], d: 1, a: h`\(1 - e^{-1} \approx 0.632\).` },
+          { s: 'بعد كم ثابتًا زمنيًا يُعدّ المكثّف مشحونًا؟', c: ['1τ', '2τ', '5τ', '10τ'], d: 2, a: 'بعد 5τ يكون الفرق أقل من 1%.' },
+          { s: 'إذا تضاعفت المقاومة فماذا يحدث لزمن الشحن؟', c: ['تنخفض إلى النصف', 'لا تتغير', 'تتضاعف', 'تصبح أربعة أضعاف'], d: 2, a: 'τ = R · C؛ فهو يتناسب طرديًا مع R.' },
         ],
       },
       {
-        id: 'bobin-ve-ac', ad: 'Bobin, RL devresi ve AC\'de reaktans', sure: 40, kisa: 'Bobinin ters gerilimi, serbest geçiş diyotu, XC ve XL',
-        hedefler: ['Bobinin akım değişimine nasıl karşı koyduğunu anlamak', 'RL zaman sabitini ve bobindeki enerjiyi hesaplamak', 'Akımı kesilen bobinin neden tehlikeli gerilim ürettiğini ve diyotla nasıl korunduğunu bilmek', 'AC\'de kondansatör ve bobin reaktansını, rezonansı hesaplamak'],
+        id: 'bobin-ve-ac', ad: 'الملف ودائرة RL والمفاعلة في التيار المتناوب', sure: 40, kisa: 'الجهد العكسي للملف، وثنائي الإخماد، وXC وXL',
+        hedefler: ['فهم كيف يقاوم الملف تغيّر التيار', 'حساب الثابت الزمني لدائرة RL والطاقة في الملف', 'معرفة لماذا يولّد الملف جهدًا خطرًا عند قطع تياره وكيف يُحمى بثنائي', 'حساب مفاعلة المكثّف والملف والرنين في التيار المتناوب'],
         anlatim: h`
-<p>Bobin (indüktör), bir telin sarılmasıyla yapılır. İçinden akım geçince bir manyetik alan oluşur ve enerji bu alanda depolanır. Bobinin temel huyu <b>akımdaki değişime karşı koymaktır</b>:</p>
+<p>يُصنع الملف (المحثّ) بلفّ سلك. وعندما يمرّ فيه تيار يتكوّن مجال مغناطيسي وتُخزّن الطاقة في هذا المجال. والطبع الأساسي للملف هو <b>مقاومة التغيّر في التيار</b>:</p>
 \[ v = L \frac{di}{dt} \]
-<p>Burada \(L\) endüktanstır, birimi <b>henry</b> (H). Akım sabitse bobin üzerinde (telin küçük direnci dışında) gerilim yoktur: DC'de kararlı durumda bobin bir tel gibidir. Akım hızla değişmeye zorlanırsa bobin büyük bir gerilim üretir.</p>
-<h3>RL devresi</h3>
-<p>Bir bobin bir direnç üzerinden DC kaynağa bağlanınca akım bir anda değil, üstel olarak artar: \(i(t) = (V/R)(1 - e^{-t/\tau})\). Buradaki zaman sabiti \(\tau = L/R\)'dir. Kondansatörde gerilim, bobinde ise akım aniden değişemez.</p>
-<h3>Akımı kesince: ters gerilim</h3>
-<p>Bir röle bobininden 70 mA geçerken transistör bu akımı bir mikrosaniyede keserse, \(di/dt\) çok büyük olur ve bobin akımı sürdürmek için uçlarında yüzlerce, hatta binlerce volt üretir. Bu gerilim transistörü bozar, anahtar kontaklarında kıvılcım yapar.</p>
-<p>Çözüm basittir: bobine ters yönde paralel bir <b>serbest geçiş diyotu</b> (flyback diyotu) bağlanır. Normal çalışmada diyot ters kutuplandığı için iletmez. Akım kesildiğinde bobin akımı diyot üzerinden döner ve gerilim yaklaşık 0,7 V'ta kalır; enerji diyotta ve bobinin direncinde yavaşça harcanır.</p>
-<figure data-devre="role" data-yazi="Röle bobini (K1) ve ona ters paralel bağlı D1. Normal çalışmada D1 kesimde; transistör kapanınca bobin akımı D1 üzerinden döner."></figure>
-<p>Bobindeki enerji \(E = \tfrac12 L I^2\)'dir. Anahtarlamalı güç kaynakları bu enerjiyi bilerek depolayıp bırakarak gerilimi düşürür ya da yükseltir.</p>
-<h3>AC'ye kısa bir giriş</h3>
-<p>Şebeke gerilimi sinüs biçimindedir. Saniyedeki salınım sayısı <b>frekans</b>tır (\(f\), Hz; Türkiye'de 50 Hz), bir salınımın süresi periyottur (\(T = 1/f\)). Sinüsün en büyük değeri <b>tepe</b> değeridir. Aynı ısıyı üreten DC gerilime <b>etkin değer</b> (RMS) denir: \(V_{etkin} = V_{tepe} / \sqrt{2}\). Prizdeki 230 V etkin değerdir; tepesi yaklaşık 325 V'tur.</p>
-<h3>Reaktans</h3>
-<p>Kondansatör ve bobin AC'ye frekansa bağlı bir karşı koyma gösterir. Buna <b>reaktans</b> denir, birimi ohmdur:</p>
+<p>هنا \(L\) هي المحاثّة، ووحدتها <b>الهنري</b> (H). إذا كان التيار ثابتًا فلا جهد على الملف (عدا مقاومة السلك الصغيرة): ففي التيار المستمر وفي الحالة المستقرة يكون الملف كسلك. وإذا أُجبر التيار على التغير بسرعة ولّد الملف جهدًا كبيرًا.</p>
+<h3>دائرة RL</h3>
+<p>عندما يوصل ملف بمصدر DC عبر مقاومة لا يرتفع التيار دفعة واحدة بل أُسّيًا: \(i(t) = (V/R)(1 - e^{-t/\tau})\). والثابت الزمني هنا \(\tau = L/R\). ففي المكثّف لا يتغير الجهد فجأة، وفي الملف لا يتغير التيار فجأة.</p>
+<h3>عند قطع التيار: الجهد العكسي</h3>
+<p>إذا كان يمرّ في ملف مرحّل 70 mA وقطع الترانزستور هذا التيار في ميكروثانية واحدة كان \(di/dt\) كبيرًا جدًا، فيولّد الملف على طرفيه مئات بل آلاف الفولتات ليحافظ على التيار. وهذا الجهد يتلف الترانزستور ويُحدث شرارة في تلامسات المفتاح.</p>
+<p>والحل بسيط: يوصل بالملف على التوازي وبالاتجاه المعاكس <b>ثنائي إخماد</b> (flyback). في التشغيل العادي لا يوصل الثنائي لأنه في انحياز عكسي. وعند قطع التيار يدور تيار الملف عبر الثنائي ويبقى الجهد عند نحو 0.7 V؛ وتُستهلك الطاقة ببطء في الثنائي وفي مقاومة الملف.</p>
+<figure data-devre="role" data-yazi="ملف المرحّل (K1) والثنائي D1 موصول معه على التوازي ومعكوسًا. في التشغيل العادي يكون D1 في القطع؛ وعندما يُطفأ الترانزستور يدور تيار الملف عبر D1."></figure>
+<p>الطاقة في الملف \(E = \tfrac12 L I^2\). ومزوّدات الطاقة التبديلية تخزّن هذه الطاقة وتطلقها عن قصد لتخفض الجهد أو ترفعه.</p>
+<h3>مدخل قصير إلى التيار المتناوب</h3>
+<p>جهد الشبكة على شكل موجة جيبية. وعدد الذبذبات في الثانية هو <b>التردد</b> (\(f\)، Hz؛ وهو 50 Hz في تركيا وفي أغلب البلدان العربية)، وزمن الذبذبة الواحدة هو الدور (\(T = 1/f\)). وأكبر قيمة للموجة الجيبية هي <b>القيمة العظمى</b>. والجهد المستمر الذي ينتج الحرارة نفسها يسمى <b>القيمة الفعّالة</b> (RMS): \(V_{rms} = V_{peak} / \sqrt{2}\). والـ 230 V في المقبس قيمة فعّالة؛ وقيمتها العظمى نحو 325 V.</p>
+<h3>المفاعلة</h3>
+<p>يبدي المكثّف والملف للتيار المتناوب إعاقة تتوقف على التردد. وتسمى <b>المفاعلة</b>، ووحدتها الأوم:</p>
 \[ X_C = \frac{1}{2\pi f C} \qquad X_L = 2\pi f L \]
-<p>Frekans arttıkça kondansatörün reaktansı azalır (yüksek frekansı geçirir), bobininki artar (yüksek frekansı engeller). İkisinin eşit olduğu frekansa <b>rezonans frekansı</b> denir: \(f_0 = 1/(2\pi\sqrt{LC})\). Radyo alıcıları istasyon seçmek için bu ilkeyi kullanır. Direnç ve reaktansın birlikte oluşturduğu toplam karşı koymaya <b>empedans</b> (Z) denir.</p>
+<p>كلما زاد التردد قلّت مفاعلة المكثّف (فهو يمرّر التردد العالي)، وزادت مفاعلة الملف (فهو يعيق التردد العالي). والتردد الذي تتساويان عنده يسمى <b>تردد الرنين</b>: \(f_0 = 1/(2\pi\sqrt{LC})\). وأجهزة الاستقبال الراديوي تستخدم هذا المبدأ لاختيار المحطة. والإعاقة الكلية التي تكوّنها المقاومة والمفاعلة معًا تسمى <b>المعاوقة</b> (Z).</p>
 <div data-hesap="reaktans"></div>`,
         formuller: [
-          { ad: 'Bobin gerilimi', tex: h`v = L \frac{di}{dt}`, degiskenler: [['L', 'endüktans', 'H'], [h`di/dt`, 'akımın değişim hızı', 'A/s']] },
-          { ad: 'RL zaman sabiti', tex: h`\tau = \frac{L}{R}`, degiskenler: [[h`\tau`, 'zaman sabiti', 's'], ['R', 'devredeki toplam direnç', 'Ω']] },
-          { ad: 'Bobindeki enerji', tex: h`E = \tfrac{1}{2} L I^2`, degiskenler: [['E', 'enerji', 'J'], ['I', 'bobin akımı', 'A']] },
-          { ad: 'Reaktanslar', tex: h`X_L = 2\pi f L, \qquad X_C = \frac{1}{2\pi f C}`, degiskenler: [['f', 'frekans', 'Hz'], ['X', 'reaktans', 'Ω']] },
-          { ad: 'Rezonans frekansı', tex: h`f_0 = \frac{1}{2\pi\sqrt{LC}}`, degiskenler: [['f_0', 'rezonans frekansı', 'Hz']] },
-          { ad: 'Etkin değer (sinüs)', tex: h`V_{etkin} = \frac{V_{tepe}}{\sqrt{2}}`, degiskenler: [['V_{tepe}', 'tepe değeri', 'V']] },
+          { ad: 'جهد الملف', tex: h`v = L \frac{di}{dt}`, degiskenler: [['L', 'المحاثّة', 'H'], [h`di/dt`, 'سرعة تغيّر التيار', 'A/s']] },
+          { ad: 'الثابت الزمني لدائرة RL', tex: h`\tau = \frac{L}{R}`, degiskenler: [[h`\tau`, 'الثابت الزمني', 's'], ['R', 'المقاومة الكلية في الدائرة', 'Ω']] },
+          { ad: 'الطاقة في الملف', tex: h`E = \tfrac{1}{2} L I^2`, degiskenler: [['E', 'enerji', 'J'], ['I', 'تيار الملف', 'A']] },
+          { ad: 'المفاعلتان', tex: h`X_L = 2\pi f L, \qquad X_C = \frac{1}{2\pi f C}`, degiskenler: [['f', 'frekans', 'Hz'], ['X', 'reaktans', 'Ω']] },
+          { ad: 'تردد الرنين', tex: h`f_0 = \frac{1}{2\pi\sqrt{LC}}`, degiskenler: [['f_0', 'تردد الرنين', 'Hz']] },
+          { ad: 'القيمة الفعّالة (للموجة الجيبية)', tex: h`V_{rms} = \frac{V_{peak}}{\sqrt{2}}`, degiskenler: [['V_{peak}', 'القيمة العظمى', 'V']] },
         ],
         ornekler: [
-          { soru: h`<p>10 mH'lik bir bobinin akımı 1 ms içinde düzgün olarak 0'dan 100 mA'e çıkıyor. Bobin üzerindeki gerilim nedir?</p>`, adimlar: [h`di/dt = 0,1 A / 0,001 s = 100 A/s`, h`v = L · di/dt = 0,01 · 100 = 1 V`], sonuc: '1 V' },
-          { soru: h`<p>100 mH'lik bir röle bobininden 70 mA geçiyor. Transistör bu akımı 1 µs'de keserse bobin ne kadar gerilim üretmeye çalışır?</p>`, adimlar: [h`di/dt = 0,07 / 10<sup>−6</sup> = 70 000 A/s`, h`v = 0,1 · 70 000 = 7000 V (teorik değer)`, h`Gerçekte gerilim transistör bozulana ya da bir yerde kıvılcım çakana kadar yükselir. Serbest geçiş diyotu bu gerilimi yaklaşık 0,7 V'ta tutar.`], sonuc: 'Binlerce volt: diyot şart' },
-          { soru: h`<p>100 nF'lık bir kondansatörün 50 Hz'de ve 10 kHz'de reaktansı nedir?</p>`, adimlar: [h`50 Hz: X<sub>C</sub> = 1 / (2π · 50 · 100 · 10<sup>−9</sup>) = 31,8 kΩ`, h`10 kHz: X<sub>C</sub> = 1 / (2π · 10 000 · 100 · 10<sup>−9</sup>) = 159 Ω`], sonuc: 'Düşük frekansta büyük, yüksek frekansta küçük: 31,8 kΩ ve 159 Ω' },
+          { soru: h`<p>يرتفع تيار ملف 10 mH بانتظام من 0 إلى 100 mA خلال 1 ms. كم الجهد على الملف؟</p>`, adimlar: [h`di/dt = 0.1 A / 0.001 s = 100 A/s`, h`v = L · di/dt = 0.01 · 100 = 1 V`], sonuc: '1 V' },
+          { soru: h`<p>يمرّ في ملف مرحّل 100 mH تيار 70 mA. إذا قطع الترانزستور هذا التيار خلال 1 µs فكم الجهد الذي يحاول الملف توليده؟</p>`, adimlar: [h`di/dt = 0.07 / 10<sup>−6</sup> = 70 000 A/s`, h`v = 0.1 · 70 000 = 7000 V (قيمة نظرية)`, h`في الواقع يرتفع الجهد حتى يتلف الترانزستور أو تقفز شرارة في مكان ما. وثنائي الإخماد يُبقي هذا الجهد عند نحو 0.7 V.`], sonuc: 'آلاف الفولتات: الثنائي ضروري' },
+          { soru: h`<p>ما مفاعلة مكثّف 100 nF عند 50 Hz وعند 10 kHz؟</p>`, adimlar: [h`50 Hz: X<sub>C</sub> = 1 / (2π · 50 · 100 · 10<sup>−9</sup>) = 31.8 kΩ`, h`10 kHz: X<sub>C</sub> = 1 / (2π · 10 000 · 100 · 10<sup>−9</sup>) = 159 Ω`], sonuc: 'كبيرة في التردد المنخفض وصغيرة في التردد العالي: 31.8 kΩ و159 Ω' },
         ],
         odevler: [
-          { soru: h`<p>50 mH'lik bobin 10 Ω'luk direnç üzerinden DC kaynağa bağlanıyor. Zaman sabiti nedir?</p>`, cevap: '5 ms', cozum: [h`τ = L / R = 0,05 / 10 = 0,005 s`], zorluk: 'kolay' },
-          { soru: h`<p>1 mH'lik bobinin 1 kHz'deki ve 100 kHz'deki reaktansını bul.</p>`, cevap: '6,28 Ω ve 628 Ω', cozum: [h`X<sub>L</sub> = 2π · 1000 · 0,001 = 6,28 Ω`, h`X<sub>L</sub> = 2π · 100 000 · 0,001 = 628 Ω`], zorluk: 'kolay' },
-          { soru: h`<p>L = 10 mH ve C = 100 nF ile kurulan devrenin rezonans frekansı nedir?</p>`, cevap: 'Yaklaşık 5,03 kHz', cozum: [h`LC = 0,01 · 10<sup>−7</sup> = 10<sup>−9</sup>`, h`√(LC) = 3,16 · 10<sup>−5</sup>`, h`f<sub>0</sub> = 1 / (2π · 3,16 · 10<sup>−5</sup>) = 5033 Hz`], zorluk: 'orta' },
-          { soru: h`<p>Şebekenin etkin değeri 230 V. Tepe değeri kaçtır? 12 V etkin çıkışlı bir trafonun tepe gerilimi kaçtır?</p>`, cevap: 'Yaklaşık 325 V ve 17 V', cozum: [h`230 · √2 = 325 V`, h`12 · √2 = 16,97 V`], zorluk: 'kolay' },
-          { soru: h`<p>22 µH'lik bir güç bobininden 3 A geçerken ne kadar enerji depolanır?</p>`, cevap: '99 µJ', cozum: [h`E = 0,5 · 22 · 10<sup>−6</sup> · 3² = 99 · 10<sup>−6</sup> J`], zorluk: 'kolay' },
+          { soru: h`<p>يوصل ملف 50 mH بمصدر DC عبر مقاومة 10 Ω. ما الثابت الزمني؟</p>`, cevap: '5 ms', cozum: [h`τ = L / R = 0.05 / 10 = 0.005 s`], zorluk: 'kolay' },
+          { soru: h`<p>أوجد مفاعلة ملف 1 mH عند 1 kHz وعند 100 kHz.</p>`, cevap: '6.28 Ω و628 Ω', cozum: [h`X<sub>L</sub> = 2π · 1000 · 0.001 = 6.28 Ω`, h`X<sub>L</sub> = 2π · 100 000 · 0.001 = 628 Ω`], zorluk: 'kolay' },
+          { soru: h`<p>ما تردد الرنين لدائرة مبنية من L = 10 mH وC = 100 nF؟</p>`, cevap: 'نحو 5.03 kHz', cozum: [h`LC = 0.01 · 10<sup>−7</sup> = 10<sup>−9</sup>`, h`√(LC) = 3.16 · 10<sup>−5</sup>`, h`f<sub>0</sub> = 1 / (2π · 3.16 · 10<sup>−5</sup>) = 5033 Hz`], zorluk: 'orta' },
+          { soru: h`<p>القيمة الفعّالة للشبكة 230 V. كم قيمتها العظمى؟ وكم الجهد الأعظمي لمحوّل خرجه الفعّال 12 V؟</p>`, cevap: 'نحو 325 V و17 V', cozum: [h`230 · √2 = 325 V`, h`12 · √2 = 16.97 V`], zorluk: 'kolay' },
+          { soru: h`<p>كم الطاقة المخزّنة في ملف قدرة 22 µH يمرّ فيه 3 A؟</p>`, cevap: '99 µJ', cozum: [h`E = 0.5 · 22 · 10<sup>−6</sup> · 3² = 99 · 10<sup>−6</sup> J`], zorluk: 'kolay' },
         ],
         test: [
-          { s: 'Frekans artınca kondansatörün reaktansı ne olur?', c: ['Artar', 'Azalır', 'Değişmez', 'Önce artar sonra azalır'], d: 1, a: h`\(X_C = 1/(2\pi f C)\): frekansla ters orantılı.` },
-          { s: 'Akımı aniden kesilen bir bobin ne yapar?', c: ['Hiçbir şey olmaz', 'Uçlarında büyük bir ters gerilim oluşur', 'Akım bir anda sıfır olur', 'Kondansatöre dönüşür'], d: 1, a: h`\(v = L\,di/dt\); çok hızlı değişim çok büyük gerilim demektir.` },
-          { s: '12 V etkin AC\'nin tepe değeri yaklaşık kaçtır?', c: ['8,5 V', '12 V', '17 V', '24 V'], d: 2, a: '12 · 1,414 ≈ 17 V.' },
+          { s: 'ماذا يحدث لمفاعلة المكثّف إذا زاد التردد؟', c: ['تزداد', 'تقل', 'لا تتغير', 'تزداد ثم تقل'], d: 1, a: h`\(X_C = 1/(2\pi f C)\): تتناسب عكسيًا مع التردد.` },
+          { s: 'ماذا يفعل ملف قُطع تياره فجأة؟', c: ['لا يحدث شيء', 'يتكوّن على طرفيه جهد عكسي كبير', 'يصبح التيار صفرًا في لحظة', 'يتحوّل إلى مكثّف'], d: 1, a: h`\(v = L\,di/dt\)؛ والتغير السريع جدًا يعني جهدًا كبيرًا جدًا.` },
+          { s: 'كم القيمة العظمى تقريبًا لتيار متناوب قيمته الفعّالة 12 V؟', c: ['8.5 V', '12 V', '17 V', '24 V'], d: 2, a: '12 · 1.414 ≈ 17 V.' },
         ],
       },
     ],

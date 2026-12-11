@@ -3,177 +3,177 @@
   'use strict';
   const h = String.raw;
   window.DA.paket({
-    no: 6, id: 'mosfet', ad: 'MOSFET',
-    ozet: 'Gerilimle kontrol edilen anahtar: N ve P kanal, eşik gerilimi, RDS(on), alçak ve yüksek taraf anahtarlama, ters polarite koruması, ısıl hesap.',
+    no: 6, id: 'mosfet', ad: 'الموسفت',
+    ozet: 'مفتاح يُتحكم فيه بالجهد: قناة N وقناة P، وجهد العتبة، وRDS(on)، والتبديل في الجانبين المنخفض والمرتفع، والحماية من عكس القطبية، والحساب الحراري.',
     dersler: [
       {
-        id: 'mosfet-yapisi', ad: 'MOSFET\'in yapısı: N-kanal ve P-kanal', sure: 30, kisa: 'Kapı, drain, source; eşik gerilimi ve gövde diyotu',
-        hedefler: ['MOSFET\'in uçlarını ve gerilimle nasıl kontrol edildiğini anlamak', 'N-kanal ve P-kanal sembollerini ve açılma koşullarını bilmek', 'Eşik gerilimi ile tam iletim arasındaki farkı kavramak', 'Gövde diyotunu ve kapı kapasitesini tanımak'],
+        id: 'mosfet-yapisi', ad: 'بنية الموسفت: قناة N وقناة P', sure: 30, kisa: 'البوابة والمصرف والمنبع؛ وجهد العتبة والثنائي الداخلي',
+        hedefler: ['فهم أطراف الموسفت وكيف يُتحكم فيه بالجهد', 'معرفة رمزي قناة N وقناة P وشروط التشغيل', 'فهم الفرق بين جهد العتبة والتوصيل الكامل', 'التعرّف على الثنائي الداخلي وسعة البوابة'],
         anlatim: h`
-<p><b>MOSFET</b> (metal oksit yarı iletken alan etkili transistör), BJT gibi bir akımı kontrol eder; ama bunu <b>akımla değil gerilimle</b> yapar. Kontrol ucu, ince bir oksit tabakasıyla kanaldan yalıtılmıştır; bu yüzden DC'de neredeyse hiç akım çekmez.</p>
-<h3>Uçlar</h3>
-<ul><li><b>Gate (G, kapı)</b>: kontrol ucu.</li><li><b>Drain (D, akaç)</b>: N-kanalda yük akımının girdiği uç.</li><li><b>Source (S, kaynak)</b>: N-kanalda genellikle toprağa bağlanan uç. Kapı gerilimi her zaman source'a göre ölçülür: \(V_{GS}\).</li></ul>
-<h3>Nasıl açılır?</h3>
-<p>N-kanal bir MOSFET'te kapı, source'a göre <b>eşik gerilimini</b> (\(V_{GS(th)}\)) geçince drain ile source arasında iletken bir kanal oluşur. Kapı gerilimi arttıkça kanal genişler ve drain ile source arasındaki direnç küçülür. Tam açıkken bu direnç çok küçüktür (miliohm seviyesi) ve <b>RDS(on)</b> olarak verilir. Kapı gerilimi kalkınca MOSFET kapanır; bu türe normalde kapalı (enhancement) MOSFET denir ve en yaygın olanıdır.</p>
-<p>P-kanal MOSFET'te her şey terstir: kapı, source'tan eşik kadar <b>aşağı</b> çekilince açılır (\(V_{GS}\) eksidir) ve akım source'tan drain'e akar.</p>
-<p>Sembolde kapı çizgisinin kanaldan ayrı çizilmesi yalıtımı gösterir. Ok, N-kanalda kanala doğru içeri, P-kanalda dışarı bakar.</p>
-<div class="kutu dikkat"><b>Eşik gerilimi tam iletim değildir</b>VGS(th), kanalın açılmaya <b>başladığı</b> gerilimdir; datasheet'te genellikle yalnızca 250 µA akım için verilir. Amperleri taşımak için çok daha yüksek kapı gerilimi gerekir. Hangi gerilimde iyi iletim olduğunu RDS(on) satırının yanında yazan VGS söyler: "RDS(on) = 25 mΩ, VGS = 5 V" gibi. Kapısı 4,5 V ya da daha azıyla tam açılabilen MOSFET'lere <b>logic level</b> denir.</div>
-<h3>Gövde diyotu</h3>
-<p>MOSFET'in yapısından dolayı source ile drain arasında kendiliğinden bir diyot bulunur. N-kanalda bu diyot source'tan drain'e doğru iletir. Normal alçak taraf kullanımda ters kutuplu kalır ve fark edilmez; ama ters polarite koruması ve seviye dönüştürücü gibi devreler bu diyottan yararlanır (sonraki dersler).</p>
-<h3>Kapı bir kondansatördür</h3>
-<p>Kapı DC akım çekmez, ama kanaldan yalıtılmış olduğu için bir kondansatör gibidir. Açıp kapamak için bu kondansatörü doldurup boşaltmak gerekir; gereken yük datasheet'te \(Q_g\) (toplam kapı yükü) olarak verilir. Hızlı anahtarlamada kapıyı süren devrenin akımı önem kazanır: süre yaklaşık \(t = Q_g / I_g\)'dir.</p>
-<div class="kutu not"><b>Statik elektrik</b>Kapı oksidi çok incedir ve statik elektrikle delinebilir. MOSFET'leri bacaklarından tutmadan önce topraklanmış bir yüzeye dokun.</div>
-<h3>Çalışma bölgeleri (kısaca)</h3>
-<p>Kesimde (\(V_{GS} < V_{GS(th)}\)) akım geçmez. Kapı güçlü sürülüp drain gerilimi küçükken MOSFET küçük bir direnç gibi davranır (doğrusal ya da omik bölge); anahtar olarak kullanım budur. Kapı zayıf sürülürse akım kapı gerilimiyle sınırlanır ve MOSFET bir akım kaynağı gibi davranır. MOSFET'te bu bölgenin adı da "doyum"dur, ama BJT'deki doyumla <b>anlamı terstir</b>; karıştırma. Anahtarlamada amaç kapıyı tam açıp omik bölgede kalmaktır.</p>`,
+<p><b>الموسفت</b> (MOSFET، ترانزستور تأثير المجال بأشباه موصلات من أكسيد المعدن) يتحكم بتيار كما يفعل BJT؛ لكنه يفعل ذلك <b>بالجهد لا بالتيار</b>. فطرف التحكم معزول عن القناة بطبقة أكسيد رقيقة؛ ولذلك لا يكاد يسحب أي تيار في التيار المستمر.</p>
+<h3>الأطراف</h3>
+<ul><li><b>البوابة (Gate، G)</b>: طرف التحكم.</li><li><b>المصرف (Drain، D)</b>: في قناة N هو الطرف الذي يدخل منه تيار الحمل.</li><li><b>المنبع (Source، S)</b>: في قناة N هو الطرف الموصول عادةً بالأرضي. ويُقاس جهد البوابة دائمًا بالنسبة إلى المنبع: \(V_{GS}\).</li></ul>
+<h3>كيف يعمل؟</h3>
+<p>في موسفت قناة N، عندما يتجاوز جهد البوابة بالنسبة إلى المنبع <b>جهد العتبة</b> (\(V_{GS(th)}\)) تتكوّن بين المصرف والمنبع قناة موصلة. وكلما زاد جهد البوابة اتسعت القناة وصغرت المقاومة بين المصرف والمنبع. وفي التوصيل الكامل تكون هذه المقاومة صغيرة جدًا (بمستوى الملّي أوم) وتُعطى باسم <b>RDS(on)</b>. وعندما يزول جهد البوابة ينطفئ الموسفت؛ ويسمى هذا النوع الموسفت المطفأ عادةً (enhancement)، وهو الأكثر انتشارًا.</p>
+<p>وفي موسفت قناة P كل شيء معكوس: يعمل حين تُسحب البوابة <b>تحت</b> المنبع بمقدار العتبة (\(V_{GS}\) سالب)، ويجري التيار من المنبع إلى المصرف.</p>
+<p>في الرمز يدل رسم خط البوابة منفصلًا عن القناة على العزل. والسهم يتجه في قناة N إلى الداخل نحو القناة، وفي قناة P إلى الخارج.</p>
+<div class="kutu dikkat"><b>جهد العتبة ليس التوصيل الكامل</b>VGS(th) هو الجهد الذي <b>تبدأ</b> القناة عنده بالانفتاح؛ ويُعطى في ورقة البيانات عادةً لتيار 250 µA فقط. ولحمل أمبيرات يلزم جهد بوابة أعلى بكثير. والجهد الذي يكون عنده التوصيل جيدًا تقوله قيمة VGS المكتوبة بجانب سطر RDS(on): مثل "RDS(on) = 25 mΩ، VGS = 5 V". والموسفتات التي يمكن أن تدخل بوابتها التوصيل الكامل بجهد 4.5 V أو أقل تسمى <b>موسفتات المستوى المنطقي</b> (logic level).</div>
+<h3>الثنائي الداخلي</h3>
+<p>بسبب بنية الموسفت يوجد تلقائيًا ثنائي بين المنبع والمصرف. وفي قناة N يوصل هذا الثنائي من المنبع إلى المصرف. وفي الاستخدام العادي في الجانب المنخفض يبقى في انحياز عكسي فلا يُلاحظ؛ لكن دوائر مثل الحماية من عكس القطبية ومحوّل المستوى تستفيد من هذا الثنائي (الدروس التالية).</p>
+<h3>البوابة مكثّف</h3>
+<p>البوابة لا تسحب تيارًا مستمرًا، لكنها لأنها معزولة عن القناة تشبه مكثّفًا. وللتشغيل والإطفاء يجب شحن هذا المكثّف وتفريغه؛ والشحنة اللازمة تُعطى في ورقة البيانات باسم \(Q_g\) (شحنة البوابة الكلية). وفي التبديل السريع يصبح تيار الدائرة التي تقود البوابة مهمًا: فالزمن تقريبًا \(t = Q_g / I_g\).</p>
+<div class="kutu not"><b>الكهرباء الساكنة</b>أكسيد البوابة رقيق جدًا ويمكن أن تثقبه الكهرباء الساكنة. قبل أن تمسك الموسفتات من أطرافها المس سطحًا موصولًا بالأرضي.</div>
+<h3>مناطق العمل (باختصار)</h3>
+<p>في القطع (\(V_{GS} < V_{GS(th)}\)) لا يمرّ تيار. وعندما تُقاد البوابة بقوة ويكون جهد المصرف صغيرًا يتصرف الموسفت كمقاومة صغيرة (المنطقة الخطية أو الأومية)؛ وهذا هو الاستخدام كمفتاح. وإذا قيدت البوابة بضعف تحدّد التيار بجهد البوابة وتصرّف الموسفت كمصدر تيار. واسم هذه المنطقة في الموسفت "الإشباع" أيضًا، لكن <b>معناها عكس</b> الإشباع في BJT؛ فلا تخلط بينهما. والهدف في التبديل تشغيل البوابة تشغيلًا كاملًا والبقاء في المنطقة الأومية.</p>`,
         formuller: [
-          { ad: 'İletimde drain source gerilimi', tex: h`V_{DS} = I_D \cdot R_{DS(on)}`, degiskenler: [['I_D', 'drain akımı', 'A'], ['R_{DS(on)}', 'iletim direnci (verilen V<sub>GS</sub> değerinde)', 'Ω']] },
-          { ad: 'İletim kaybı', tex: h`P = I_D^2 \cdot R_{DS(on)}`, degiskenler: [['P', 'MOSFET\'in ısıya çevirdiği güç', 'W']] },
-          { ad: 'Kapıyı doldurma süresi', tex: h`t \approx \frac{Q_g}{I_g}`, degiskenler: [['Q_g', 'toplam kapı yükü', 'C'], ['I_g', 'kapı sürme akımı', 'A']] },
-          { ad: 'Kare yasası (bilgi için)', tex: h`I_D \approx K\,(V_{GS} - V_{GS(th)})^2`, degiskenler: [['K', 'MOSFET\'e özgü sabit', 'A/V²']], not: 'Kapı zayıf sürüldüğünde akımı kapı gerilimi sınırlar.' },
+          { ad: 'جهد المصرف والمنبع في التوصيل', tex: h`V_{DS} = I_D \cdot R_{DS(on)}`, degiskenler: [['I_D', 'تيار المصرف', 'A'], ['R_{DS(on)}', 'مقاومة التوصيل (عند قيمة V<sub>GS</sub> المعطاة)', 'Ω']] },
+          { ad: 'فقد التوصيل', tex: h`P = I_D^2 \cdot R_{DS(on)}`, degiskenler: [['P', 'القدرة التي يحوّلها الموسفت إلى حرارة', 'W']] },
+          { ad: 'زمن شحن البوابة', tex: h`t \approx \frac{Q_g}{I_g}`, degiskenler: [['Q_g', 'شحنة البوابة الكلية', 'C'], ['I_g', 'تيار قيادة البوابة', 'A']] },
+          { ad: 'قانون المربع (للاطلاع)', tex: h`I_D \approx K\,(V_{GS} - V_{GS(th)})^2`, degiskenler: [['K', 'ثابت خاص بالموسفت', 'A/V²']], not: 'عندما تُقاد البوابة بضعف يحدّ جهد البوابة التيار.' },
         ],
         ornekler: [
-          { soru: h`<p>IRLZ44N'in RDS(on) değeri V<sub>GS</sub> = 5 V'ta 25 mΩ. 5 A taşırken drain source gerilimi ve kayıp nedir?</p>`, adimlar: [h`V<sub>DS</sub> = 5 A · 0,025 Ω = 0,125 V`, h`P = 5² · 0,025 = 0,625 W`], sonuc: 'V<sub>DS</sub> = 0,125 V, P ≈ 0,63 W' },
-          { soru: h`<p>Source'u 12 V'a bağlı bir P-kanal MOSFET'in kapısı 0 V'a ve 12 V'a çekiliyor. Her durumda V<sub>GS</sub> nedir, MOSFET açık mıdır?</p>`, adimlar: [h`Kapı 0 V: V<sub>GS</sub> = 0 − 12 = −12 V; eşik (örneğin −2 V) fazlasıyla aşıldı: açık`, h`Kapı 12 V: V<sub>GS</sub> = 0 V: kapalı`], sonuc: 'Kapı toprakta açık, source geriliminde kapalı' },
-          { soru: h`<p>Toplam kapı yükü 50 nC olan bir MOSFET, 10 mA verebilen bir pinle sürülüyor. Açılma ne kadar sürer?</p>`, adimlar: [h`t ≈ Q<sub>g</sub> / I<sub>g</sub> = 50 · 10<sup>−9</sup> / 0,01`, h`t = 5 · 10<sup>−6</sup> s = 5 µs`], sonuc: 'Yaklaşık 5 µs; hızlı PWM için yavaş, aç kapa için sorun değil' },
+          { soru: h`<p>قيمة RDS(on) لـ IRLZ44N عند V<sub>GS</sub> = 5 V تساوي 25 mΩ. وهو يحمل 5 A، فما جهد المصرف والمنبع والفقد؟</p>`, adimlar: [h`V<sub>DS</sub> = 5 A · 0.025 Ω = 0.125 V`, h`P = 5² · 0.025 = 0.625 W`], sonuc: 'V<sub>DS</sub> = 0.125 V, P ≈ 0.63 W' },
+          { soru: h`<p>موسفت قناة P منبعه موصول بـ 12 V، وتُسحب بوابته إلى 0 V ثم إلى 12 V. ما V<sub>GS</sub> في كل حالة، وهل الموسفت يعمل؟</p>`, adimlar: [h`البوابة 0 V: V<sub>GS</sub> = 0 − 12 = −12 V؛ تجاوزت العتبة (مثلًا −2 V) بكثير: يعمل`, h`البوابة 12 V: V<sub>GS</sub> = 0 V: مطفأ`], sonuc: 'يعمل والبوابة على الأرضي، ومطفأ والبوابة عند جهد المنبع' },
+          { soru: h`<p>موسفت شحنة بوابته الكلية 50 nC يُقاد من طرف يعطي 10 mA. كم يستغرق التشغيل؟</p>`, adimlar: [h`t ≈ Q<sub>g</sub> / I<sub>g</sub> = 50 · 10<sup>−9</sup> / 0.01`, h`t = 5 · 10<sup>−6</sup> s = 5 µs`], sonuc: 'نحو 5 µs؛ بطيء لـ PWM السريع، ولا مشكلة فيه للتشغيل والإطفاء' },
         ],
         odevler: [
-          { soru: h`<p>RDS(on) = 10 mΩ olan bir MOSFET'ten 10 A geçiyor. V<sub>DS</sub> ve kayıp nedir?</p>`, cevap: '0,1 V; 1 W', cozum: [h`V<sub>DS</sub> = 10 · 0,01 = 0,1 V`, h`P = 10² · 0,01 = 1 W`], zorluk: 'kolay' },
-          { soru: h`<p>Datasheet'te V<sub>GS(th)</sub> = 1 ile 2,5 V, RDS(on) yalnızca V<sub>GS</sub> = 10 V için verilmiş. Bu MOSFET'i 3,3 V'luk bir pinle 3 A anahtarlamak için kullanır mısın?</p>`, cevap: 'Hayır; 3,3 V\'ta tam iletim garanti değil.', cozum: [h`Eşik 2,5 V'a kadar çıkabiliyor; bazı parçalar 3,3 V'ta zar zor iletir.`, h`RDS(on) 3,3 V için verilmediği için gerçek kayıp bilinemez; büyük olasılıkla ısınır.`, h`RDS(on) değeri 2,5 V ya da 2,7 V için verilmiş bir MOSFET seç (AO3400 gibi) ya da kapıyı bir sürücüyle daha yüksek gerilimle sür.`], zorluk: 'orta' },
-          { soru: h`<p>Source'u 5 V'ta olan bir P-kanal MOSFET'in (V<sub>GS(th)</sub> = −0,5 ile −1,3 V) kapısı 3,3 V'luk bir pinle sürülüyor. Pin 3,3 V'tayken MOSFET kapanır mı?</p>`, cevap: 'Hayır; V<sub>GS</sub> = −1,7 V olur ve MOSFET yarı açık kalır.', cozum: [h`Pin yüksekken V<sub>GS</sub> = 3,3 − 5 = −1,7 V`, h`Bu, eşik geriliminden (en fazla −1,3 V) daha eksi: kanal kısmen açık`, h`Kapatmak için kapıyı 5 V'a çekmek gerekir: kapı ile source arasına bir direnç ve kapıyı toprağa çeken bir NPN kullanılır (Ders 6.3).`], zorluk: 'zor' },
-          { soru: h`<p>Bir N-kanal MOSFET'in source'u 0 V'ta, drain'i bir an −1 V'a iniyor. Ne olur?</p>`, cevap: 'Gövde diyotu iletir.', cozum: [h`N-kanalda gövde diyotunun anodu source, katodu drain'dir.`, h`Drain source'tan 0,7 V'tan fazla aşağıdaysa diyot doğru kutuplanır ve akım source'tan drain'e akar.`, h`Bu davranış motor sürücülerde bobin akımının dönmesini sağlar; ama ters polaritede istenmeyen bir yol da açabilir.`], zorluk: 'orta' },
+          { soru: h`<p>يمرّ 10 A في موسفت RDS(on) فيه 10 mΩ. ما V<sub>DS</sub> والفقد؟</p>`, cevap: '0.1 V؛ 1 W', cozum: [h`V<sub>DS</sub> = 10 · 0.01 = 0.1 V`, h`P = 10² · 0.01 = 1 W`], zorluk: 'kolay' },
+          { soru: h`<p>في ورقة البيانات V<sub>GS(th)</sub> بين 1 و2.5 V، وRDS(on) معطاة فقط عند V<sub>GS</sub> = 10 V. هل تستخدم هذا الموسفت لتبديل 3 A من طرف 3.3 V؟</p>`, cevap: 'لا؛ فالتوصيل الكامل غير مضمون عند 3.3 V.', cozum: [h`قد تصل العتبة إلى 2.5 V؛ وبعض القطع بالكاد توصل عند 3.3 V.`, h`لأن RDS(on) غير معطاة لـ 3.3 V فالفقد الحقيقي غير معروف؛ والأرجح أنه سيسخن.`, h`اختر موسفت أُعطيت قيمة RDS(on) فيه عند 2.5 V أو 2.7 V (مثل AO3400)، أو قد البوابة بجهد أعلى عبر دارة قيادة.`], zorluk: 'orta' },
+          { soru: h`<p>موسفت قناة P منبعه عند 5 V (V<sub>GS(th)</sub> بين −0.5 و−1.3 V) تُقاد بوابته من طرف 3.3 V. هل ينطفئ الموسفت والطرف عند 3.3 V؟</p>`, cevap: 'لا؛ يصبح V<sub>GS</sub> = −1.7 V فيبقى الموسفت نصف موصل.', cozum: [h`والطرف مرتفع V<sub>GS</sub> = 3.3 − 5 = −1.7 V`, h`وهذا أكثر سالبية من جهد العتبة (−1.3 V على الأكثر): القناة مفتوحة جزئيًا`, h`لإطفائه يجب سحب البوابة إلى 5 V: تُستخدم مقاومة بين البوابة والمنبع، وترانزستور NPN يسحب البوابة إلى الأرضي (الدرس 6.3).`], zorluk: 'zor' },
+          { soru: h`<p>موسفت قناة N منبعه عند 0 V، ونزل مصرفه لحظةً إلى −1 V. ماذا يحدث؟</p>`, cevap: 'يوصل الثنائي الداخلي.', cozum: [h`في قناة N يكون مصعد الثنائي الداخلي هو المنبع ومهبطه المصرف.`, h`إذا كان المصرف تحت المنبع بأكثر من 0.7 V صار الثنائي في انحياز أمامي وجرى التيار من المنبع إلى المصرف.`, h`هذا السلوك يسمح في دارات قيادة المحركات بدوران تيار الملف؛ لكنه قد يفتح أيضًا مسارًا غير مرغوب عند عكس القطبية.`], zorluk: 'orta' },
         ],
         test: [
-          { s: 'MOSFET\'in kapısı DC\'de ne kadar akım çeker?', c: ['Yük akımının β\'da biri kadar', 'Neredeyse hiç', 'Yük akımı kadar', '20 mA sabit'], d: 1, a: 'Kapı oksitle yalıtılmıştır; yalnızca açılıp kapanırken kapasitesini doldurmak için kısa süreli akım çeker.' },
-          { s: 'N-kanal MOSFET\'in açılması için ne gerekir?', c: ['V<sub>GS</sub>, eşik geriliminden büyük olmalı', 'Kapıdan büyük akım geçmeli', 'Drain toprağa bağlanmalı', 'V<sub>GS</sub> eksi olmalı'], d: 0, a: 'Kapı, source\'a göre eşiği geçince kanal oluşur.' },
-          { s: 'N-kanal MOSFET\'in gövde diyotu hangi yönde iletir?', c: ['Drain\'den source\'a', 'Source\'tan drain\'e', 'Kapıdan source\'a', 'İletmez'], d: 1, a: 'Anodu source, katodu drain\'dir.' },
+          { s: 'كم التيار الذي تسحبه بوابة الموسفت في التيار المستمر؟', c: ['جزءًا من β من تيار الحمل', 'لا شيء تقريبًا', 'بمقدار تيار الحمل', '20 mA ثابتة'], d: 1, a: 'البوابة معزولة بالأكسيد؛ ولا تسحب تيارًا إلا لحظيًا عند التشغيل والإطفاء لشحن سعتها.' },
+          { s: 'ماذا يلزم لتشغيل موسفت قناة N؟', c: ['أن يكون V<sub>GS</sub> أكبر من جهد العتبة', 'أن يمرّ في البوابة تيار كبير', 'أن يوصل المصرف بالأرضي', 'أن يكون V<sub>GS</sub> سالبًا'], d: 0, a: 'عندما تتجاوز البوابة العتبة بالنسبة إلى المنبع تتكوّن القناة.' },
+          { s: 'في أي اتجاه يوصل الثنائي الداخلي لموسفت قناة N؟', c: ['من المصرف إلى المنبع', 'من المنبع إلى المصرف', 'من البوابة إلى المنبع', 'لا يوصل'], d: 1, a: 'مصعده المنبع ومهبطه المصرف.' },
         ],
       },
       {
-        id: 'n-mosfet-anahtar', ad: 'N-MOSFET ile anahtarlama ve PWM', sure: 40, kisa: 'Motor, LED şerit ve ısıtıcı gibi büyük yükleri sürmek',
-        hedefler: ['Alçak taraf N-MOSFET anahtar devresini kurmak', 'Kapı direnci ve aşağı çekme direncini seçmek', 'Doğru (logic level) MOSFET\'i seçip iletim kaybını ve sıcaklığı hesaplamak', 'Bobinli yüklerde diyotu ve PWM ile güç ayarını kullanmak'],
+        id: 'n-mosfet-anahtar', ad: 'التبديل بموسفت N والتعديل PWM', sure: 40, kisa: 'تشغيل أحمال كبيرة مثل المحرك وشريط LED والسخّان',
+        hedefler: ['بناء دائرة مفتاح الجانب المنخفض بموسفت N', 'اختيار مقاومة البوابة ومقاومة الخفض', 'اختيار الموسفت الصحيح (المستوى المنطقي) وحساب فقد التوصيل والحرارة', 'استخدام الثنائي مع الأحمال ذات الملفات وضبط القدرة بـ PWM'],
         anlatim: h`
-<p>Mikrodenetleyiciyle amperlerce akım anahtarlamanın en yaygın yolu alçak taraf N-MOSFET'tir: yük besleme ile drain arasına, source toprağa bağlanır; kapıyı pin sürer.</p>
-<figure data-devre="mosfet-motor" data-yazi="12 V motor, IRLZ44N, 100 Ω kapı direnci, 10 kΩ aşağı çekme ve Schottky serbest geçiş diyotu."></figure>
-<h3>Kapıdaki iki direnç</h3>
-<ul><li><b>Seri kapı direnci</b> (10 ile 220 Ω): kapı bir kondansatör olduğu için pin ilk anda büyük bir akım çeker; direnç bu akımı sınırlar ve kablolardaki salınımı (zil sesi gibi titreşim) azaltır. Değer büyüdükçe anahtarlama yavaşlar.</li>
-<li><b>Aşağı çekme direnci</b> (10 ile 100 kΩ, kapı ile source arasında): mikrodenetleyici açılırken ya da kablo koptuğunda kapı boşta kalır ve kapı kapasitesindeki yük MOSFET'i yarı açık tutabilir. Bu direnç MOSFET'i kapalı tutar.</li></ul>
-<h3>Doğru MOSFET'i seçmek</h3>
-<ol><li>\(V_{DS}\) dayanımı besleme geriliminin en az 1,5 ile 2 katı olsun.</li><li>RDS(on) değeri <b>senin sürme geriliminde</b> verilmiş olsun: 5 V'luk sistemde \(V_{GS}\) = 4,5 V, 3,3 V'luk sistemde 2,5 V için bakılır.</li><li>İletim kaybını ve sıcaklığı hesapla.</li></ol>
-<table><thead><tr><th>MOSFET</th><th>V<sub>DS</sub></th><th>RDS(on)</th><th>Not</th></tr></thead><tbody>
-<tr><td>IRLZ44N</td><td>55 V</td><td>25 mΩ (5 V), 35 mΩ (4 V)</td><td>5 V ile iyi; 3,3 V'ta sınırda</td></tr>
-<tr><td>IRF540N</td><td>100 V</td><td>44 mΩ (10 V)</td><td>Logic level değil; 10 V kapı ister</td></tr>
-<tr><td>AO3400</td><td>30 V</td><td>yaklaşık 30 ile 50 mΩ (2,5 ile 4,5 V)</td><td>SOT-23, 3,3 V ile rahat</td></tr></tbody></table>
-<h3>Isınma</h3>
-<p>İletim kaybı \(P = I^2 R_{DS(on)}\)'dir. Eklem sıcaklığı \(T_j = T_{ortam} + P \cdot R_{\theta JA}\) ile tahmin edilir. Soğutucusuz bir TO-220 kılıfın \(R_{\theta JA}\) değeri yaklaşık 62 °C/W'tır; yani yaklaşık 1 ile 1,5 W'tan fazlası için soğutucu gerekir. RDS(on) sıcaklıkla da artar: 100 °C'de oda sıcaklığındakinin yaklaşık 1,5 katı.</p>
-<h3>Bobinli yükler</h3>
-<p>Motor, röle, selenoid gibi yüklerde, yüke ters paralel bir diyot şarttır. PWM ile hızlı anahtarlanan motorlarda hızlı bir Schottky diyot (1N5819, SS34) tercih edilir.</p>
-<h3>PWM ile güç ayarı</h3>
-<p>MOSFET'i saniyede binlerce kez açıp kapatarak yükün gördüğü ortalama gerilimi ayarlayabilirsin. Açık kalma oranına <b>görev oranı</b> (duty cycle, \(D\)) denir: \(V_{ort} = D \cdot V_{besleme}\). Motorlarda 20 kHz civarı frekans seçmek sesi duyulmaz yapar; LED'lerde birkaç yüz Hz'in üstü titreşimi gözle görünmez kılar. Her açma kapamada MOSFET kısa süre hem gerilim hem akım taşıdığı için frekans arttıkça <b>anahtarlama kaybı</b> da artar.</p>
+<p>أكثر الطرق انتشارًا لتبديل تيار بالأمبيرات بمتحكّم دقيق هي موسفت N في الجانب المنخفض: يوصل الحمل بين التغذية والمصرف، والمنبع بالأرضي؛ ويقود الطرفُ البوابةَ.</p>
+<figure data-devre="mosfet-motor" data-yazi="محرك 12 V، وIRLZ44N، ومقاومة بوابة 100 Ω، ومقاومة خفض 10 kΩ، وثنائي إخماد شوتكي."></figure>
+<h3>المقاومتان على البوابة</h3>
+<ul><li><b>مقاومة البوابة على التوالي</b> (بين 10 و220 Ω): لأن البوابة مكثّف يسحب الطرف في اللحظة الأولى تيارًا كبيرًا؛ والمقاومة تحدّ هذا التيار وتقلّل الاهتزاز في الأسلاك (رنين يشبه صوت الجرس). وكلما كبرت القيمة تباطأ التبديل.</li>
+<li><b>مقاومة الخفض</b> (بين 10 و100 kΩ، بين البوابة والمنبع): عند تشغيل المتحكّم الدقيق أو عند انقطاع سلك تبقى البوابة عائمة، وقد تُبقي الشحنة في سعة البوابة الموسفت نصف موصل. وهذه المقاومة تُبقي الموسفت مطفأً.</li></ul>
+<h3>اختيار الموسفت الصحيح</h3>
+<ol><li>ليكن تحمّل \(V_{DS}\) بين 1.5 وضعفي جهد التغذية على الأقل.</li><li>لتكن قيمة RDS(on) معطاة <b>عند جهد القيادة لديك</b>: في نظام 5 V يُنظر إلى \(V_{GS}\) = 4.5 V، وفي نظام 3.3 V إلى 2.5 V.</li><li>احسب فقد التوصيل والحرارة.</li></ol>
+<table><thead><tr><th>الموسفت</th><th>V<sub>DS</sub></th><th>RDS(on)</th><th>ملاحظة</th></tr></thead><tbody>
+<tr><td>IRLZ44N</td><td>55 V</td><td>25 mΩ (5 V)، 35 mΩ (4 V)</td><td>جيد مع 5 V؛ وعلى الحد مع 3.3 V</td></tr>
+<tr><td>IRF540N</td><td>100 V</td><td>44 mΩ (10 V)</td><td>ليس بمستوى منطقي؛ يريد بوابة 10 V</td></tr>
+<tr><td>AO3400</td><td>30 V</td><td>نحو 30 إلى 50 mΩ (2.5 إلى 4.5 V)</td><td>SOT-23، مريح مع 3.3 V</td></tr></tbody></table>
+<h3>التسخين</h3>
+<p>فقد التوصيل \(P = I^2 R_{DS(on)}\). وتُقدّر حرارة الوصلة بـ \(T_j = T_{amb} + P \cdot R_{\theta JA}\). وقيمة \(R_{\theta JA}\) لغلاف TO-220 بلا مبدّد نحو 62 °C/W؛ أي أن ما يزيد على نحو 1 إلى 1.5 W يحتاج إلى مبدّد حراري. وتزداد RDS(on) مع الحرارة أيضًا: عند 100 °C تبلغ نحو 1.5 ضعف قيمتها في حرارة الغرفة.</p>
+<h3>الأحمال ذات الملفات</h3>
+<p>في أحمال مثل المحرك والمرحّل والملف اللولبي لا بد من ثنائي على التوازي مع الحمل ومعكوس. وفي المحركات المبدّلة بسرعة بـ PWM يُفضّل ثنائي شوتكي سريع (1N5819، SS34).</p>
+<h3>ضبط القدرة بـ PWM</h3>
+<p>بتشغيل الموسفت وإطفائه آلاف المرات في الثانية يمكنك ضبط متوسط الجهد الذي يراه الحمل. ونسبة زمن التشغيل تسمى <b>نسبة التشغيل</b> (duty cycle، \(D\)): \(V_{avg} = D \cdot V_{supply}\). في المحركات يجعل اختيار تردد نحو 20 kHz الصوت غير مسموع؛ وفي ثنائيات LED يجعل ما فوق بضع مئات Hz الوميض غير مرئي للعين. ولأن الموسفت في كل تشغيل وإطفاء يحمل جهدًا وتيارًا معًا لمدة قصيرة يزداد <b>فقد التبديل</b> كلما زاد التردد.</p>
 <div data-hesap="mosfet"></div>`,
         formuller: [
-          { ad: 'İletim kaybı', tex: h`P_{iletim} = I_D^2 \cdot R_{DS(on)}`, degiskenler: [['R_{DS(on)}', 'sürme gerilimindeki iletim direnci', 'Ω']] },
-          { ad: 'Eklem sıcaklığı', tex: h`T_j = T_{ortam} + P \cdot R_{\theta JA}`, degiskenler: [['R_{\theta JA}', 'eklemden ortama ısıl direnç', '°C/W'], ['T_j', 'eklem sıcaklığı (en fazla 150 ile 175 °C)', '°C']] },
-          { ad: 'PWM ortalama gerilimi', tex: h`V_{ort} = D \cdot V_{besleme}`, degiskenler: [['D', 'görev oranı (0 ile 1)', '']] },
-          { ad: 'Anahtarlama kaybı (yaklaşık)', tex: h`P_{anahtar} \approx V_{DS} \cdot I_D \cdot t_{geçiş} \cdot f`, degiskenler: [['t_{geçiş}', 'açılma ya da kapanma süresi', 's'], ['f', 'PWM frekansı', 'Hz']] },
+          { ad: 'فقد التوصيل', tex: h`P_{cond} = I_D^2 \cdot R_{DS(on)}`, degiskenler: [['R_{DS(on)}', 'مقاومة التوصيل عند جهد القيادة', 'Ω']] },
+          { ad: 'حرارة الوصلة', tex: h`T_j = T_{amb} + P \cdot R_{\theta JA}`, degiskenler: [['R_{\theta JA}', 'المقاومة الحرارية من الوصلة إلى المحيط', '°C/W'], ['T_j', 'حرارة الوصلة (150 إلى 175 °C على الأكثر)', '°C']] },
+          { ad: 'متوسط جهد PWM', tex: h`V_{avg} = D \cdot V_{supply}`, degiskenler: [['D', 'نسبة التشغيل (بين 0 و1)', '']] },
+          { ad: 'فقد التبديل (تقريبي)', tex: h`P_{sw} \approx V_{DS} \cdot I_D \cdot t_{tr} \cdot f`, degiskenler: [['t_{tr}', 'زمن التشغيل أو الإطفاء', 's'], ['f', 'تردد PWM', 'Hz']] },
         ],
         ornekler: [
-          { soru: h`<p>Şemadaki 12 V motor 12 Ω gibi davranıyor; IRLZ44N 5 V kapıyla 25 mΩ. Motor akımı ve MOSFET kaybı nedir?</p>`, adimlar: [h`I ≈ 12 / (12 + 0,025) ≈ 1 A`, h`P = 1² · 0,025 = 25 mW; soğutucu gerekmez`], sonuc: '1 A; 25 mW' },
-          { soru: h`<p>5 A çeken bir LED şerit IRLZ44N ile 5 V kapıyla sürülüyor. Soğutucusuz (62 °C/W) ve 25 °C ortamda eklem sıcaklığı nedir?</p>`, adimlar: [h`P = 5² · 0,025 = 0,625 W`, h`T<sub>j</sub> = 25 + 0,625 · 62 = 63,8 °C`, h`RDS(on) ısınınca biraz artar; yine de sınırların çok altında`], sonuc: 'Yaklaşık 64 °C, soğutucusuz olur' },
-          { soru: h`<p>IRF540N'i 3,3 V'luk bir pinle sürersek ne olur?</p>`, adimlar: [h`V<sub>GS(th)</sub> 2 ile 4 V arasında: bazı parçalar 3,3 V'ta hiç açılmaz`, h`Açılanlar da tam açılmaz; datasheet RDS(on)'u yalnızca 10 V için veriyor`, h`Akım sınırlanır, MOSFET aktif bölgede kalıp ısınır; doğru seçim logic level bir MOSFET`], sonuc: 'Güvenilmez; logic level MOSFET kullan' },
+          { soru: h`<p>المحرك 12 V في المخطط يتصرف كمقاومة 12 Ω؛ وIRLZ44N مع بوابة 5 V قيمته 25 mΩ. ما تيار المحرك وفقد الموسفت؟</p>`, adimlar: [h`I ≈ 12 / (12 + 0.025) ≈ 1 A`, h`P = 1² · 0.025 = 25 mW؛ لا حاجة إلى مبدّد`], sonuc: '1 A; 25 mW' },
+          { soru: h`<p>شريط LED يسحب 5 A يُشغَّل بـ IRLZ44N وبوابة 5 V. ما حرارة الوصلة بلا مبدّد (62 °C/W) في محيط 25 °C؟</p>`, adimlar: [h`P = 5² · 0.025 = 0.625 W`, h`T<sub>j</sub> = 25 + 0.625 · 62 = 63.8 °C`, h`تزداد RDS(on) قليلًا مع التسخين؛ ومع ذلك تبقى أدنى من الحدود بكثير`], sonuc: 'نحو 64 °C، ويعمل بلا مبدّد' },
+          { soru: h`<p>ماذا يحدث إذا قدنا IRF540N من طرف 3.3 V؟</p>`, adimlar: [h`V<sub>GS(th)</sub> بين 2 و4 V: بعض القطع لا تعمل أصلًا عند 3.3 V`, h`والتي تعمل لا توصل توصيلًا كاملًا؛ فورقة البيانات تعطي RDS(on) عند 10 V فقط`, h`يتحدد التيار، ويبقى الموسفت في المنطقة الفعّالة ويسخن؛ والاختيار الصحيح موسفت بمستوى منطقي`], sonuc: 'غير موثوق؛ استخدم موسفت بمستوى منطقي' },
         ],
         odevler: [
-          { soru: h`<p>RDS(on) = 40 mΩ olan bir MOSFET 3 A taşıyor (62 °C/W, ortam 25 °C). Kaybı ve eklem sıcaklığını bul.</p>`, cevap: '0,36 W; yaklaşık 47 °C', cozum: [h`P = 3² · 0,04 = 0,36 W`, h`T<sub>j</sub> = 25 + 0,36 · 62 = 47,3 °C`], zorluk: 'kolay' },
-          { soru: h`<p>Aynı MOSFET 10 A taşırsa ne olur?</p>`, cevap: '4 W; soğutucusuz yaklaşık 273 °C, bozulur', cozum: [h`P = 100 · 0,04 = 4 W`, h`T<sub>j</sub> = 25 + 4 · 62 = 273 °C: sınırın çok üstünde`, h`Ya soğutucu ya da çok daha düşük RDS(on)'lu bir MOSFET gerekir`], zorluk: 'kolay' },
-          { soru: h`<p>12 V'luk bir LED şerit %25 görev oranlı PWM ile sürülüyor. Ortalama gerilim ve (aynı akım varsayımıyla) parlaklık oranı nedir?</p>`, cevap: '3 V ortalama; yaklaşık dörtte bir parlaklık', cozum: [h`V<sub>ort</sub> = 0,25 · 12 = 3 V`, h`LED şerit tam gerilimde, ama zamanın dörtte birinde yanıyor; göz ortalamayı görür`], zorluk: 'kolay' },
-          { soru: h`<p>Kapı direnci ve aşağı çekme direnci olmadan doğrudan pine bağlanmış bir MOSFET'te hangi sorunlar çıkabilir?</p>`, cevap: 'Pine ani büyük akım, salınım ve açılışta kendiliğinden yarı açık kalma', cozum: [h`Kapı kapasitesi ilk anda pinden büyük bir akım çeker; pin zorlanır.`, h`Kablo endüktansıyla kapı kapasitesi salınım yapabilir; seri direnç bunu söndürür.`, h`Pin tanımsızken kapı boşta kalır; yük birikirse MOSFET yarı açılır ve ısınır. Aşağı çekme direnci bunu önler.`], zorluk: 'orta' },
-          { soru: h`<p>10 A'lik bir yükte MOSFET'in eklem sıcaklığı 100 °C'yi geçmesin (ortam 40 °C, 62 °C/W, soğutucusuz). RDS(on) en fazla ne olmalı? Datasheet'teki 25 °C değeri olarak ne aramalısın?</p>`, cevap: 'Sıcakta en fazla yaklaşık 9,7 mΩ; 25 °C değeri olarak 6,5 mΩ civarı ya da altı', cozum: [h`İzin verilen güç: (100 − 40) / 62 = 0,97 W`, h`R<sub>DS(on)</sub> ≤ 0,97 / 10² = 9,7 mΩ (bu, sıcak durumdaki değer)`, h`Sıcaklıkla yaklaşık 1,5 kat arttığı için 25 °C'de 9,7 / 1,5 ≈ 6,5 mΩ ya da daha düşük olmalı`], zorluk: 'zor' },
+          { soru: h`<p>موسفت RDS(on) فيه 40 mΩ يحمل 3 A (62 °C/W، والمحيط 25 °C). أوجد الفقد وحرارة الوصلة.</p>`, cevap: '0.36 W؛ ونحو 47 °C', cozum: [h`P = 3² · 0.04 = 0.36 W`, h`T<sub>j</sub> = 25 + 0.36 · 62 = 47.3 °C`], zorluk: 'kolay' },
+          { soru: h`<p>ماذا يحدث إذا حمل الموسفت نفسه 10 A؟</p>`, cevap: '4 W؛ وبلا مبدّد نحو 273 °C، فيتلف', cozum: [h`P = 100 · 0.04 = 4 W`, h`T<sub>j</sub> = 25 + 4 · 62 = 273 °C: أعلى من الحد بكثير`, h`يلزم إما مبدّد حراري أو موسفت RDS(on) فيه أقل بكثير`], zorluk: 'kolay' },
+          { soru: h`<p>يُشغَّل شريط LED بجهد 12 V بـ PWM نسبة تشغيله 25%. ما متوسط الجهد ونسبة السطوع (بافتراض التيار نفسه)؟</p>`, cevap: 'متوسط 3 V؛ ونحو ربع السطوع', cozum: [h`V<sub>avg</sub> = 0.25 · 12 = 3 V`, h`شريط LED يعمل بالجهد الكامل، لكنه يضيء ربع الوقت؛ والعين ترى المتوسط`], zorluk: 'kolay' },
+          { soru: h`<p>ما المشكلات التي قد تظهر في موسفت موصول مباشرة بالطرف بلا مقاومة بوابة ولا مقاومة خفض؟</p>`, cevap: 'تيار كبير مفاجئ على الطرف، واهتزاز، وبقاؤه نصف موصل من تلقاء نفسه عند التشغيل', cozum: [h`سعة البوابة تسحب من الطرف في اللحظة الأولى تيارًا كبيرًا؛ فيُرهَق الطرف.`, h`قد تهتز محاثّة السلك مع سعة البوابة؛ والمقاومة الموصولة على التوالي تخمد ذلك.`, h`حين يكون الطرف غير محدد تبقى البوابة عائمة؛ وإذا تراكمت شحنة صار الموسفت نصف موصل وسخن. ومقاومة الخفض تمنع ذلك.`], zorluk: 'orta' },
+          { soru: h`<p>في حمل 10 A يجب ألا تتجاوز حرارة وصلة الموسفت 100 °C (المحيط 40 °C، 62 °C/W، بلا مبدّد). كم يجب أن تكون RDS(on) على الأكثر؟ وما القيمة التي تبحث عنها عند 25 °C في ورقة البيانات؟</p>`, cevap: 'نحو 9.7 mΩ على الأكثر وهو ساخن؛ ونحو 6.5 mΩ أو أقل كقيمة عند 25 °C', cozum: [h`القدرة المسموحة: (100 − 40) / 62 = 0.97 W`, h`R<sub>DS(on)</sub> ≤ 0.97 / 10² = 9.7 mΩ (وهذه القيمة في الحالة الساخنة)`, h`لأنها تزداد مع الحرارة نحو 1.5 ضعف يجب أن تكون عند 25 °C 9.7 / 1.5 ≈ 6.5 mΩ أو أقل`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'Alçak taraf N-MOSFET anahtarda source nereye bağlanır?', c: ['Beslemeye', 'Toprağa', 'Yüke', 'Kapıya'], d: 1, a: 'Yük besleme ile drain arasında, source topraktadır.' },
-          { s: '"Logic level" MOSFET ne demektir?', c: ['Yalnızca dijital sinyal taşıyabilir', 'Kapısı 4,5 V ya da daha düşük gerilimle tam açılabilir', 'Eşik gerilimi 10 V\'tur', 'Kapısı akım çeker'], d: 1, a: 'Datasheet\'te RDS(on) 4,5 V ya da daha düşük V<sub>GS</sub> için verilmiştir.' },
-          { s: '12 V\'luk beslemede %50 görev oranlı PWM ortalama kaç volt verir?', c: ['3 V', '6 V', '12 V', '24 V'], d: 1, a: 'V<sub>ort</sub> = 0,5 · 12 = 6 V.' },
+          { s: 'في مفتاح الجانب المنخفض بموسفت N، بماذا يوصل المنبع؟', c: ['بالتغذية', 'بالأرضي', 'بالحمل', 'بالبوابة'], d: 1, a: 'الحمل بين التغذية والمصرف، والمنبع على الأرضي.' },
+          { s: 'ما معنى موسفت "بمستوى منطقي"؟', c: ['لا يحمل إلا الإشارات الرقمية', 'يمكن أن تدخل بوابته التوصيل الكامل بجهد 4.5 V أو أقل', 'جهد عتبته 10 V', 'بوابته تسحب تيارًا'], d: 1, a: 'في ورقة البيانات تُعطى RDS(on) عند V<sub>GS</sub> يساوي 4.5 V أو أقل.' },
+          { s: 'كم فولتًا متوسط PWM بنسبة تشغيل 50% على تغذية 12 V؟', c: ['3 V', '6 V', '12 V', '24 V'], d: 1, a: 'V<sub>avg</sub> = 0.5 · 12 = 6 V.' },
         ],
       },
       {
-        id: 'p-mosfet-yuksek-taraf', ad: 'P-MOSFET: yüksek taraf ve ters polarite koruması', sure: 35, kisa: 'Yükü artı taraftan kesmek ve pili ters takmaya karşı korumak',
-        hedefler: ['P-MOSFET ile yüksek taraf anahtarlamayı kurmak', 'Mikrodenetleyiciden yüksek gerilimli P-MOSFET\'i NPN ile sürmek', 'Kapı gerilimini sınırlamak (V<sub>GS</sub> en büyük değeri)', 'P-MOSFET ile kayıpsız ters polarite koruması yapmak'],
+        id: 'p-mosfet-yuksek-taraf', ad: 'موسفت P: الجانب المرتفع والحماية من عكس القطبية', sure: 35, kisa: 'قطع الحمل من الجهة الموجبة والحماية من تركيب البطارية معكوسة',
+        hedefler: ['بناء مفتاح الجانب المرتفع بموسفت P', 'قيادة موسفت P بجهد عالٍ من متحكّم دقيق عبر NPN', 'تحديد جهد البوابة (أكبر قيمة لـ V<sub>GS</sub>)', 'حماية من عكس القطبية بلا فقد تقريبًا بموسفت P'],
         anlatim: h`
-<h3>Neden yüksek taraf?</h3>
-<p>Alçak taraf anahtarda yükün eksi ucu toprağa bağlı değildir; transistör kapalıyken yükün iki ucu da besleme gerilimindedir. Bir sensör modülü ya da başka bir devre kartı gibi, kendi toprağı ana devreyle ortak olması gereken yükler için bu sorun yaratır. Böyle yükleri artı taraftan kesmek gerekir: buna <b>yüksek taraf</b> (high-side) anahtarlama denir ve en kolay yolu P-kanal MOSFET'tir.</p>
-<h3>Bağlantı</h3>
-<p>P-MOSFET'in source'u beslemeye, drain'i yüke bağlanır. Kapı ile source arasına bir direnç (10 ile 100 kΩ) konur; bu direnç kapıyı source'a çekerek MOSFET'i kapalı tutar. Kapı toprağa doğru çekilince \(V_{GS}\) eksi olur ve MOSFET açılır.</p>
-<ul><li>Besleme, mikrodenetleyiciyle aynı gerilimdeyse (5 V sistemde 5 V yük gibi) kapı doğrudan pinle sürülebilir.</li><li>Besleme daha yüksekse (12 V yük, 3,3 V pin) pin kapıyı source gerilimine çıkaramaz ve MOSFET kapanmaz. Kapı bir NPN ya da küçük bir N-MOSFET ile toprağa çekilir; pin bu transistörü sürer.</li></ul>
-<figure data-devre="pmos-yuksek" data-yazi="3,3 V sinyal Q1'i açar, Q1 kapıyı toprağa çeker, Q2 açılır ve 12 V lambayı yakar. R3, kapalıyken kapıyı source'a çeker."></figure>
-<div class="kutu dikkat"><b>Kapı gerilim sınırı</b>Çoğu MOSFET'te \(V_{GS}\) en fazla ±20 V'tur. 24 V'luk bir sistemde kapıyı doğrudan toprağa çekmek \(V_{GS} = -24\) V yapar ve kapı oksidini deler. Çözüm: kapıyı toprağa bir direnç üzerinden çekip kapı ile source arasındaki dirençle bir gerilim bölücü kurmak (örneğin 10 kΩ ve 10 kΩ ile −12 V) ya da kapı ile source arasına 12 V'luk bir zener koymak.</div>
-<h3>Ters polarite koruması</h3>
-<p>Pil ya da adaptör ters takılırsa devreler zarar görebilir. Girişe seri bir diyot koymak işe yarar ama sürekli 0,7 V ve \(0{,}7 \cdot I\) watt kaybettirir. P-MOSFET ile aynı koruma neredeyse kayıpsız yapılır:</p>
-<ul><li>MOSFET <b>ters yönde</b> bağlanır: drain pile, source yüke. Kapı bir dirençle toprağa çekilir.</li><li>Pil doğru takılınca önce gövde diyotu iletir, source yaklaşık pil geriliminin 0,7 V altına çıkar. Bu sırada \(V_{GS}\) eksi ve büyüktür, kanal açılır ve gövde diyotunu kısa devre eder. Kayıp yalnızca \(I^2 R_{DS(on)}\)'dir.</li><li>Pil ters takılınca gövde diyotu ters kutuplanır, \(V_{GS} \approx 0\) olur ve MOSFET kapalı kalır. Yük korunur.</li></ul>
-<figure data-devre="ters-polarite" data-yazi="Pil doğru takılı: Q1 iletimde, lambaya 12 V gidiyor. Çizim aracında V1'i −12 V yaparak ters takılma durumunu dene."></figure>`,
+<h3>لماذا الجانب المرتفع؟</h3>
+<p>في مفتاح الجانب المنخفض لا يكون الطرف السالب للحمل موصولًا بالأرضي؛ وحين يكون الترانزستور مطفأً يكون طرفا الحمل كلاهما عند جهد التغذية. وهذا يسبب مشكلة للأحمال التي يجب أن يكون أرضيها مشتركًا مع الدائرة الرئيسية، مثل وحدة حسّاس أو لوحة دائرة أخرى. فيلزم قطع هذه الأحمال من الجهة الموجبة: ويسمى هذا التبديل في <b>الجانب المرتفع</b> (high-side)، وأسهل طريقة له موسفت قناة P.</p>
+<h3>التوصيل</h3>
+<p>يوصل منبع موسفت P بالتغذية، ومصرفه بالحمل. وتوضع مقاومة (بين 10 و100 kΩ) بين البوابة والمنبع؛ تسحب هذه المقاومة البوابة إلى المنبع فتُبقي الموسفت مطفأً. وعندما تُسحب البوابة نحو الأرضي يصبح \(V_{GS}\) سالبًا فيعمل الموسفت.</p>
+<ul><li>إذا كانت التغذية بجهد المتحكّم الدقيق نفسه (مثل حمل 5 V في نظام 5 V) فيمكن قيادة البوابة مباشرة من الطرف.</li><li>وإذا كانت التغذية أعلى (حمل 12 V وطرف 3.3 V) فلا يستطيع الطرف رفع البوابة إلى جهد المنبع فلا ينطفئ الموسفت. فتُسحب البوابة إلى الأرضي بترانزستور NPN أو بموسفت N صغير؛ والطرف يقود هذا الترانزستور.</li></ul>
+<figure data-devre="pmos-yuksek" data-yazi="إشارة 3.3 V تشغّل Q1، فيسحب Q1 البوابة إلى الأرضي، فيعمل Q2 ويضيء المصباح 12 V. وR3 تسحب البوابة إلى المنبع عند الإطفاء."></figure>
+<div class="kutu dikkat"><b>حد جهد البوابة</b>في معظم الموسفتات لا يتجاوز \(V_{GS}\) ±20 V. وفي نظام 24 V يجعل سحب البوابة مباشرة إلى الأرضي \(V_{GS} = -24\) V فيُثقب أكسيد البوابة. والحل: سحب البوابة إلى الأرضي عبر مقاومة وبناء مقسّم جهد مع المقاومة التي بين البوابة والمنبع (مثلًا −12 V بمقاومتين 10 kΩ و10 kΩ)، أو وضع زينر 12 V بين البوابة والمنبع.</div>
+<h3>الحماية من عكس القطبية</h3>
+<p>إذا رُكّبت البطارية أو المحوّل معكوسًا فقد تتضرر الدوائر. ووضع ثنائي على التوالي في المدخل يفي بالغرض لكنه يُفقد دائمًا 0.7 V و\(0.7 \cdot I\) واط. وبموسفت P تُعمل الحماية نفسها بلا فقد تقريبًا:</p>
+<ul><li>يوصل الموسفت <b>في الاتجاه المعاكس</b>: المصرف نحو البطارية، والمنبع نحو الحمل. وتُسحب البوابة إلى الأرضي عبر مقاومة.</li><li>عند تركيب البطارية صحيحًا يوصل الثنائي الداخلي أولًا، فيرتفع المنبع إلى ما دون جهد البطارية بنحو 0.7 V. وفي هذه الأثناء يكون \(V_{GS}\) سالبًا وكبيرًا، فتنفتح القناة وتقصر الثنائي الداخلي. ولا يكون الفقد إلا \(I^2 R_{DS(on)}\).</li><li>عند تركيب البطارية معكوسة يكون الثنائي الداخلي في انحياز عكسي، ويصبح \(V_{GS} \approx 0\) فيبقى الموسفت مطفأً. فيكون الحمل محميًا.</li></ul>
+<figure data-devre="ters-polarite" data-yazi="البطارية مركّبة صحيحًا: Q1 في التوصيل، و12 V تصل إلى المصباح. جرّب حالة التركيب المعكوس في أداة الرسم بجعل V1 يساوي −12 V."></figure>`,
         formuller: [
-          { ad: 'P-MOSFET kapı gerilimi', tex: h`V_{GS} = V_G - V_S`, degiskenler: [['V_G', 'kapı gerilimi', 'V'], ['V_S', 'source gerilimi (besleme)', 'V']], not: 'P-kanalda açılmak için V<sub>GS</sub> eşikten daha eksi olmalı.' },
-          { ad: 'Bölücüyle sınırlanan kapı gerilimi', tex: h`V_{GS} = -V_{besleme}\,\frac{R_{GS}}{R_{GS} + R_{G}}`, degiskenler: [['R_{GS}', 'kapı ile source arasındaki direnç', 'Ω'], ['R_G', 'kapıyı toprağa çeken yoldaki direnç', 'Ω']] },
-          { ad: 'Koruma kaybı karşılaştırması', tex: h`P_{diyot} = V_F \cdot I, \qquad P_{MOSFET} = I^2 R_{DS(on)}`, degiskenler: [['V_F', 'diyot iletim gerilimi', 'V']] },
+          { ad: 'جهد بوابة موسفت P', tex: h`V_{GS} = V_G - V_S`, degiskenler: [['V_G', 'جهد البوابة', 'V'], ['V_S', 'جهد المنبع (التغذية)', 'V']], not: 'في قناة P يجب أن يكون V<sub>GS</sub> أكثر سالبية من العتبة للتشغيل.' },
+          { ad: 'جهد البوابة المحدود بمقسّم', tex: h`V_{GS} = -V_{supply}\,\frac{R_{GS}}{R_{GS} + R_{G}}`, degiskenler: [['R_{GS}', 'المقاومة بين البوابة والمنبع', 'Ω'], ['R_G', 'المقاومة في المسار الذي يسحب البوابة إلى الأرضي', 'Ω']] },
+          { ad: 'مقارنة فقد الحماية', tex: h`P_{D} = V_F \cdot I, \qquad P_{MOSFET} = I^2 R_{DS(on)}`, degiskenler: [['V_F', 'جهد توصيل الثنائي', 'V']] },
         ],
         ornekler: [
-          { soru: h`<p>Şemadaki yüksek taraf anahtarda (12 V, 24 Ω lamba) Q1 doyumdayken Q2'nin V<sub>GS</sub>'si ve lamba akımı nedir?</p>`, adimlar: [h`Q1 doyumda: kapı yaklaşık 0,2 V`, h`V<sub>GS</sub> = 0,2 − 12 = −11,8 V: P-MOSFET tam açık, −20 V sınırının içinde`, h`Lamba akımı ≈ 12 / 24 = 0,5 A`], sonuc: 'V<sub>GS</sub> ≈ −11,8 V; 0,5 A' },
-          { soru: h`<p>2 A çeken bir devrede ters polarite koruması için diyot (0,7 V), Schottky (0,45 V) ve P-MOSFET (RDS(on) = 20 mΩ) kayıplarını karşılaştır.</p>`, adimlar: [h`Diyot: 0,7 · 2 = 1,4 W`, h`Schottky: 0,45 · 2 = 0,9 W`, h`P-MOSFET: 2² · 0,02 = 0,08 W`], sonuc: 'MOSFET yaklaşık 17 kat daha az kayıp' },
-          { soru: h`<p>24 V'luk bir sistemde P-MOSFET kapısı, kapı ile source arasında 10 kΩ ve kapı ile NPN kolektörü arasında 10 kΩ ile sürülüyor. NPN açıkken V<sub>GS</sub> nedir?</p>`, adimlar: [h`NPN doyumda: kapı yolunun alt ucu yaklaşık 0 V`, h`Bölücü: V<sub>GS</sub> = −24 · 10 / (10 + 10) = −12 V`, h`−20 V sınırının içinde ve MOSFET'i tam açmaya yeter`], sonuc: '−12 V' },
+          { soru: h`<p>في مفتاح الجانب المرتفع المرسوم (12 V، مصباح 24 Ω) ما قيمة V<sub>GS</sub> لـ Q2 وتيار المصباح حين يكون Q1 في الإشباع؟</p>`, adimlar: [h`Q1 في الإشباع: البوابة نحو 0.2 V`, h`V<sub>GS</sub> = 0.2 − 12 = −11.8 V: موسفت P في التوصيل الكامل، وضمن حد −20 V`, h`تيار المصباح ≈ 12 / 24 = 0.5 A`], sonuc: 'V<sub>GS</sub> ≈ −11.8 V؛ 0.5 A' },
+          { soru: h`<p>في دائرة تسحب 2 A قارن فقد الحماية من عكس القطبية بثنائي (0.7 V) وبشوتكي (0.45 V) وبموسفت P (RDS(on) = 20 mΩ).</p>`, adimlar: [h`الثنائي: 0.7 · 2 = 1.4 W`, h`شوتكي: 0.45 · 2 = 0.9 W`, h`P-MOSFET: 2² · 0.02 = 0.08 W`], sonuc: 'فقد الموسفت أقل بنحو 17 مرة' },
+          { soru: h`<p>في نظام 24 V تُقاد بوابة موسفت P بمقاومة 10 kΩ بين البوابة والمنبع، و10 kΩ بين البوابة ومجمّع NPN. ما V<sub>GS</sub> عندما يعمل NPN؟</p>`, adimlar: [h`NPN في الإشباع: الطرف السفلي لمسار البوابة نحو 0 V`, h`المقسّم: V<sub>GS</sub> = −24 · 10 / (10 + 10) = −12 V`, h`ضمن حد −20 V ويكفي لتشغيل الموسفت تشغيلًا كاملًا`], sonuc: '−12 V' },
         ],
         odevler: [
-          { soru: h`<p>5 V'luk bir mikrodenetleyici, 5 V'luk bir sensör modülünün beslemesini bir P-MOSFET'le (V<sub>GS(th)</sub> yaklaşık −1 V) açıp kapatacak. Kapıyı doğrudan pinle sürebilir misin?</p>`, cevap: 'Evet; pin ve source aynı 5 V\'ta.', cozum: [h`Pin 0 V: V<sub>GS</sub> = −5 V, MOSFET açık`, h`Pin 5 V: V<sub>GS</sub> = 0, MOSFET kapalı`, h`Kapı ile source arasına yine de bir direnç koy ki pin tanımsızken MOSFET kapalı kalsın.`], zorluk: 'kolay' },
-          { soru: h`<p>Bu kez mikrodenetleyici 3,3 V ile çalışıyor, sensör 5 V. Doğrudan sürmek neden olmaz, ne yaparsın?</p>`, cevap: 'Pin 3,3 V\'tayken V<sub>GS</sub> = −1,7 V; MOSFET kapanmaz. Kapıyı bir NPN ile sür.', cozum: [h`Pin yüksekken bile V<sub>GS</sub> = 3,3 − 5 = −1,7 V: eşikten daha eksi, MOSFET yarı açık.`, h`Kapı ile source arasına 10 kΩ koy; kapıyı bir NPN'in kolektörüyle toprağa çek; NPN'in beyzini pinle sür.`, h`Not: NPN açıkken MOSFET açık olduğu için mantık terstir; yazılımda dikkate al.`], zorluk: 'orta' },
-          { soru: h`<p>12 V'ta 5 A çeken bir cihaz için ters polarite koruması: diyot (0,8 V) ile RDS(on) = 10 mΩ olan bir P-MOSFET'in kayıplarını karşılaştır.</p>`, cevap: 'Diyot 4 W, MOSFET 0,25 W', cozum: [h`Diyot: 0,8 · 5 = 4 W (soğutucu ister ve cihaza 11,2 V kalır)`, h`MOSFET: 5² · 0,01 = 0,25 W (cihaza yaklaşık 11,95 V kalır)`], zorluk: 'kolay' },
-          { soru: h`<p>Yüksek tarafta N-MOSFET kullanmak neden zordur?</p>`, cevap: 'Kapıyı source\'un, yani yaklaşık besleme geriliminin üstüne çıkarmak gerekir.', cozum: [h`N-MOSFET açılınca source neredeyse beslemeye çıkar.`, h`Açık kalması için kapının source'tan birkaç volt yüksek olması, yani beslemeden de yüksek olması gerekir.`, h`Bunun için şarj pompası ya da bootstrap devreli özel sürücüler (yüksek taraf sürücü entegreleri) kullanılır. Basit devrelerde P-MOSFET bu yüzden tercih edilir.`], zorluk: 'zor' },
+          { soru: h`<p>متحكّم دقيق 5 V سيشغّل ويطفئ تغذية وحدة حسّاس 5 V بموسفت P (V<sub>GS(th)</sub> نحو −1 V). هل يمكنك قيادة البوابة مباشرة من الطرف؟</p>`, cevap: 'نعم؛ فالطرف والمنبع عند 5 V نفسها.', cozum: [h`الطرف 0 V: V<sub>GS</sub> = −5 V، والموسفت يعمل`, h`الطرف 5 V: V<sub>GS</sub> = 0، والموسفت مطفأ`, h`ومع ذلك ضع مقاومة بين البوابة والمنبع كي يبقى الموسفت مطفأً حين يكون الطرف غير محدد.`], zorluk: 'kolay' },
+          { soru: h`<p>هذه المرة يعمل المتحكّم الدقيق بـ 3.3 V والحسّاس بـ 5 V. لماذا لا تنجح القيادة المباشرة، وماذا تفعل؟</p>`, cevap: 'حين يكون الطرف عند 3.3 V يكون V<sub>GS</sub> = −1.7 V؛ فلا ينطفئ الموسفت. قُد البوابة بترانزستور NPN.', cozum: [h`حتى والطرف مرتفع يكون V<sub>GS</sub> = 3.3 − 5 = −1.7 V: أكثر سالبية من العتبة، فالموسفت نصف موصل.`, h`ضع 10 kΩ بين البوابة والمنبع؛ واسحب البوابة إلى الأرضي بمجمّع ترانزستور NPN؛ وقُد قاعدة NPN من الطرف.`, h`ملاحظة: لأن الموسفت يعمل حين يعمل NPN فالمنطق معكوس؛ فراعِ ذلك في البرنامج.`], zorluk: 'orta' },
+          { soru: h`<p>حماية من عكس القطبية لجهاز يسحب 5 A عند 12 V: قارن فقد ثنائي (0.8 V) وفقد موسفت P قيمة RDS(on) فيه 10 mΩ.</p>`, cevap: 'الثنائي 4 W، والموسفت 0.25 W', cozum: [h`الثنائي: 0.8 · 5 = 4 W (يحتاج إلى مبدّد، ويبقى للجهاز 11.2 V)`, h`الموسفت: 5² · 0.01 = 0.25 W (يبقى للجهاز نحو 11.95 V)`], zorluk: 'kolay' },
+          { soru: h`<p>لماذا استخدام موسفت N في الجانب المرتفع صعب؟</p>`, cevap: 'يجب رفع البوابة فوق المنبع، أي فوق جهد التغذية تقريبًا.', cozum: [h`عندما يعمل موسفت N يرتفع المنبع إلى التغذية تقريبًا.`, h`ولكي يبقى في التوصيل يجب أن تكون البوابة أعلى من المنبع ببضعة فولتات، أي أعلى من التغذية أيضًا.`, h`ولهذا تُستخدم دارات قيادة خاصة فيها مضخة شحن أو دائرة bootstrap (دوائر متكاملة لقيادة الجانب المرتفع). ولهذا يُفضّل موسفت P في الدوائر البسيطة.`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'P-MOSFET\'i açmak için kapı nereye çekilir?', c: ['Source geriliminin üstüne', 'Source geriliminden aşağı', 'Drain\'e', 'Hiçbir yere; boşta açılır'], d: 1, a: 'P-kanalda V<sub>GS</sub> eksi olmalıdır.' },
-          { s: 'Ters polarite korumasında P-MOSFET neden diyottan iyidir?', c: ['Daha ucuzdur', 'Kaybı çok daha küçüktür', 'Hiç ısınmaz ve RDS(on) değeri sıfırdır', 'AC ile de çalışır'], d: 1, a: 'Kayıp I² · RDS(on); diyotta ise V<sub>F</sub> · I.' },
-          { s: '24 V\'luk sistemde P-MOSFET kapısı neden doğrudan toprağa çekilmemeli?', c: ['Kapı akımı çok artar', 'V<sub>GS</sub> çoğu MOSFET\'in ±20 V sınırını aşar', 'MOSFET kapanır', 'Gövde diyotu yanar'], d: 1, a: 'V<sub>GS</sub> = −24 V olur; kapı oksidi delinebilir.' },
+          { s: 'إلى أين تُسحب البوابة لتشغيل موسفت P؟', c: ['فوق جهد المنبع', 'تحت جهد المنبع', 'إلى المصرف', 'إلى لا مكان؛ يعمل وهو عائم'], d: 1, a: 'في قناة P يجب أن يكون V<sub>GS</sub> سالبًا.' },
+          { s: 'لماذا موسفت P أفضل من الثنائي في الحماية من عكس القطبية؟', c: ['لأنه أرخص', 'لأن فقده أصغر بكثير', 'لأنه لا يسخن أبدًا وقيمة RDS(on) فيه صفر', 'لأنه يعمل بالتيار المتناوب أيضًا'], d: 1, a: 'الفقد I² · RDS(on)؛ أما في الثنائي فهو V<sub>F</sub> · I.' },
+          { s: 'لماذا لا يجب سحب بوابة موسفت P مباشرة إلى الأرضي في نظام 24 V؟', c: ['لأن تيار البوابة يزداد كثيرًا', 'لأن V<sub>GS</sub> يتجاوز حد ±20 V في معظم الموسفتات', 'لأن الموسفت ينطفئ', 'لأن الثنائي الداخلي يحترق'], d: 1, a: 'يصبح V<sub>GS</sub> = −24 V؛ وقد يُثقب أكسيد البوابة.' },
         ],
       },
       {
-        id: 'bjt-mi-mosfet-mi', ad: 'BJT mi MOSFET mi? Datasheet ve ısı', sure: 35, kisa: 'Doğru anahtarı seçmek, datasheet okumak, soğutucu hesabı',
-        hedefler: ['BJT ve MOSFET\'i kontrol, kayıp ve kullanım açısından karşılaştırmak', 'Bir datasheet\'in bölümlerini okumak', 'Isıl direnç zinciriyle eklem sıcaklığını hesaplamak', 'Gereken soğutucuyu seçmek'],
+        id: 'bjt-mi-mosfet-mi', ad: 'BJT أم موسفت؟ ورقة البيانات والحرارة', sure: 35, kisa: 'اختيار المفتاح الصحيح، وقراءة ورقة البيانات، وحساب المبدّد الحراري',
+        hedefler: ['مقارنة BJT والموسفت من حيث التحكم والفقد والاستخدام', 'قراءة أقسام ورقة البيانات', 'حساب حرارة الوصلة بسلسلة المقاومات الحرارية', 'اختيار المبدّد الحراري اللازم'],
         anlatim: h`
-<h3>Karşılaştırma</h3>
-<table><thead><tr><th></th><th>BJT</th><th>MOSFET</th></tr></thead><tbody>
-<tr><td>Kontrol</td><td>Akımla (beyz akımı)</td><td>Gerilimle (kapı DC akım çekmez)</td></tr>
-<tr><td>İletim kaybı</td><td>\(V_{CE(sat)} \cdot I_C\): akımla doğrusal</td><td>\(I^2 R_{DS(on)}\): küçük akımda çok az</td></tr>
-<tr><td>Sürme</td><td>Sürekli beyz akımı gerekir</td><td>Yalnızca açma kapama anında akım</td></tr>
-<tr><td>Hassasiyet</td><td>Sağlam</td><td>Kapı statik elektriğe hassas</td></tr>
-<tr><td>Tipik kullanım</td><td>Küçük sinyal anahtarlama, analog yükselteç</td><td>Güç anahtarlama, PWM, güç kaynakları</td></tr></tbody></table>
-<p>Kabaca kural: birkaç yüz mA'e kadar olan basit işlerde BC547 gibi bir BJT ya da 2N7000, AO3400 gibi küçük bir MOSFET yeterlidir. Daha büyük akımlarda ve PWM'de MOSFET hem daha az ısınır hem sürmesi kolaydır. Analog yükselteçlerde BJT ya da hazır bir op-amp tercih edilir.</p>
-<h3>Datasheet okumak</h3>
-<ul><li><b>Absolute Maximum Ratings</b> (mutlak en büyük değerler): bir an bile aşılmaması gereken sınırlar. \(V_{DS}\), \(V_{GS}\), \(I_D\), güç ve eklem sıcaklığı. Bu değerlerde çalışmak için değil, asla geçmemek için yazılır.</li>
-<li><b>Electrical Characteristics</b> (elektriksel özellikler): en küçük, tipik ve en büyük değerler ve hangi koşulda ölçüldükleri. Tasarımda en kötü durumu (örneğin RDS(on) için en büyük değeri) kullan.</li>
-<li><b>Grafikler</b>: RDS(on) değerinin sıcaklıkla değişimi, \(I_D\) ile \(V_{GS}\) ilişkisi, güvenli çalışma alanı (SOA). Tablo değerlerinin dışındaki koşullar için grafiklere bakılır.</li>
-<li><b>Isıl değerler</b>: \(R_{\theta JC}\) (eklemden kılıfa) ve \(R_{\theta JA}\) (eklemden havaya, soğutucusuz).</li></ul>
-<div class="kutu ipucu"><b>Koşula dikkat</b>"RDS(on) = 22 mΩ" tek başına bir şey söylemez; yanındaki "VGS = 10 V, ID = 25 A" koşulu önemlidir. Senin sürme gerilimin için bir değer verilmemişse o MOSFET'e güvenme.</div>
-<h3>Isıl hesap ve soğutucu</h3>
-<p>Isı, eklemden kılıfa, kılıftan soğutucuya, soğutucudan havaya geçer. Her geçişin bir ısıl direnci (°C/W) vardır ve seri dirençler gibi toplanır:</p>
-\[ T_j = T_{ortam} + P\,(R_{\theta JC} + R_{\theta CS} + R_{\theta SA}) \]
-<p>Hedef eklem sıcaklığını seçip (en büyük değerin altında, güvenli tarafta) gereken soğutucu ısıl direncini hesaplarsın: \(R_{\theta SA} \le (T_j - T_{ortam})/P - R_{\theta JC} - R_{\theta CS}\). Soğutucu kataloglarında bu değer °C/W olarak verilir; küçük olan daha iyi soğutur. Isıl macun ve yalıtım pedi \(R_{\theta CS}\)'yi belirler.</p>`,
+<h3>المقارنة</h3>
+<table><thead><tr><th></th><th>BJT</th><th>الموسفت</th></tr></thead><tbody>
+<tr><td>التحكم</td><td>بالتيار (تيار القاعدة)</td><td>بالجهد (البوابة لا تسحب تيارًا مستمرًا)</td></tr>
+<tr><td>فقد التوصيل</td><td>\(V_{CE(sat)} \cdot I_C\): خطي مع التيار</td><td>\(I^2 R_{DS(on)}\): قليل جدًا في التيار الصغير</td></tr>
+<tr><td>القيادة</td><td>يلزم تيار قاعدة دائم</td><td>تيار فقط لحظة التشغيل والإطفاء</td></tr>
+<tr><td>الحساسية</td><td>متين</td><td>البوابة حساسة للكهرباء الساكنة</td></tr>
+<tr><td>الاستخدام النموذجي</td><td>تبديل الإشارات الصغيرة، والمضخّم التماثلي</td><td>تبديل القدرة، وPWM، ومزوّدات الطاقة</td></tr></tbody></table>
+<p>قاعدة تقريبية: في الأعمال البسيطة حتى بضع مئات mA يكفي BJT مثل BC547 أو موسفت صغير مثل 2N7000 أو AO3400. وفي التيارات الأكبر ومع PWM يسخن الموسفت أقل وقيادته أسهل. وفي المضخّمات التماثلية يُفضّل BJT أو مضخّم عملياتي جاهز.</p>
+<h3>قراءة ورقة البيانات</h3>
+<ul><li><b>Absolute Maximum Ratings</b> (القيم العظمى المطلقة): حدود يجب ألا تُتجاوز ولو للحظة. \(V_{DS}\) و\(V_{GS}\) و\(I_D\) والقدرة وحرارة الوصلة. وهي لا تُكتب ليُعمل عندها، بل لكي لا تُتجاوز أبدًا.</li>
+<li><b>Electrical Characteristics</b> (الخصائص الكهربائية): القيم الصغرى والنموذجية والعظمى، والشرط الذي قيست فيه. واستخدم في التصميم أسوأ حالة (مثل القيمة العظمى لـ RDS(on)).</li>
+<li><b>الرسوم البيانية</b>: تغيّر RDS(on) مع الحرارة، والعلاقة بين \(I_D\) و\(V_{GS}\)، ومنطقة التشغيل الآمن (SOA). وللظروف خارج قيم الجداول يُنظر إلى الرسوم.</li>
+<li><b>القيم الحرارية</b>: \(R_{\theta JC}\) (من الوصلة إلى الغلاف) و\(R_{\theta JA}\) (من الوصلة إلى الهواء، بلا مبدّد).</li></ul>
+<div class="kutu ipucu"><b>انتبه إلى الشرط</b>عبارة "RDS(on) = 22 mΩ" وحدها لا تقول شيئًا؛ فالمهم الشرط المكتوب بجانبها "VGS = 10 V، ID = 25 A". وإذا لم تُعطَ قيمة لجهد القيادة لديك فلا تعتمد على ذلك الموسفت.</div>
+<h3>الحساب الحراري والمبدّد</h3>
+<p>تنتقل الحرارة من الوصلة إلى الغلاف، ومن الغلاف إلى المبدّد، ومن المبدّد إلى الهواء. ولكل انتقال مقاومة حرارية (°C/W)، وتُجمع كالمقاومات الموصولة على التوالي:</p>
+\[ T_j = T_{amb} + P\,(R_{\theta JC} + R_{\theta CS} + R_{\theta SA}) \]
+<p>تختار حرارة الوصلة المستهدفة (تحت القيمة العظمى، في الجانب الآمن) ثم تحسب المقاومة الحرارية اللازمة للمبدّد: \(R_{\theta SA} \le (T_j - T_{amb})/P - R_{\theta JC} - R_{\theta CS}\). وتُعطى هذه القيمة في كتالوجات المبدّدات بوحدة °C/W؛ والأصغر يبرّد أفضل. ومعجون التوصيل الحراري ووسادة العزل يحددان \(R_{\theta CS}\).</p>`,
         formuller: [
-          { ad: 'BJT anahtar kaybı', tex: h`P_{BJT} \approx V_{CE(sat)} I_C + V_{BE} I_B`, degiskenler: [['V_{CE(sat)}', 'doyum gerilimi', 'V']] },
-          { ad: 'MOSFET anahtar kaybı', tex: h`P_{MOS} \approx I_D^2 R_{DS(on)}`, degiskenler: [['R_{DS(on)}', 'iletim direnci (sıcak değer)', 'Ω']] },
-          { ad: 'Isıl zincir', tex: h`T_j = T_{ortam} + P\,(R_{\theta JC} + R_{\theta CS} + R_{\theta SA})`, degiskenler: [['R_{\theta JC}', 'eklemden kılıfa', '°C/W'], ['R_{\theta CS}', 'kılıftan soğutucuya (macun, ped)', '°C/W'], ['R_{\theta SA}', 'soğutucudan havaya', '°C/W']] },
-          { ad: 'Gereken soğutucu', tex: h`R_{\theta SA} \le \frac{T_j - T_{ortam}}{P} - R_{\theta JC} - R_{\theta CS}`, degiskenler: [['T_j', 'hedef eklem sıcaklığı', '°C']] },
+          { ad: 'فقد مفتاح BJT', tex: h`P_{BJT} \approx V_{CE(sat)} I_C + V_{BE} I_B`, degiskenler: [['V_{CE(sat)}', 'جهد الإشباع', 'V']] },
+          { ad: 'فقد مفتاح الموسفت', tex: h`P_{MOS} \approx I_D^2 R_{DS(on)}`, degiskenler: [['R_{DS(on)}', 'مقاومة التوصيل (القيمة الساخنة)', 'Ω']] },
+          { ad: 'السلسلة الحرارية', tex: h`T_j = T_{amb} + P\,(R_{\theta JC} + R_{\theta CS} + R_{\theta SA})`, degiskenler: [['R_{\theta JC}', 'من الوصلة إلى الغلاف', '°C/W'], ['R_{\theta CS}', 'من الغلاف إلى المبدّد (المعجون، الوسادة)', '°C/W'], ['R_{\theta SA}', 'من المبدّد إلى الهواء', '°C/W']] },
+          { ad: 'المبدّد اللازم', tex: h`R_{\theta SA} \le \frac{T_j - T_{amb}}{P} - R_{\theta JC} - R_{\theta CS}`, degiskenler: [['T_j', 'حرارة الوصلة المستهدفة', '°C']] },
         ],
         ornekler: [
-          { soru: h`<p>2 A'lik bir yük için BJT (V<sub>CE(sat)</sub> = 0,5 V, β<sub>sat</sub> = 20) ile MOSFET'i (RDS(on) = 20 mΩ) karşılaştır.</p>`, adimlar: [h`BJT: P ≈ 0,5 · 2 = 1 W; ayrıca beyze 2 A / 20 = 100 mA sürekli akım gerekir (pin veremez)`, h`MOSFET: P = 2² · 0,02 = 0,08 W; kapı DC akım çekmez`], sonuc: 'MOSFET hem 12 kat daha az ısınır hem doğrudan pinle sürülebilir' },
-          { soru: h`<p>Bir MOSFET 5 W harcıyor. Ortam 40 °C, hedef eklem sıcaklığı 110 °C, R<sub>θJC</sub> = 1,5 °C/W, R<sub>θCS</sub> = 0,5 °C/W. Soğutucu ne olmalı?</p>`, adimlar: [h`Toplam izin verilen ısıl direnç: (110 − 40) / 5 = 14 °C/W`, h`R<sub>θSA</sub> ≤ 14 − 1,5 − 0,5 = 12 °C/W`], sonuc: '12 °C/W ya da daha iyi (daha küçük) bir soğutucu' },
-          { soru: h`<p>Datasheet'te "RDS(on) = 22 mΩ (V<sub>GS</sub> = 10 V), 35 mΩ (V<sub>GS</sub> = 4 V)" yazıyor. 3,3 V ile sürersen hangi değeri kullanırsın?</p>`, adimlar: [h`3,3 V için değer verilmemiş`, h`4 V'tan düşük gerilimde RDS(on) 35 mΩ'dan büyük olacaktır; ne kadar büyük olacağı bilinmez`, h`Bu kullanım için 2,5 V'ta RDS(on) değeri verilmiş bir MOSFET seçilir`], sonuc: 'Güvenilir bir değer yok; başka bir MOSFET seç' },
+          { soru: h`<p>قارن لحمل 2 A بين BJT (V<sub>CE(sat)</sub> = 0.5 V، β<sub>sat</sub> = 20) وموسفت (RDS(on) = 20 mΩ).</p>`, adimlar: [h`BJT: P ≈ 0.5 · 2 = 1 W؛ ويحتاج فوق ذلك إلى تيار قاعدة دائم 2 A / 20 = 100 mA (لا يستطيع الطرف إعطاءه)`, h`الموسفت: P = 2² · 0.02 = 0.08 W؛ والبوابة لا تسحب تيارًا مستمرًا`], sonuc: 'الموسفت يسخن أقل بـ 12 مرة، ويمكن قيادته مباشرة من الطرف' },
+          { soru: h`<p>يبدّد موسفت 5 W. المحيط 40 °C، وحرارة الوصلة المستهدفة 110 °C، وR<sub>θJC</sub> = 1.5 °C/W، وR<sub>θCS</sub> = 0.5 °C/W. كيف يجب أن يكون المبدّد؟</p>`, adimlar: [h`المقاومة الحرارية الكلية المسموحة: (110 − 40) / 5 = 14 °C/W`, h`R<sub>θSA</sub> ≤ 14 − 1.5 − 0.5 = 12 °C/W`], sonuc: 'مبدّد 12 °C/W أو أفضل (أصغر)' },
+          { soru: h`<p>في ورقة البيانات مكتوب "RDS(on) = 22 mΩ (V<sub>GS</sub> = 10 V)، 35 mΩ (V<sub>GS</sub> = 4 V)". إذا قدته بـ 3.3 V فأي قيمة تستخدم؟</p>`, adimlar: [h`لا توجد قيمة معطاة لـ 3.3 V`, h`عند جهد أقل من 4 V ستكون RDS(on) أكبر من 35 mΩ؛ ولا يُعرف بكم`, h`لهذا الاستخدام يُختار موسفت أُعطيت قيمة RDS(on) فيه عند 2.5 V`], sonuc: 'لا توجد قيمة موثوقة؛ اختر موسفتًا آخر' },
         ],
         odevler: [
-          { soru: h`<p>Bir mikrodenetleyiciyle 50 mA'lik bir gösterge LED grubu sürülecek. BJT mi MOSFET mi seçersin?</p>`, cevap: 'İkisi de olur; BC547 ya da 2N7000/AO3400 yeterli.', cozum: [h`BJT: β<sub>min</sub> 100 ile 0,5 mA'lik beyz akımı yeter; kayıp 0,2 · 0,05 = 10 mW.`, h`Küçük MOSFET: kapı akımı yok, kayıp mW seviyesinde.`, h`Bu akımda fark önemsiz; elinde hangisi varsa.`], zorluk: 'kolay' },
-          { soru: h`<p>8 A'lik bir motor RDS(on) = 8 mΩ (sıcak değer) bir MOSFET ile sürülüyor. Kayıp nedir?</p>`, cevap: 'Yaklaşık 0,51 W', cozum: [h`P = 8² · 0,008 = 0,512 W`, h`Soğutucusuz TO-220 için (62 °C/W, 25 °C) T<sub>j</sub> ≈ 57 °C: sorun yok`], zorluk: 'kolay' },
-          { soru: h`<p>P = 10 W, ortam 30 °C, hedef T<sub>j</sub> = 120 °C, R<sub>θJC</sub> = 0,8 °C/W, R<sub>θCS</sub> = 0,5 °C/W. Gereken soğutucuyu hesapla.</p>`, cevap: 'En fazla 7,7 °C/W', cozum: [h`(120 − 30) / 10 = 9 °C/W`, h`R<sub>θSA</sub> ≤ 9 − 0,8 − 0,5 = 7,7 °C/W`], zorluk: 'orta' },
-          { soru: h`<p>Datasheet'te V<sub>GS</sub> için "Absolute Maximum ±20 V" yazıyor. 24 V'luk bir sistemde kapıyı doğrudan 0 ile 24 V arasında sürmek uygun mu?</p>`, cevap: 'Hayır', cozum: [h`Mutlak en büyük değerler bir an bile aşılmamalıdır.`, h`24 V, 20 V sınırını aşar; kapı oksidi delinebilir.`, h`Kapı gerilimini bir bölücü ya da zenerle 10 ile 15 V'a sınırla.`], zorluk: 'kolay' },
+          { soru: h`<p>ستُشغَّل بمتحكّم دقيق مجموعة LED بيان تسحب 50 mA. هل تختار BJT أم موسفت؟</p>`, cevap: 'كلاهما ينفع؛ ويكفي BC547 أو 2N7000/AO3400.', cozum: [h`BJT: مع β<sub>min</sub> = 100 يكفي تيار قاعدة 0.5 mA؛ والفقد 0.2 · 0.05 = 10 mW.`, h`موسفت صغير: لا تيار بوابة، والفقد بمستوى mW.`, h`في هذا التيار الفرق غير مهم؛ استخدم ما يتوفر لديك.`], zorluk: 'kolay' },
+          { soru: h`<p>يُشغَّل محرك 8 A بموسفت RDS(on) فيه 8 mΩ (القيمة الساخنة). كم الفقد؟</p>`, cevap: 'نحو 0.51 W', cozum: [h`P = 8² · 0.008 = 0.512 W`, h`لغلاف TO-220 بلا مبدّد (62 °C/W، 25 °C) يكون T<sub>j</sub> ≈ 57 °C: لا مشكلة`], zorluk: 'kolay' },
+          { soru: h`<p>P = 10 W، والمحيط 30 °C، والمستهدف T<sub>j</sub> = 120 °C، وR<sub>θJC</sub> = 0.8 °C/W، وR<sub>θCS</sub> = 0.5 °C/W. احسب المبدّد اللازم.</p>`, cevap: '7.7 °C/W على الأكثر', cozum: [h`(120 − 30) / 10 = 9 °C/W`, h`R<sub>θSA</sub> ≤ 9 − 0.8 − 0.5 = 7.7 °C/W`], zorluk: 'orta' },
+          { soru: h`<p>في ورقة البيانات مكتوب لـ V<sub>GS</sub> "Absolute Maximum ±20 V". هل يناسب في نظام 24 V قيادة البوابة مباشرة بين 0 و24 V؟</p>`, cevap: 'لا', cozum: [h`القيم العظمى المطلقة يجب ألا تُتجاوز ولو للحظة.`, h`الجهد 24 V يتجاوز حد 20 V؛ وقد يُثقب أكسيد البوابة.`, h`حدّد جهد البوابة بمقسّم أو بزينر عند 10 إلى 15 V.`], zorluk: 'kolay' },
         ],
         test: [
-          { s: 'MOSFET neyle kontrol edilir?', c: ['Kapı akımıyla', 'Kapı ile source arasındaki gerilimle', 'Drain akımıyla', 'Sıcaklıkla'], d: 1, a: 'Kapı yalıtılmıştır; kontrol gerilimledir.' },
-          { s: 'Yüksek akımda hangisi genellikle daha az ısınır?', c: ['Darlington BJT', 'Düşük RDS(on) değerli MOSFET', 'Küçük sinyal BJT', 'Fark yoktur'], d: 1, a: 'I² · RDS(on), miliohm seviyesindeki dirençlerle çok küçük kalır.' },
-          { s: '"Absolute Maximum Ratings" tablosundaki değerler için hangisi doğrudur?', c: ['Normal çalışma değerleridir', 'Bir an bile aşılmamalıdır', 'Tipik değerlerdir', 'Yalnızca 25 °C için geçerlidir ve aşılabilir'], d: 1, a: 'Bu sınırlar aşılırsa kalıcı hasar oluşabilir.' },
+          { s: 'بماذا يُتحكم في الموسفت؟', c: ['بتيار البوابة', 'بالجهد بين البوابة والمنبع', 'بتيار المصرف', 'بالحرارة'], d: 1, a: 'البوابة معزولة؛ والتحكم بالجهد.' },
+          { s: 'في التيار العالي أيهما يسخن أقل عادةً؟', c: ['BJT دارلنغتون', 'موسفت RDS(on) فيه منخفضة', 'BJT للإشارات الصغيرة', 'لا فرق'], d: 1, a: 'I² · RDS(on) تبقى صغيرة جدًا مع مقاومات بمستوى الملّي أوم.' },
+          { s: 'أي العبارات صحيحة عن قيم جدول "Absolute Maximum Ratings"؟', c: ['هي قيم التشغيل العادية', 'يجب ألا تُتجاوز ولو للحظة', 'هي القيم النموذجية', 'صالحة فقط عند 25 °C ويمكن تجاوزها'], d: 1, a: 'إذا تُجووزت هذه الحدود فقد يحدث ضرر دائم.' },
         ],
       },
     ],

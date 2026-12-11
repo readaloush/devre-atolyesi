@@ -3,158 +3,158 @@
   'use strict';
   const h = String.raw;
   const renk = (hex, ad) => '<span class="renk-noktasi" style="background:' + hex + '"></span>' + ad;
-  const tablo = [['#1D1D1D', 'siyah', 0, '×1', ''], ['#7A4B2A', 'kahverengi', 1, '×10', '±%1'], ['#CC3328', 'kırmızı', 2, '×100', '±%2'], ['#E5731A', 'turuncu', 3, '×1 k', ''],
-    ['#E6B11C', 'sarı', 4, '×10 k', ''], ['#2C9354', 'yeşil', 5, '×100 k', '±%0,5'], ['#2C62D4', 'mavi', 6, '×1 M', '±%0,25'], ['#7A4BD0', 'mor', 7, '×10 M', '±%0,1'],
-    ['#868D93', 'gri', 8, '×100 M', '±%0,05'], ['#F4F4F2', 'beyaz', 9, '×1 G', ''], ['#C9A13B', 'altın', '', '×0,1', '±%5'], ['#B9BEC4', 'gümüş', '', '×0,01', '±%10']]
+  const tablo = [['#1D1D1D', 'أسود', 0, '×1', ''], ['#7A4B2A', 'بني', 1, '×10', '±1%'], ['#CC3328', 'أحمر', 2, '×100', '±2%'], ['#E5731A', 'برتقالي', 3, '×1 k', ''],
+    ['#E6B11C', 'أصفر', 4, '×10 k', ''], ['#2C9354', 'أخضر', 5, '×100 k', '±0.5%'], ['#2C62D4', 'أزرق', 6, '×1 M', '±0.25%'], ['#7A4BD0', 'بنفسجي', 7, '×10 M', '±0.1%'],
+    ['#868D93', 'رمادي', 8, '×100 M', '±0.05%'], ['#F4F4F2', 'أبيض', 9, '×1 G', ''], ['#C9A13B', 'ذهبي', '', '×0.1', '±5%'], ['#B9BEC4', 'فضي', '', '×0.01', '±10%']]
     .map(([hex, ad, r, c, t]) => '<tr><td>' + renk(hex, ad) + '</td><td>' + r + '</td><td>' + c + '</td><td>' + t + '</td></tr>').join('');
 
   window.DA.paket({
-    no: 2, id: 'direnc', ad: 'Direnç',
-    ozet: 'Renk ve SMD kodları, standart değerler, tolerans, güç değeri; potansiyometre, LDR ve NTC ile ölçme devreleri.',
+    no: 2, id: 'direnc', ad: 'المقاومة',
+    ozet: 'رموز الألوان وSMD، والقيم القياسية، والسماحية، والقدرة المقنّنة؛ ودوائر القياس بالمقاومة المتغيرة وLDR وNTC.',
     dersler: [
       {
-        id: 'renk-kodlari', ad: 'Renk kodları ve SMD kodları', sure: 30, kisa: 'Bir direncin değerini üzerine bakarak okumak',
-        hedefler: ['Direnç türlerini tanımak', '4 ve 5 bantlı renk kodunu okumak ve yazmak', 'Çarpan ve tolerans bantlarını ayırt etmek', 'SMD dirençlerin kodlarını çözmek'],
+        id: 'renk-kodlari', ad: 'رموز الألوان ورموز SMD', sure: 30, kisa: 'قراءة قيمة المقاومة بالنظر إليها',
+        hedefler: ['التعرّف على أنواع المقاومات', 'قراءة رمز الألوان ذي الحلقات الأربع والخمس وكتابته', 'التمييز بين حلقة المضاعف وحلقة السماحية', 'فكّ رموز مقاومات SMD'],
         anlatim: h`
-<h3>Direnç türleri</h3>
+<h3>أنواع المقاومات</h3>
 <ul>
-<li><b>Karbon film</b>: bej gövdeli, ucuz, genellikle ±%5 toleranslı. Hobi devrelerinde en yaygın olanı.</li>
-<li><b>Metal film</b>: çoğu zaman mavi gövdeli, ±%1 toleranslı, daha az gürültülü. Ölçme devrelerinde tercih edilir.</li>
-<li><b>Tel sargılı ve taş dirençler</b>: 5 W, 10 W gibi yüksek güçler için.</li>
-<li><b>SMD (yüzey montaj)</b>: kart yüzeyine lehimlenen küçük dirençler. 0603, 0805 gibi boyut kodları inç cinsinden ölçüdür: 0805, yaklaşık 0,08 × 0,05 inç (2,0 × 1,25 mm) demektir.</li>
+<li><b>الغشاء الكربوني</b>: جسمها بيج، رخيصة، وسماحيتها غالبًا ±5%. وهي الأكثر انتشارًا في دوائر الهواة.</li>
+<li><b>الغشاء المعدني</b>: جسمها أزرق في أغلب الأحيان، وسماحيتها ±1%، وضجيجها أقل. تُفضَّل في دوائر القياس.</li>
+<li><b>المقاومات السلكية والسيراميكية</b>: للقدرات العالية مثل 5 W و10 W.</li>
+<li><b>SMD (التركيب السطحي)</b>: مقاومات صغيرة تُلحم على سطح اللوحة. رموز الحجم مثل 0603 و0805 أبعاد بالبوصة: 0805 تعني نحو 0.08 × 0.05 بوصة (2.0 × 1.25 mm).</li>
 </ul>
-<h3>Renk tablosu</h3>
-<table><thead><tr><th>Renk</th><th>Rakam</th><th>Çarpan</th><th>Tolerans</th></tr></thead><tbody>${tablo}</tbody></table>
-<div class="kutu ipucu"><b>Ezberlemenin kısa yolu</b>Ortadaki renkler gökkuşağı sırasındadır: kırmızı 2, turuncu 3, sarı 4, yeşil 5, mavi 6, mor 7. Başa siyah (0) ve kahverengi (1), sona gri (8) ve beyaz (9) eklenir.</div>
-<h3>4 bantlı direnç</h3>
-<p>Direnci, tolerans bandı (genellikle altın) sağda kalacak şekilde tut. Tolerans bandı çoğu zaman diğerlerinden biraz uzaktadır; altın ve gümüş hiçbir zaman ilk bant olmaz.</p>
-<ol><li>1. bant: ilk rakam</li><li>2. bant: ikinci rakam</li><li>3. bant: çarpan (rakamların arkasına kaç sıfır geleceği)</li><li>4. bant: tolerans</li></ol>
-<p>Örnek: sarı, mor, kırmızı, altın → 4, 7 ve ×100 → \(47 \times 100 = 4700\ \Omega = 4{,}7\ \text{k}\Omega\), ±%5.</p>
-<h3>5 bantlı direnç</h3>
-<p>Hassas (genellikle %1) dirençlerde üç rakam bandı vardır; dördüncü bant çarpan, beşinci bant toleranstır. Örnek: kahverengi, siyah, siyah, kahverengi, kahverengi → \(100 \times 10 = 1\ \text{k}\Omega\), ±%1.</p>
+<h3>جدول الألوان</h3>
+<table><thead><tr><th>اللون</th><th>الرقم</th><th>المضاعف</th><th>السماحية</th></tr></thead><tbody>${tablo}</tbody></table>
+<div class="kutu ipucu"><b>طريقة سهلة للحفظ</b>الألوان في الوسط مرتبة كألوان قوس قزح: الأحمر 2، البرتقالي 3، الأصفر 4، الأخضر 5، الأزرق 6، البنفسجي 7. ويُضاف في البداية الأسود (0) والبني (1)، وفي النهاية الرمادي (8) والأبيض (9).</div>
+<h3>المقاومة ذات الحلقات الأربع</h3>
+<p>أمسك المقاومة بحيث تكون حلقة السماحية (الذهبية غالبًا) على اليمين. حلقة السماحية في أغلب الأحيان أبعد قليلًا عن البقية؛ والذهبي والفضي لا يكونان الحلقة الأولى أبدًا.</p>
+<ol><li>الحلقة 1: الرقم الأول</li><li>الحلقة 2: الرقم الثاني</li><li>الحلقة 3: المضاعف (كم صفرًا يأتي بعد الرقمين)</li><li>الحلقة 4: السماحية</li></ol>
+<p>مثال: أصفر، بنفسجي، أحمر، ذهبي → 4 و7 و×100 → \(47 \times 100 = 4700\ \Omega = 4.7\ \text{k}\Omega\)، ±5%.</p>
+<h3>المقاومة ذات الحلقات الخمس</h3>
+<p>في المقاومات الدقيقة (1% غالبًا) ثلاث حلقات للأرقام؛ والحلقة الرابعة هي المضاعف، والخامسة السماحية. مثال: بني، أسود، أسود، بني، بني → \(100 \times 10 = 1\ \text{k}\Omega\)، ±1%.</p>
 <div data-hesap="renk"></div>
-<h3>SMD kodları</h3>
+<h3>رموز SMD</h3>
 <ul>
-<li><b>3 haneli kod</b> (genellikle ±%5): ilk iki hane rakam, üçüncü hane sıfır sayısı. 103 = 10 ve üç sıfır = 10 000 Ω = 10 kΩ.</li>
-<li><b>4 haneli kod</b> (±%1): ilk üç hane rakam, sonuncusu sıfır sayısı. 1002 = 100 ve iki sıfır = 10 kΩ.</li>
-<li><b>R gösterimi</b>: R ondalık virgülün yerindedir. 4R7 = 4,7 Ω, R10 = 0,1 Ω.</li>
-<li><b>EIA-96</b> (±%1, çok küçük dirençlerde): iki rakam bir tablodaki değeri, harf çarpanı gösterir. 01C = 100 × 100 = 10 kΩ.</li>
-<li><b>000</b> ya da <b>0</b>: 0 Ω, kart üzerinde köprü (jumper) olarak kullanılır.</li>
+<li><b>الرمز الثلاثي</b> (غالبًا ±5%): الخانتان الأوليان رقمان، والثالثة عدد الأصفار. 103 = 10 وثلاثة أصفار = 10 000 Ω = 10 kΩ.</li>
+<li><b>الرمز الرباعي</b> (±1%): الخانات الثلاث الأولى أرقام، والأخيرة عدد الأصفار. 1002 = 100 وصفران = 10 kΩ.</li>
+<li><b>كتابة R</b>: الحرف R في مكان الفاصلة العشرية. 4R7 = 4.7 Ω، وR10 = 0.1 Ω.</li>
+<li><b>EIA-96</b> (±1%، في المقاومات الصغيرة جدًا): الرقمان يدلان على قيمة في جدول، والحرف على المضاعف. 01C = 100 × 100 = 10 kΩ.</li>
+<li><b>000</b> أو <b>0</b>: مقاومة 0 Ω، تُستخدم وصلةً (jumper) على اللوحة.</li>
 </ul>
 <div data-hesap="smd"></div>`,
         formuller: [
-          { ad: '4 bantlı renk kodu', tex: h`R = (10a + b) \cdot 10^{c}`, degiskenler: [['a, b', '1. ve 2. bandın rakamı', ''], ['c', 'çarpan bandının rakamı (altın: −1, gümüş: −2)', '']] },
-          { ad: '5 bantlı renk kodu', tex: h`R = (100a + 10b + c) \cdot 10^{d}`, degiskenler: [['a, b, c', 'ilk üç bandın rakamı', ''], ['d', 'çarpan', '']] },
-          { ad: '3 haneli SMD kodu', tex: h`R = (10a + b) \cdot 10^{c}`, degiskenler: [['a\,b\,c', 'koddaki üç rakam', '']], not: '4 haneli kodda ilk üç rakam değer, sonuncusu üstür.' },
+          { ad: 'رمز الألوان ذو الحلقات الأربع', tex: h`R = (10a + b) \cdot 10^{c}`, degiskenler: [['a, b', 'رقما الحلقتين 1 و2', ''], ['c', 'رقم حلقة المضاعف (الذهبي: −1، الفضي: −2)', '']] },
+          { ad: 'رمز الألوان ذو الحلقات الخمس', tex: h`R = (100a + 10b + c) \cdot 10^{d}`, degiskenler: [['a, b, c', 'أرقام الحلقات الثلاث الأولى', ''], ['d', 'المضاعف', '']] },
+          { ad: 'رمز SMD الثلاثي', tex: h`R = (10a + b) \cdot 10^{c}`, degiskenler: [['a\,b\,c', 'الأرقام الثلاثة في الرمز', '']], not: 'في الرمز الرباعي تمثّل الأرقام الثلاثة الأولى القيمة، والأخير الأس.' },
         ],
         ornekler: [
-          { soru: h`<p>Bantları kahverengi, siyah, turuncu, altın olan direncin değeri ve gerçek değer aralığı nedir?</p>`, adimlar: [h`Kahverengi 1, siyah 0 → 10`, h`Turuncu çarpanı ×1000 → 10 × 1000 = 10 000 Ω = 10 kΩ`, h`Altın ±%5 → 10 kΩ · 0,95 = 9,5 kΩ ile 10 kΩ · 1,05 = 10,5 kΩ arası`], sonuc: '10 kΩ ±%5 (9,5 kΩ ile 10,5 kΩ)' },
-          { soru: h`<p>Turuncu, turuncu, kahverengi, altın kaç ohmdur?</p>`, adimlar: [h`Turuncu 3, turuncu 3 → 33`, h`Kahverengi çarpanı ×10 → 330 Ω`], sonuc: '330 Ω ±%5' },
-          { soru: h`<p>5 bantlı bir dirençte kırmızı, kırmızı, siyah, kahverengi, kahverengi var. Değeri nedir?</p>`, adimlar: [h`İlk üç bant: 2, 2, 0 → 220`, h`Dördüncü bant çarpan: kahverengi ×10 → 2200 Ω`, h`Beşinci bant tolerans: kahverengi ±%1`], sonuc: '2,2 kΩ ±%1' },
-          { soru: h`<p>Kart üzerindeki SMD dirençlerde 472, 4R7 ve 1001 yazıyor. Değerleri nedir?</p>`, adimlar: [h`472: 47 ve iki sıfır → 4700 Ω = 4,7 kΩ`, h`4R7: R virgül yerine → 4,7 Ω`, h`1001: 100 ve bir sıfır → 1000 Ω = 1 kΩ (4 hane: %1)`], sonuc: '4,7 kΩ; 4,7 Ω; 1 kΩ' },
+          { soru: h`<p>ما قيمة المقاومة التي حلقاتها بني، أسود، برتقالي، ذهبي؟ وما مجال قيمتها الحقيقية؟</p>`, adimlar: [h`بني 1، أسود 0 → 10`, h`مضاعف البرتقالي ×1000 → 10 × 1000 = 10 000 Ω = 10 kΩ`, h`الذهبي ±5% → بين 10 kΩ · 0.95 = 9.5 kΩ و10 kΩ · 1.05 = 10.5 kΩ`], sonuc: '10 kΩ ±5% (بين 9.5 kΩ و10.5 kΩ)' },
+          { soru: h`<p>كم أومًا قيمة المقاومة: برتقالي، برتقالي، بني، ذهبي؟</p>`, adimlar: [h`برتقالي 3، برتقالي 3 → 33`, h`مضاعف البني ×10 → 330 Ω`], sonuc: '330 Ω ±5%' },
+          { soru: h`<p>في مقاومة ذات خمس حلقات الألوان: أحمر، أحمر، أسود، بني، بني. ما قيمتها؟</p>`, adimlar: [h`الحلقات الثلاث الأولى: 2، 2، 0 → 220`, h`الحلقة الرابعة هي المضاعف: البني ×10 → 2200 Ω`, h`الحلقة الخامسة هي السماحية: البني ±1%`], sonuc: '2.2 kΩ ±1%' },
+          { soru: h`<p>على مقاومات SMD في اللوحة مكتوب 472 و4R7 و1001. ما قيمها؟</p>`, adimlar: [h`472: 47 وصفران → 4700 Ω = 4.7 kΩ`, h`4R7: الحرف R مكان الفاصلة → 4.7 Ω`, h`1001: 100 وصفر واحد → 1000 Ω = 1 kΩ (رمز رباعي: 1%)`], sonuc: '4.7 kΩ؛ 4.7 Ω؛ 1 kΩ' },
         ],
         odevler: [
-          { soru: h`<p>Yeşil, mavi, kırmızı, altın bantlı direnç kaç ohmdur?</p>`, cevap: '5,6 kΩ ±%5', cozum: [h`Yeşil 5, mavi 6 → 56`, h`Kırmızı ×100 → 5600 Ω = 5,6 kΩ`], zorluk: 'kolay' },
-          { soru: h`<p>220 Ω'luk ±%5 direncin 4 bantlı renklerini yaz.</p>`, cevap: 'Kırmızı, kırmızı, kahverengi, altın', cozum: [h`220 = 22 × 10`, h`2 → kırmızı, 2 → kırmızı, ×10 → kahverengi, %5 → altın`], zorluk: 'kolay' },
-          { soru: h`<p>1 MΩ ve 0,47 Ω için 4 bantlı renkleri yaz.</p>`, cevap: '1 MΩ: kahverengi, siyah, yeşil, altın; 0,47 Ω: sarı, mor, gümüş, altın', cozum: [h`1 MΩ = 1 000 000 = 10 × 10<sup>5</sup> → kahverengi, siyah, çarpan yeşil (×100 k)`, h`0,47 = 47 × 0,01 → sarı, mor, çarpan gümüş (×0,01)`], zorluk: 'orta' },
-          { soru: h`<p>SMD kodlarını çöz: 104, 2201, R22, 68R.</p>`, cevap: '100 kΩ; 2,2 kΩ; 0,22 Ω; 68 Ω', cozum: [h`104 → 10 ve dört sıfır = 100 000 Ω`, h`2201 → 220 ve bir sıfır = 2200 Ω`, h`R22 → 0,22 Ω; 68R → 68 Ω`], zorluk: 'orta' },
-          { soru: h`<p>Bir arkadaşın bir direnci "altın, kırmızı, mor, sarı" diye okuyor. Ne yanlış yapıyor, doğru değer nedir?</p>`, cevap: 'Direnci ters tutuyor; doğrusu sarı, mor, kırmızı, altın = 4,7 kΩ', cozum: [h`Altın bant ilk bant olamaz; tolerans bandıdır ve sağda olmalı.`, h`Ters çevirince: sarı 4, mor 7, kırmızı ×100 → 4,7 kΩ ±%5`], zorluk: 'orta' },
+          { soru: h`<p>كم أومًا المقاومة ذات الحلقات أخضر، أزرق، أحمر، ذهبي؟</p>`, cevap: '5.6 kΩ ±5%', cozum: [h`أخضر 5، أزرق 6 → 56`, h`أحمر ×100 → 5600 Ω = 5.6 kΩ`], zorluk: 'kolay' },
+          { soru: h`<p>اكتب ألوان الحلقات الأربع لمقاومة 220 Ω وسماحيتها ±5%.</p>`, cevap: 'أحمر، أحمر، بني، ذهبي', cozum: [h`220 = 22 × 10`, h`2 → أحمر، 2 → أحمر، ×10 → بني، 5% → ذهبي`], zorluk: 'kolay' },
+          { soru: h`<p>اكتب ألوان الحلقات الأربع لـ 1 MΩ ولـ 0.47 Ω.</p>`, cevap: '1 MΩ: بني، أسود، أخضر، ذهبي؛ و0.47 Ω: أصفر، بنفسجي، فضي، ذهبي', cozum: [h`1 MΩ = 1 000 000 = 10 × 10<sup>5</sup> → بني، أسود، والمضاعف أخضر (×100 k)`, h`0.47 = 47 × 0.01 → أصفر، بنفسجي، والمضاعف فضي (×0.01)`], zorluk: 'orta' },
+          { soru: h`<p>فكّ رموز SMD هذه: 104، 2201، R22، 68R.</p>`, cevap: '100 kΩ؛ 2.2 kΩ؛ 0.22 Ω؛ 68 Ω', cozum: [h`104 → 10 وأربعة أصفار = 100 000 Ω`, h`2201 → 220 وصفر واحد = 2200 Ω`, h`R22 → 0.22 Ω؛ 68R → 68 Ω`], zorluk: 'orta' },
+          { soru: h`<p>يقرأ صديقك مقاومة هكذا: "ذهبي، أحمر، بنفسجي، أصفر". ما خطؤه، وما القيمة الصحيحة؟</p>`, cevap: 'يمسك المقاومة مقلوبة؛ والصحيح أصفر، بنفسجي، أحمر، ذهبي = 4.7 kΩ', cozum: [h`الحلقة الذهبية لا يمكن أن تكون الأولى؛ فهي حلقة السماحية ويجب أن تكون على اليمين.`, h`عند قلبها: أصفر 4، بنفسجي 7، أحمر ×100 → 4.7 kΩ ±5%`], zorluk: 'orta' },
         ],
         test: [
-          { s: 'Renk kodunda kırmızının rakamı kaçtır?', c: ['1', '2', '3', '7'], d: 1, a: 'Siyah 0, kahverengi 1, kırmızı 2.' },
-          { s: 'Kahverengi, siyah, kırmızı, altın kaç ohmdur?', c: ['102 Ω', '1 kΩ', '10 kΩ', '100 Ω'], d: 1, a: '10 × 100 = 1000 Ω.' },
-          { s: '103 kodlu SMD direnç kaç ohmdur?', c: ['103 Ω', '1 kΩ', '10 kΩ', '100 kΩ'], d: 2, a: '10 ve üç sıfır = 10 000 Ω.' },
-          { s: 'Altın bant çarpan olarak kullanılırsa ne anlama gelir?', c: ['×10', '×0,1', '×0,01', '±%5'], d: 1, a: 'Çarpan yerindeki altın ×0,1, gümüş ×0,01 demektir; tolerans yerinde ise altın ±%5\'tir.' },
+          { s: 'ما رقم اللون الأحمر في رمز الألوان؟', c: ['1', '2', '3', '7'], d: 1, a: 'الأسود 0، البني 1، الأحمر 2.' },
+          { s: 'كم أومًا المقاومة: بني، أسود، أحمر، ذهبي؟', c: ['102 Ω', '1 kΩ', '10 kΩ', '100 Ω'], d: 1, a: '10 × 100 = 1000 Ω.' },
+          { s: 'كم أومًا مقاومة SMD ذات الرمز 103؟', c: ['103 Ω', '1 kΩ', '10 kΩ', '100 kΩ'], d: 2, a: '10 وثلاثة أصفار = 10 000 Ω.' },
+          { s: 'ماذا تعني الحلقة الذهبية إذا استُخدمت مضاعفًا؟', c: ['×10', '×0.1', '×0.01', '±5%'], d: 1, a: 'الذهبي في مكان المضاعف يعني ×0.1، والفضي ×0.01؛ أما في مكان السماحية فالذهبي ±5%.' },
         ],
       },
       {
-        id: 'standart-degerler', ad: 'Standart değerler, tolerans ve güç değeri', sure: 30, kisa: 'Hesapladığın değeri gerçek bir parçaya çevirmek',
-        hedefler: ['E12 ve E24 serilerinin neden böyle olduğunu anlamak', 'Hesaplanan değeri doğru yöne yuvarlamak', 'Toleransın sonuca etkisini en kötü durumla hesaplamak', 'Güç değerini ve seri, paralel ara değerleri seçmek'],
+        id: 'standart-degerler', ad: 'القيم القياسية والسماحية والقدرة المقنّنة', sure: 30, kisa: 'تحويل القيمة المحسوبة إلى قطعة حقيقية',
+        hedefler: ['فهم سبب كون السلسلتين E12 وE24 على هذا الشكل', 'تقريب القيمة المحسوبة في الاتجاه الصحيح', 'حساب أثر السماحية في النتيجة بأسوأ حالة', 'اختيار القدرة المقنّنة، والقيم الوسيطة بالتوالي والتوازي'],
         anlatim: h`
-<p>Hesapla 4,5 kΩ bulduğunda piyasada 4,5 kΩ'luk direnç bulamazsın. Üreticiler her değeri değil, <b>standart serilerdeki</b> değerleri üretir.</p>
-<h3>E serileri</h3>
-<p>Değerler logaritmik aralıklarla seçilir: her değer bir öncekinin yaklaşık aynı katıdır. E12 serisinde her onluk aralıkta 12 değer vardır ve oran \(10^{1/12} \approx 1{,}21\)'dir. Böylece ±%10 toleranslı dirençlerin aralıkları birbirine değer ve arada boşluk kalmaz.</p>
-<table><thead><tr><th>Seri</th><th>Tolerans</th><th>Bir onluktaki değerler</th></tr></thead><tbody>
-<tr><td>E6</td><td>±%20</td><td>10, 15, 22, 33, 47, 68</td></tr>
-<tr><td>E12</td><td>±%10</td><td>10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82</td></tr>
-<tr><td>E24</td><td>±%5</td><td>E12 değerleri ile 11, 13, 16, 20, 24, 30, 36, 43, 51, 62, 75, 91</td></tr>
-<tr><td>E96</td><td>±%1</td><td>100, 102, 105, 107, ... (96 değer)</td></tr></tbody></table>
-<p>Aynı rakamlar her onlukta tekrar eder: 4,7 Ω, 47 Ω, 470 Ω, 4,7 kΩ, 47 kΩ hepsi standarttır.</p>
-<h3>Hangi yöne yuvarlamalı?</h3>
-<ul><li><b>Akım sınırlarken</b> (LED, transistör beyzi): bir <b>üstteki</b> değeri seç; akım biraz azalır, güvenli taraftır. Transistörü doyuma sokmak gibi "en az şu kadar akım" gereken yerlerde tersine bir alttakini seçersin.</li>
-<li><b>Gerilim bölücüde</b>: oranı en iyi koruyan değeri seç; gerekirse iki direnci birlikte değiştir.</li></ul>
+<p>إذا وجدت بالحساب 4.5 kΩ فلن تجد في السوق مقاومة 4.5 kΩ. فالمصنّعون لا ينتجون كل القيم، بل القيم الموجودة في <b>السلاسل القياسية</b>.</p>
+<h3>سلاسل E</h3>
+<p>تُختار القيم بفواصل لوغاريتمية: كل قيمة تساوي تقريبًا مضاعفًا ثابتًا للتي قبلها. في سلسلة E12 توجد 12 قيمة في كل عقد، والنسبة \(10^{1/12} \approx 1.21\). وبهذا تتلامس مجالات المقاومات ذات السماحية ±10% ولا تبقى بينها فجوات.</p>
+<table><thead><tr><th>السلسلة</th><th>السماحية</th><th>القيم في العقد الواحد</th></tr></thead><tbody>
+<tr><td>E6</td><td>±20%</td><td>10، 15، 22، 33، 47، 68</td></tr>
+<tr><td>E12</td><td>±10%</td><td>10، 12، 15، 18، 22، 27، 33، 39، 47، 56، 68، 82</td></tr>
+<tr><td>E24</td><td>±5%</td><td>قيم E12 ومعها 11، 13، 16، 20، 24، 30، 36، 43، 51، 62، 75، 91</td></tr>
+<tr><td>E96</td><td>±1%</td><td>100، 102، 105، 107، ... (96 قيمة)</td></tr></tbody></table>
+<p>الأرقام نفسها تتكرر في كل عقد: 4.7 Ω و47 Ω و470 Ω و4.7 kΩ و47 kΩ كلها قياسية.</p>
+<h3>في أي اتجاه نقرّب؟</h3>
+<ul><li><b>عند تحديد التيار</b> (LED، قاعدة الترانزستور): اختر القيمة <b>الأعلى</b> التالية؛ فيقل التيار قليلًا، وهذا هو الجانب الآمن. أما حيث يلزم "تيار بمقدار كذا على الأقل"، كإدخال الترانزستور الإشباع، فتختار القيمة الأدنى.</li>
+<li><b>في مقسّم الجهد</b>: اختر القيمة التي تحافظ على النسبة أفضل من غيرها؛ وغيّر المقاومتين معًا إن لزم.</li></ul>
 <div data-hesap="eseri"></div>
-<h3>Tolerans</h3>
-<p>±%5'lik 1 kΩ direnç 950 Ω ile 1050 Ω arasında herhangi bir değerde olabilir. Çoğu devrede önemsizdir, ama bir gerilim bölücüde iki direncin de ters yönde sapması çıkışı en çok etkiler. Buna <b>en kötü durum</b> hesabı denir: üst direnç en büyük, alt direnç en küçükken çıkış en düşük; tersinde en yüksek olur.</p>
-<h3>Güç değeri</h3>
-<p>Direncin ısıya çevirdiği güç \(P = I^2 R\)'dir. Seçeceğin güç değeri bunun en az iki katı olmalıdır. Sıcak bir kutunun içinde dirençler daha az güç taşıyabilir; datasheet'lerde bu, sıcaklık arttıkça güç değerinin düşürülmesi (derating) eğrisiyle verilir. 1/4 W dirençler kabaca 25 mm ölçüsündeyken 1 W'lık bir direnç gözle görülür derecede büyüktür; 5 W ve üstü için seramik gövdeli taş dirençler kullanılır.</p>
-<h3>Seri ve paralel ile ara değer</h3>
-<p>Elindeki dirençlerle olmayan bir değer gerekiyorsa birleştirebilirsin: iki tane 4,7 kΩ seri 9,4 kΩ, paralel 2,35 kΩ eder. Büyük bir dirence paralel bağlanan çok daha büyük bir direnç, değerde ince ayar yapar.</p>`,
+<h3>السماحية</h3>
+<p>مقاومة 1 kΩ بسماحية ±5% قد تكون أي قيمة بين 950 Ω و1050 Ω. وهذا غير مهم في معظم الدوائر، لكن في مقسّم الجهد يكون أكبر أثر في الخرج حين تنحرف المقاومتان في اتجاهين متعاكسين. ويسمى هذا حساب <b>أسوأ حالة</b>: حين تكون المقاومة العليا في أكبر قيمها والسفلى في أصغرها يكون الخرج في أدنى قيمة؛ وفي العكس في أعلاها.</p>
+<h3>القدرة المقنّنة</h3>
+<p>القدرة التي تحوّلها المقاومة إلى حرارة \(P = I^2 R\). ويجب أن تكون القدرة المقنّنة التي تختارها ضعفها على الأقل. وداخل علبة ساخنة تتحمل المقاومات قدرة أقل؛ ويُعطى ذلك في أوراق البيانات بمنحنى تخفيض القدرة مع ارتفاع الحرارة (derating). طول المقاومة 1/4 W نحو 25 mm تقريبًا، أما مقاومة 1 W فأكبر بشكل واضح للعين؛ ولقدرات 5 W وأكثر تُستخدم مقاومات بجسم سيراميكي.</p>
+<h3>القيم الوسيطة بالتوالي والتوازي</h3>
+<p>إذا احتجت قيمة غير موجودة لديك فيمكنك الجمع بين المقاومات: مقاومتان 4.7 kΩ على التوالي تعطيان 9.4 kΩ، وعلى التوازي 2.35 kΩ. ومقاومة أكبر كثيرًا توصل على التوازي مع مقاومة كبيرة تضبط القيمة ضبطًا دقيقًا.</p>`,
         formuller: [
-          { ad: 'E serisinde ardışık değerlerin oranı', tex: h`k = 10^{1/n}`, degiskenler: [['n', 'serideki değer sayısı (12, 24, 96)', '']], not: 'E12 için k ≈ 1,21; E24 için k ≈ 1,10.' },
-          { ad: 'Tolerans aralığı', tex: h`R_{min} = R\,(1 - t), \quad R_{maks} = R\,(1 + t)`, degiskenler: [['t', 'tolerans (%5 için 0,05)', '']] },
-          { ad: 'Güç değeri seçimi', tex: h`P_{direnç} \ge 2 \cdot I^2 R`, degiskenler: [['P_{direnç}', 'seçilecek direncin güç değeri', 'W']] },
+          { ad: 'نسبة القيم المتتالية في سلسلة E', tex: h`k = 10^{1/n}`, degiskenler: [['n', 'عدد القيم في السلسلة (12، 24، 96)', '']], not: 'لـ E12 تكون k ≈ 1.21؛ ولـ E24 تكون k ≈ 1.10.' },
+          { ad: 'مجال السماحية', tex: h`R_{min} = R\,(1 - t), \quad R_{max} = R\,(1 + t)`, degiskenler: [['t', 'السماحية (0.05 لـ 5%)', '']] },
+          { ad: 'اختيار القدرة المقنّنة', tex: h`P_{R} \ge 2 \cdot I^2 R`, degiskenler: [['P_{R}', 'القدرة المقنّنة للمقاومة المختارة', 'W']] },
         ],
         ornekler: [
-          { soru: h`<p>Hesapla 4,5 kΩ buldun. E12, E24 ve E96 serilerinde hangi değeri seçersin?</p>`, adimlar: [h`E12: 3,9 ile 4,7 kΩ arasında; en yakın 4,7 kΩ (%4,4 fark)`, h`E24: 4,3 ile 4,7 kΩ arasında; en yakın yine 4,7 kΩ`, h`E96: 4,42 ile 4,53 kΩ arasında; en yakın 4,53 kΩ (%0,7 fark)`], sonuc: 'E12 ve E24: 4,7 kΩ; E96: 4,53 kΩ' },
-          { soru: h`<p>±%5'lik 1 kΩ direnç 5 V'a bağlanıyor. Akım hangi aralıkta olabilir?</p>`, adimlar: [h`Direnç aralığı: 950 Ω ile 1050 Ω`, h`En büyük akım: 5 / 950 = 5,26 mA; en küçük: 5 / 1050 = 4,76 mA`], sonuc: '4,76 mA ile 5,26 mA arası' },
-          { baslik: 'En kötü durum', soru: h`<p>5 V'luk bir bölücüde R1 = R2 = 10 kΩ ve ikisi de ±%5. Çıkış hangi aralıkta olabilir?</p>`, adimlar: [h`Nominal çıkış 2,5 V`, h`En düşük çıkış: R1 en büyük (10,5 kΩ), R2 en küçük (9,5 kΩ) → 5 · 9,5 / 20 = 2,375 V`, h`En yüksek çıkış: R1 = 9,5 kΩ, R2 = 10,5 kΩ → 5 · 10,5 / 20 = 2,625 V`], sonuc: '2,375 V ile 2,625 V arası (±%5)' },
-          { soru: h`<p>47 Ω'luk bir dirençten 100 mA geçiyor. Kaç watt'lık direnç seçmelisin?</p>`, adimlar: [h`P = I² · R = 0,1² · 47 = 0,47 W`, h`İki katı 0,94 W → 1 W direnç`], sonuc: '1 W' },
+          { soru: h`<p>وجدت بالحساب 4.5 kΩ. أي قيمة تختار في السلاسل E12 وE24 وE96؟</p>`, adimlar: [h`E12: بين 3.9 و4.7 kΩ؛ والأقرب 4.7 kΩ (بفرق 4.4%)`, h`E24: بين 4.3 و4.7 kΩ؛ والأقرب 4.7 kΩ أيضًا`, h`E96: بين 4.42 و4.53 kΩ؛ والأقرب 4.53 kΩ (بفرق 0.7%)`], sonuc: 'E12 وE24: 4.7 kΩ؛ وE96: 4.53 kΩ' },
+          { soru: h`<p>توصل مقاومة 1 kΩ بسماحية ±5% بـ 5 V. في أي مجال قد يكون التيار؟</p>`, adimlar: [h`مجال المقاومة: بين 950 Ω و1050 Ω`, h`أكبر تيار: 5 / 950 = 5.26 mA؛ وأصغره: 5 / 1050 = 4.76 mA`], sonuc: 'بين 4.76 mA و5.26 mA' },
+          { baslik: 'أسوأ حالة', soru: h`<p>في مقسّم 5 V تكون R1 = R2 = 10 kΩ وكلتاهما ±5%. في أي مجال قد يكون الخرج؟</p>`, adimlar: [h`الخرج الاسمي 2.5 V`, h`أدنى خرج: R1 في أكبر قيمها (10.5 kΩ) وR2 في أصغرها (9.5 kΩ) → 5 · 9.5 / 20 = 2.375 V`, h`أعلى خرج: R1 = 9.5 kΩ وR2 = 10.5 kΩ → 5 · 10.5 / 20 = 2.625 V`], sonuc: 'بين 2.375 V و2.625 V (±5%)' },
+          { soru: h`<p>يمرّ في مقاومة 47 Ω تيار 100 mA. كم واطًا يجب أن تكون قدرة المقاومة؟</p>`, adimlar: [h`P = I² · R = 0.1² · 47 = 0.47 W`, h`ضعفها 0.94 W → مقاومة 1 W`], sonuc: '1 W' },
         ],
         odevler: [
-          { soru: h`<p>Hesapla 2,6 kΩ buldun. E12 ve E24 serilerinde bir alttaki ve bir üstteki değerler nedir? Hangisi en yakın?</p>`, cevap: 'E12: 2,2 ve 2,7 kΩ; E24: 2,4 ve 2,7 kΩ; en yakın 2,7 kΩ', cozum: [h`E12 dizisi: ..., 22, 27, ... → 2,2 kΩ ve 2,7 kΩ`, h`E24 dizisi: ..., 24, 27, ... → 2,4 kΩ ve 2,7 kΩ`, h`2,7 − 2,6 = 0,1; 2,6 − 2,4 = 0,2 → en yakın 2,7 kΩ`], zorluk: 'kolay' },
-          { soru: h`<p>±%10'luk 2,2 kΩ direncin gerçek değeri hangi aralıktadır?</p>`, cevap: '1,98 kΩ ile 2,42 kΩ', cozum: [h`2,2 · 0,9 = 1,98 kΩ; 2,2 · 1,1 = 2,42 kΩ`], zorluk: 'kolay' },
-          { soru: h`<p>220 Ω'luk direnç doğrudan 9 V'luk bir pile bağlanıyor. Kaç watt'lık direnç gerekir?</p>`, cevap: '1 W', cozum: [h`P = V² / R = 81 / 220 = 0,368 W`, h`İki katı 0,74 W; bunu karşılayan standart değer 1 W`], zorluk: 'orta' },
-          { soru: h`<p>Elinde yalnızca 10 kΩ dirençler var. 5 kΩ, 20 kΩ ve 15 kΩ'u nasıl elde edersin?</p>`, cevap: '5 kΩ: iki paralel; 20 kΩ: iki seri; 15 kΩ: bir direnç ile iki paralel direncin serisi', cozum: [h`10 ∥ 10 = 5 kΩ`, h`10 + 10 = 20 kΩ`, h`10 + (10 ∥ 10) = 15 kΩ (üç direnç)`], zorluk: 'orta' },
-          { soru: h`<p>5 V'tan 3,3 V almak için R1 = 1,8 kΩ, R2 = 3,3 kΩ (ikisi de ±%5) kullanılıyor. Nominal çıkışı ve en kötü durum aralığını bul.</p>`, cevap: 'Nominal 3,24 V; aralık yaklaşık 3,12 V ile 3,35 V', cozum: [h`Nominal: 5 · 3,3 / 5,1 = 3,235 V`, h`En düşük: R1 = 1,89 kΩ, R2 = 3,135 kΩ → 5 · 3,135 / 5,025 = 3,119 V`, h`En yüksek: R1 = 1,71 kΩ, R2 = 3,465 kΩ → 5 · 3,465 / 5,175 = 3,348 V`, h`Daha dar bir aralık için ±%1 dirençler kullanılır.`], zorluk: 'zor' },
+          { soru: h`<p>وجدت بالحساب 2.6 kΩ. ما القيمتان الأدنى والأعلى التاليتان في السلسلتين E12 وE24؟ وأيهما أقرب؟</p>`, cevap: 'E12: 2.2 و2.7 kΩ؛ وE24: 2.4 و2.7 kΩ؛ والأقرب 2.7 kΩ', cozum: [h`سلسلة E12: ...، 22، 27، ... → 2.2 kΩ و2.7 kΩ`, h`سلسلة E24: ...، 24، 27، ... → 2.4 kΩ و2.7 kΩ`, h`2.7 − 2.6 = 0.1؛ و2.6 − 2.4 = 0.2 → الأقرب 2.7 kΩ`], zorluk: 'kolay' },
+          { soru: h`<p>في أي مجال تقع القيمة الحقيقية لمقاومة 2.2 kΩ بسماحية ±10%؟</p>`, cevap: 'بين 1.98 kΩ و2.42 kΩ', cozum: [h`2.2 · 0.9 = 1.98 kΩ؛ 2.2 · 1.1 = 2.42 kΩ`], zorluk: 'kolay' },
+          { soru: h`<p>توصل مقاومة 220 Ω مباشرة ببطارية 9 V. كم واطًا يجب أن تكون قدرتها؟</p>`, cevap: '1 W', cozum: [h`P = V² / R = 81 / 220 = 0.368 W`, h`ضعفها 0.74 W؛ والقيمة القياسية التي تفي بها 1 W`], zorluk: 'orta' },
+          { soru: h`<p>ليس معك إلا مقاومات 10 kΩ. كيف تحصل على 5 kΩ و20 kΩ و15 kΩ؟</p>`, cevap: '5 kΩ: اثنتان على التوازي؛ 20 kΩ: اثنتان على التوالي؛ 15 kΩ: مقاومة على التوالي مع اثنتين على التوازي', cozum: [h`10 ∥ 10 = 5 kΩ`, h`10 + 10 = 20 kΩ`, h`10 + (10 ∥ 10) = 15 kΩ (ثلاث مقاومات)`], zorluk: 'orta' },
+          { soru: h`<p>للحصول على 3.3 V من 5 V تُستخدم R1 = 1.8 kΩ وR2 = 3.3 kΩ (كلتاهما ±5%). أوجد الخرج الاسمي ومجال أسوأ حالة.</p>`, cevap: 'الاسمي 3.24 V؛ والمجال تقريبًا بين 3.12 V و3.35 V', cozum: [h`الاسمي: 5 · 3.3 / 5.1 = 3.235 V`, h`الأدنى: R1 = 1.89 kΩ وR2 = 3.135 kΩ → 5 · 3.135 / 5.025 = 3.119 V`, h`الأعلى: R1 = 1.71 kΩ وR2 = 3.465 kΩ → 5 · 3.465 / 5.175 = 3.348 V`, h`لمجال أضيق تُستخدم مقاومات ±1%.`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'E12 serisinde 4,7\'den sonra hangi değer gelir?', c: ['5,0', '5,1', '5,6', '6,8'], d: 2, a: 'E12: ..., 3,9, 4,7, 5,6, 6,8, ... (5,1 E24\'te vardır).' },
-          { s: '±%5\'lik 1 kΩ direncin en büyük olası değeri nedir?', c: ['1005 Ω', '1050 Ω', '1500 Ω', '1100 Ω'], d: 1, a: '1000 · 1,05 = 1050 Ω.' },
-          { s: 'Bir direnç 0,3 W harcayacak. Hangi güç değeri uygundur?', c: ['1/4 W', '1/2 W', '1 W', '1/8 W'], d: 2, a: 'İki kat payla 0,6 W gerekir; 1/2 W yetmez, 1 W seçilir.' },
+          { s: 'ما القيمة التي تأتي بعد 4.7 في سلسلة E12؟', c: ['5.0', '5.1', '5.6', '6.8'], d: 2, a: 'E12: ...، 3.9، 4.7، 5.6، 6.8، ... (القيمة 5.1 موجودة في E24).' },
+          { s: 'ما أكبر قيمة ممكنة لمقاومة 1 kΩ بسماحية ±5%؟', c: ['1005 Ω', '1050 Ω', '1500 Ω', '1100 Ω'], d: 1, a: '1000 · 1.05 = 1050 Ω.' },
+          { s: 'ستبدّد مقاومة 0.3 W. أي قدرة مقنّنة مناسبة؟', c: ['1/4 W', '1/2 W', '1 W', '1/8 W'], d: 2, a: 'مع هامش الضعف يلزم 0.6 W؛ فلا تكفي 1/2 W، وتُختار 1 W.' },
         ],
       },
       {
-        id: 'ayarli-direncler', ad: 'Potansiyometre, LDR ve NTC', sure: 35, kisa: 'Ayarlanan ve ortama göre değişen dirençlerle ölçme',
-        hedefler: ['Potansiyometreyi ayarlı bölücü ve ayarlı direnç olarak bağlamak', 'LDR ile ışığı, NTC ile sıcaklığı gerilime çevirmek', 'NTC direncinden sıcaklığı B katsayısı formülüyle hesaplamak', 'Mikrodenetleyici ADC değerini gerilime çevirmek'],
+        id: 'ayarli-direncler', ad: 'المقاومة المتغيرة وLDR وNTC', sure: 35, kisa: 'القياس بمقاومات قابلة للضبط ومقاومات تتغير مع البيئة',
+        hedefler: ['وصل المقاومة المتغيرة مقسّمًا قابلًا للضبط ومقاومةً قابلة للضبط', 'تحويل الضوء بـ LDR والحرارة بـ NTC إلى جهد', 'حساب الحرارة من مقاومة NTC بعلاقة معامل B', 'تحويل قراءة ADC في المتحكّم الدقيق إلى جهد'],
         anlatim: h`
-<h3>Potansiyometre</h3>
-<p>Potansiyometrenin üç bacağı vardır: iki dış uç arasında sabit bir direnç bulunur, ortadaki bacak (sürgü) bu direnç üzerinde kayar. İki şekilde bağlanır:</p>
-<ul><li><b>Ayarlı gerilim bölücü</b>: dış uçlar beslemeye ve toprağa, çıkış orta bacaktan alınır. Sürgü konumu \(k\) (0 ile 1 arası) ise çıkış \(V_{giriş} \cdot k\) olur. Mikrodenetleyiciyle bir ayar okumak için kullanılan bağlantı budur.</li>
-<li><b>Ayarlı direnç (reosta)</b>: bir dış uç ile orta bacak kullanılır. Akımı ya da bir zamanlamayı ayarlamak için.</li></ul>
+<h3>المقاومة المتغيرة</h3>
+<p>للمقاومة المتغيرة (البوتنشيومتر) ثلاثة أطراف: بين الطرفين الخارجيين مقاومة ثابتة، والطرف الأوسط (المنزلق) ينزلق عليها. وتوصل بطريقتين:</p>
+<ul><li><b>مقسّم جهد قابل للضبط</b>: يوصل الطرفان الخارجيان بالتغذية وبالأرضي، ويؤخذ الخرج من الطرف الأوسط. إذا كان موضع المنزلق \(k\) (بين 0 و1) كان الخرج \(V_{in} \cdot k\). وهذا هو الوصل المستخدم لقراءة ضبطٍ بمتحكّم دقيق.</li>
+<li><b>مقاومة قابلة للضبط (ريوستات)</b>: يُستخدم طرف خارجي والطرف الأوسط. لضبط تيار أو توقيت.</li></ul>
 <figure data-devre="pot-bolucu"></figure>
-<p>Doğrusal potansiyometrelerde (B tipi) direnç sürgü açısıyla orantılı değişir. Logaritmik olanlar (A tipi) kulağımızın sese duyarlılığına uygun olduğu için ses ayarında kullanılır.</p>
-<h3>LDR: ışığa duyarlı direnç</h3>
-<p>LDR üzerine düşen ışık arttıkça direnci azalır: karanlıkta yüzlerce kΩ ile birkaç MΩ, aydınlıkta birkaç kΩ. Sabit bir dirençle gerilim bölücü kurulur. LDR üstte, sabit direnç altta ise ışık arttıkça çıkış gerilimi yükselir; yerlerini değiştirirsen tersi olur. Karanlıkta yanan bir sokak lambası devresi bu fikre dayanır.</p>
-<h3>NTC termistör</h3>
-<p>NTC (negatif sıcaklık katsayılı) termistörün direnci sıcaklık arttıkça azalır. Üzerinde iki değer yazar: 25 °C'deki direnci (örneğin 10 kΩ) ve <b>B katsayısı</b> (örneğin 3950 K). Direnç ile sıcaklık arasındaki ilişki doğrusal değildir; yaklaşık olarak:</p>
+<p>في المقاومات المتغيرة الخطية (النوع B) تتغير المقاومة بالتناسب مع زاوية المنزلق. أما اللوغاريتمية (النوع A) فتُستخدم في ضبط الصوت لأنها تناسب حساسية الأذن للصوت.</p>
+<h3>LDR: مقاومة حساسة للضوء</h3>
+<p>كلما زاد الضوء الساقط على LDR قلّت مقاومتها: في الظلام من مئات kΩ إلى بضعة MΩ، وفي الضوء بضعة kΩ. ويُبنى بها مقسّم جهد مع مقاومة ثابتة. إذا كانت LDR في الأعلى والمقاومة الثابتة في الأسفل ارتفع جهد الخرج كلما زاد الضوء؛ وإذا بدّلت مكانيهما حدث العكس. ودائرة مصباح الشارع الذي يضيء في الظلام تقوم على هذه الفكرة.</p>
+<h3>الثرمستور NTC</h3>
+<p>مقاومة الثرمستور NTC (ذي معامل الحرارة السالب) تقل كلما ارتفعت الحرارة. ويُكتب عليه قيمتان: مقاومته عند 25 °C (مثلًا 10 kΩ) و<b>معامل B</b> (مثلًا 3950 K). والعلاقة بين المقاومة والحرارة ليست خطية؛ وهي تقريبًا:</p>
 \[ R_T = R_{25} \cdot e^{\,B\left(\frac{1}{T} - \frac{1}{T_{25}}\right)} \]
-<p>Burada sıcaklıklar <b>kelvin</b> cinsindendir: \(T = \theta + 273{,}15\). Ölçtüğün dirençten sıcaklığı bulmak için formül ters çevrilir: \(\dfrac{1}{T} = \dfrac{1}{T_{25}} + \dfrac{1}{B}\ln\dfrac{R_T}{R_{25}}\).</p>
-<div class="kutu ipucu"><b>Sabit direnci seçmek</b>Bölücüdeki sabit direnci, sensörün ölçmek istediğin aralığın ortasındaki değerine eşit seçersen en iyi hassasiyeti alırsın. 10 kΩ NTC ile oda sıcaklığı civarı ölçüyorsan sabit direnç de 10 kΩ olsun.</div>
-<h3>ADC ile okumak</h3>
-<p>Mikrodenetleyicinin analog dijital çeviricisi (ADC) girişteki gerilimi bir sayıya çevirir. 10 bitlik bir ADC 0 ile 1023, 12 bitlik bir ADC 0 ile 4095 arası değer verir. Okunan değer \(n\) ise gerilim \(V = n \cdot V_{ref} / (2^N - 1)\)'dir. Gerilimden bölücü formülüyle sensör direncine, oradan da ışığa ya da sıcaklığa geçersin.</p>`,
+<p>والحرارة هنا <b>بالكلفن</b>: \(T = \theta + 273.15\). ولإيجاد الحرارة من المقاومة المقيسة تُقلب العلاقة: \(\dfrac{1}{T} = \dfrac{1}{T_{25}} + \dfrac{1}{B}\ln\dfrac{R_T}{R_{25}}\).</p>
+<div class="kutu ipucu"><b>اختيار المقاومة الثابتة</b>إذا اخترت المقاومة الثابتة في المقسّم مساوية لقيمة الحسّاس في منتصف المجال الذي تريد قياسه حصلت على أفضل حساسية. فإذا كنت تقيس حول حرارة الغرفة بثرمستور NTC قيمته 10 kΩ فلتكن المقاومة الثابتة 10 kΩ أيضًا.</div>
+<h3>القراءة بـ ADC</h3>
+<p>المحوّل التماثلي الرقمي (ADC) في المتحكّم الدقيق يحوّل جهد الدخل إلى عدد. يعطي ADC بدقة 10 بت قيمًا بين 0 و1023، وبدقة 12 بت بين 0 و4095. إذا كانت القيمة المقروءة \(n\) فالجهد \(V = n \cdot V_{ref} / (2^N - 1)\). ومن الجهد تنتقل بعلاقة المقسّم إلى مقاومة الحسّاس، ومنها إلى الضوء أو الحرارة.</p>`,
         formuller: [
-          { ad: 'Potansiyometre çıkışı', tex: h`V_{çıkış} = V_{giriş} \cdot k`, degiskenler: [['k', 'sürgünün topraklı uçtan konumu (0 ile 1)', '']] },
-          { ad: 'NTC direnci (B denklemi)', tex: h`R_T = R_{25}\, e^{\,B\left(\frac{1}{T} - \frac{1}{T_{25}}\right)}`, degiskenler: [['R_{25}', '25 °C\'deki direnç', 'Ω'], ['B', 'B katsayısı', 'K'], ['T, T_{25}', 'sıcaklık ve 298,15 K', 'K']] },
-          { ad: 'NTC direncinden sıcaklık', tex: h`\frac{1}{T} = \frac{1}{T_{25}} + \frac{1}{B}\ln\frac{R_T}{R_{25}}`, degiskenler: [['T', 'bulunan sıcaklık', 'K']], not: '°C için 273,15 çıkar.' },
-          { ad: 'ADC değerinden gerilim', tex: h`V = n \cdot \frac{V_{ref}}{2^N - 1}`, degiskenler: [['n', 'okunan sayı', ''], ['N', 'ADC bit sayısı', ''], ['V_{ref}', 'referans gerilimi', 'V']] },
+          { ad: 'خرج المقاومة المتغيرة', tex: h`V_{out} = V_{in} \cdot k`, degiskenler: [['k', 'موضع المنزلق من الطرف الموصول بالأرضي (بين 0 و1)', '']] },
+          { ad: 'مقاومة NTC (معادلة B)', tex: h`R_T = R_{25}\, e^{\,B\left(\frac{1}{T} - \frac{1}{T_{25}}\right)}`, degiskenler: [['R_{25}', 'المقاومة عند 25 °C', 'Ω'], ['B', 'معامل B', 'K'], ['T, T_{25}', 'الحرارة و298.15 K', 'K']] },
+          { ad: 'الحرارة من مقاومة NTC', tex: h`\frac{1}{T} = \frac{1}{T_{25}} + \frac{1}{B}\ln\frac{R_T}{R_{25}}`, degiskenler: [['T', 'الحرارة الناتجة', 'K']], not: 'للدرجة المئوية اطرح 273.15.' },
+          { ad: 'الجهد من قراءة ADC', tex: h`V = n \cdot \frac{V_{ref}}{2^N - 1}`, degiskenler: [['n', 'العدد المقروء', ''], ['N', 'عدد بتات ADC', ''], ['V_{ref}', 'جهد المرجع', 'V']] },
         ],
         ornekler: [
-          { soru: h`<p>10 kΩ'luk potansiyometre 5 V ile toprak arasına bağlı. Sürgü topraklı uçtan %30 konumunda. Çıkış kaç volttur?</p>`, adimlar: [h`V<sub>çıkış</sub> = 5 V · 0,3 = 1,5 V`, h`Potansiyometreden geçen akım sürgü konumundan bağımsızdır: 5 / 10k = 0,5 mA`], sonuc: '1,5 V' },
-          { soru: h`<p>5 V'luk bölücüde LDR üstte, 10 kΩ altta. LDR karanlıkta 200 kΩ, aydınlıkta 5 kΩ oluyor. Çıkış hangi aralıkta değişir?</p>`, adimlar: [h`Karanlık: 5 · 10 / (200 + 10) = 0,238 V`, h`Aydınlık: 5 · 10 / (5 + 10) = 3,33 V`], sonuc: 'Karanlıkta yaklaşık 0,24 V, aydınlıkta 3,33 V' },
-          { baslik: 'NTC ile sıcaklık', soru: h`<p>10 kΩ (25 °C), B = 3950 K bir NTC'nin direnci 5 kΩ ölçülüyor. Sıcaklık kaç °C'dir?</p>`, adimlar: [h`1 / T<sub>25</sub> = 1 / 298,15 = 0,0033540`, h`ln(5 / 10) = −0,6931; bölü 3950 = −0,0001755`, h`1 / T = 0,0033540 − 0,0001755 = 0,0031785 → T = 314,6 K`, h`θ = 314,6 − 273,15 = 41,5 °C`], sonuc: 'Yaklaşık 41,5 °C' },
+          { soru: h`<p>مقاومة متغيرة 10 kΩ موصولة بين 5 V والأرضي. المنزلق عند 30% من الطرف الموصول بالأرضي. كم فولتًا الخرج؟</p>`, adimlar: [h`V<sub>out</sub> = 5 V · 0.3 = 1.5 V`, h`التيار المارّ في المقاومة المتغيرة لا يتوقف على موضع المنزلق: 5 / 10k = 0.5 mA`], sonuc: '1.5 V' },
+          { soru: h`<p>في مقسّم 5 V تكون LDR في الأعلى و10 kΩ في الأسفل. تصبح LDR في الظلام 200 kΩ وفي الضوء 5 kΩ. في أي مجال يتغير الخرج؟</p>`, adimlar: [h`الظلام: 5 · 10 / (200 + 10) = 0.238 V`, h`الضوء: 5 · 10 / (5 + 10) = 3.33 V`], sonuc: 'نحو 0.24 V في الظلام، و3.33 V في الضوء' },
+          { baslik: 'الحرارة بثرمستور NTC', soru: h`<p>تُقاس مقاومة ثرمستور NTC قيمته 10 kΩ (عند 25 °C) وB = 3950 K فتكون 5 kΩ. كم درجة الحرارة بالدرجة المئوية؟</p>`, adimlar: [h`1 / T<sub>25</sub> = 1 / 298.15 = 0.0033540`, h`ln(5 / 10) = −0.6931؛ وبالقسمة على 3950 = −0.0001755`, h`1 / T = 0.0033540 − 0.0001755 = 0.0031785 → T = 314.6 K`, h`θ = 314.6 − 273.15 = 41.5 °C`], sonuc: 'نحو 41.5 °C' },
         ],
         odevler: [
-          { soru: h`<p>10 kΩ'luk bir potansiyometre 12 V'a bağlı, sürgü topraklı uçtan 3/4 konumunda. Çıkış gerilimi ve potansiyometreden geçen akım nedir?</p>`, cevap: '9 V; 1,2 mA', cozum: [h`V = 12 · 0,75 = 9 V`, h`I = 12 V / 10 kΩ = 1,2 mA`], zorluk: 'kolay' },
-          { soru: h`<p>3,3 V'luk bölücüde LDR üstte, 4,7 kΩ altta. LDR aydınlıkta 1 kΩ, karanlıkta 100 kΩ. Çıkışları bul.</p>`, cevap: 'Aydınlık ≈ 2,72 V; karanlık ≈ 0,15 V', cozum: [h`Aydınlık: 3,3 · 4,7 / 5,7 = 2,72 V`, h`Karanlık: 3,3 · 4,7 / 104,7 = 0,148 V`], zorluk: 'kolay' },
-          { soru: h`<p>10 kΩ, B = 3950 K NTC'nin 0 °C'deki direnci kaçtır?</p>`, cevap: 'Yaklaşık 33,6 kΩ', cozum: [h`T = 273,15 K; 1/T − 1/T<sub>25</sub> = 0,0036610 − 0,0033540 = 0,0003070`, h`B ile çarp: 3950 · 0,0003070 = 1,2125`, h`R = 10 kΩ · e^1,2125 = 10 kΩ · 3,362 = 33,6 kΩ`], zorluk: 'orta' },
-          { soru: h`<p>10 bitlik ADC, referans 3,3 V. Okunan değer 512 ise girişteki gerilim kaçtır?</p>`, cevap: 'Yaklaşık 1,65 V', cozum: [h`V = 512 · 3,3 / 1023 = 1,652 V`], zorluk: 'kolay' },
-          { soru: h`<p>3,3 V'luk bölücüde 10 kΩ sabit direnç üstte, 10 kΩ (B = 3950 K) NTC altta. 10 bitlik ADC 700 okuyor. Sıcaklık kaç °C'dir?</p>`, cevap: 'Yaklaşık 8,6 °C', cozum: [h`Gerilim: 700 · 3,3 / 1023 = 2,258 V`, h`NTC alttaysa V = 3,3 · R<sub>NTC</sub> / (10k + R<sub>NTC</sub>) → R<sub>NTC</sub> = 10k · V / (3,3 − V) = 10k · 2,258 / 1,042 = 21,7 kΩ`, h`1/T = 0,0033540 + ln(2,167) / 3950 = 0,0033540 + 0,0001958 = 0,0035498`, h`T = 281,7 K → 8,6 °C`], zorluk: 'zor' },
+          { soru: h`<p>مقاومة متغيرة 10 kΩ موصولة بـ 12 V، والمنزلق عند 3/4 من الطرف الموصول بالأرضي. ما جهد الخرج والتيار المارّ في المقاومة المتغيرة؟</p>`, cevap: '9 V؛ 1.2 mA', cozum: [h`V = 12 · 0.75 = 9 V`, h`I = 12 V / 10 kΩ = 1.2 mA`], zorluk: 'kolay' },
+          { soru: h`<p>في مقسّم 3.3 V تكون LDR في الأعلى و4.7 kΩ في الأسفل. LDR في الضوء 1 kΩ وفي الظلام 100 kΩ. أوجد الخرجين.</p>`, cevap: 'الضوء ≈ 2.72 V؛ والظلام ≈ 0.15 V', cozum: [h`الضوء: 3.3 · 4.7 / 5.7 = 2.72 V`, h`الظلام: 3.3 · 4.7 / 104.7 = 0.148 V`], zorluk: 'kolay' },
+          { soru: h`<p>كم مقاومة ثرمستور NTC قيمته 10 kΩ وB = 3950 K عند 0 °C؟</p>`, cevap: 'نحو 33.6 kΩ', cozum: [h`T = 273.15 K؛ 1/T − 1/T<sub>25</sub> = 0.0036610 − 0.0033540 = 0.0003070`, h`بالضرب في B: 3950 · 0.0003070 = 1.2125`, h`R = 10 kΩ · e^1.2125 = 10 kΩ · 3.362 = 33.6 kΩ`], zorluk: 'orta' },
+          { soru: h`<p>ADC بدقة 10 بت وجهد مرجعه 3.3 V. إذا كانت القراءة 512 فكم جهد الدخل؟</p>`, cevap: 'نحو 1.65 V', cozum: [h`V = 512 · 3.3 / 1023 = 1.652 V`], zorluk: 'kolay' },
+          { soru: h`<p>في مقسّم 3.3 V مقاومة ثابتة 10 kΩ في الأعلى، وثرمستور NTC قيمته 10 kΩ (B = 3950 K) في الأسفل. يقرأ ADC بدقة 10 بت القيمة 700. كم درجة الحرارة بالدرجة المئوية؟</p>`, cevap: 'نحو 8.6 °C', cozum: [h`الجهد: 700 · 3.3 / 1023 = 2.258 V`, h`إذا كان NTC في الأسفل: V = 3.3 · R<sub>NTC</sub> / (10k + R<sub>NTC</sub>) → R<sub>NTC</sub> = 10k · V / (3.3 − V) = 10k · 2.258 / 1.042 = 21.7 kΩ`, h`1/T = 0.0033540 + ln(2.167) / 3950 = 0.0033540 + 0.0001958 = 0.0035498`, h`T = 281.7 K → 8.6 °C`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'LDR\'nin üzerine düşen ışık artınca direnci ne olur?', c: ['Artar', 'Azalır', 'Değişmez', 'Sıfır olur'], d: 1, a: 'Işık arttıkça daha çok yük taşıyıcı serbest kalır, direnç düşer.' },
-          { s: 'NTC termistör ısınınca direnci ne olur?', c: ['Artar', 'Azalır', 'Önce artar sonra azalır', 'Değişmez'], d: 1, a: 'Negatif sıcaklık katsayısı: sıcaklık artınca direnç azalır.' },
-          { s: 'Potansiyometreyi ayarlı gerilim bölücü olarak kullanırken çıkış hangi bacaktan alınır?', c: ['Soldaki dış bacak', 'Ortadaki bacak (sürgü)', 'Sağdaki dış bacak', 'Gövde'], d: 1, a: 'Dış uçlar beslemeye ve toprağa bağlanır, sürgü çıkıştır.' },
+          { s: 'ماذا يحدث لمقاومة LDR إذا زاد الضوء الساقط عليها؟', c: ['تزداد', 'تقل', 'لا تتغير', 'تصبح صفرًا'], d: 1, a: 'كلما زاد الضوء تحرّر عدد أكبر من حاملات الشحنة، فتنخفض المقاومة.' },
+          { s: 'ماذا يحدث لمقاومة الثرمستور NTC عند تسخينه؟', c: ['تزداد', 'تقل', 'تزداد ثم تقل', 'لا تتغير'], d: 1, a: 'معامل حرارة سالب: إذا ارتفعت الحرارة قلّت المقاومة.' },
+          { s: 'عند استخدام المقاومة المتغيرة مقسّم جهد قابلًا للضبط، من أي طرف يؤخذ الخرج؟', c: ['الطرف الخارجي الأيسر', 'الطرف الأوسط (المنزلق)', 'الطرف الخارجي الأيمن', 'الجسم'], d: 1, a: 'يوصل الطرفان الخارجيان بالتغذية وبالأرضي، والمنزلق هو الخرج.' },
         ],
       },
     ],

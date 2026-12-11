@@ -3,186 +3,186 @@
   'use strict';
   const h = String.raw;
   window.DA.paket({
-    no: 5, id: 'bjt', ad: 'BJT transistörler: NPN ve PNP',
-    ozet: 'Küçük akımla büyük akımı kontrol etmek: yapı, β, kesim, aktif ve doyum bölgeleri, anahtarlama, röle sürme, polarma ve yükselteç.',
+    no: 5, id: 'bjt', ad: 'ترانزستورات BJT: NPN وPNP',
+    ozet: 'التحكم بتيار كبير بتيار صغير: البنية، وβ، ومناطق القطع والفعّالة والإشباع، والتبديل، وتشغيل المرحّل، والانحياز، والمضخّم.',
     dersler: [
       {
-        id: 'bjt-yapisi', ad: 'BJT\'nin yapısı: NPN ve PNP', sure: 30, kisa: 'Uçlar, akım yönleri, β ve temel ilişkiler',
-        hedefler: ['Beyz, kolektör ve emiter uçlarını ve görevlerini bilmek', 'NPN ve PNP sembollerini ve akım yönlerini ayırt etmek', 'IE = IB + IC ve IC = β · IB ilişkilerini kullanmak', 'Bacak sırasını ve datasheet\'teki temel değerleri okumak'],
+        id: 'bjt-yapisi', ad: 'بنية BJT: النوعان NPN وPNP', sure: 30, kisa: 'الأطراف، واتجاهات التيار، وβ، والعلاقات الأساسية',
+        hedefler: ['معرفة أطراف القاعدة والمجمّع والباعث ووظائفها', 'التمييز بين رمزي NPN وPNP واتجاهات التيار', 'استخدام العلاقتين IE = IB + IC وIC = β · IB', 'قراءة ترتيب الأطراف والقيم الأساسية في ورقة البيانات'],
         anlatim: h`
-<p><b>Transistör</b>, küçük bir akımla çok daha büyük bir akımı kontrol eden elemandır. Bu pakette en klasik türü olan çift kutuplu eklem transistörünü (BJT, bipolar junction transistor) inceliyoruz. BJT, birbirine yapışık iki PN ekleminden oluşur ve iki çeşittir: <b>NPN</b> ve <b>PNP</b>.</p>
-<h3>Üç uç</h3>
-<ul><li><b>Beyz (B)</b>: kontrol ucu. Buradan geçen küçük akım transistörü açar.</li><li><b>Kolektör (C)</b>: yük akımının geçtiği uç.</li><li><b>Emiter (E)</b>: ortak uç; NPN'de akım buradan çıkar, PNP'de buradan girer.</li></ul>
-<h3>NPN ve PNP</h3>
-<p>NPN'de akım kolektörden girer ve emiterden çıkar; beyzden emitere küçük bir akım akar. PNP'de her şey terstir: akım emiterden girer, kolektörden çıkar; küçük akım beyzden dışarı akar. Sembolde ok emiterdedir ve akımın yönünü gösterir: <b>NPN'de ok dışarı, PNP'de ok içeri</b> (beyze doğru) bakar.</p>
-<h3>Temel ilişkiler</h3>
-<p>Beyze giren ve kolektöre giren akımlar emiterden birlikte çıkar: \(I_E = I_B + I_C\). Transistör yükselteç gibi çalışırken (aktif bölge, bir sonraki ders) kolektör akımı beyz akımının \(\beta\) katıdır:</p>
+<p><b>الترانزستور</b> مكوّن يتحكم بتيار صغير في تيار أكبر بكثير. وفي هذه الحزمة ندرس أكثر أنواعه كلاسيكية: ترانزستور الوصلة ثنائي القطبية (BJT، bipolar junction transistor). يتكوّن BJT من وصلتي PN ملتصقتين، وله نوعان: <b>NPN</b> و<b>PNP</b>.</p>
+<h3>الأطراف الثلاثة</h3>
+<ul><li><b>القاعدة (B)</b>: طرف التحكم. التيار الصغير المارّ فيها يشغّل الترانزستور.</li><li><b>المجمّع (C)</b>: الطرف الذي يمرّ فيه تيار الحمل.</li><li><b>الباعث (E)</b>: الطرف المشترك؛ في NPN يخرج منه التيار، وفي PNP يدخل منه.</li></ul>
+<h3>NPN وPNP</h3>
+<p>في NPN يدخل التيار من المجمّع ويخرج من الباعث؛ ويجري من القاعدة إلى الباعث تيار صغير. وفي PNP كل شيء معكوس: يدخل التيار من الباعث ويخرج من المجمّع؛ والتيار الصغير يخرج من القاعدة. وفي الرمز يكون السهم على الباعث ويدل على اتجاه التيار: <b>في NPN يتجه السهم إلى الخارج، وفي PNP إلى الداخل</b> (نحو القاعدة).</p>
+<h3>العلاقات الأساسية</h3>
+<p>التياران الداخلان إلى القاعدة وإلى المجمّع يخرجان معًا من الباعث: \(I_E = I_B + I_C\). وعندما يعمل الترانزستور مضخّمًا (المنطقة الفعّالة، الدرس التالي) يكون تيار المجمّع \(\beta\) ضعف تيار القاعدة:</p>
 \[ I_C = \beta \cdot I_B \]
-<p>\(\beta\) (datasheet'lerde \(h_{FE}\)) akım kazancıdır ve 50 ile 800 arasında olabilir. Aynı modelin farklı parçaları arasında bile iki üç kat fark görülebilir, sıcaklıkla da değişir. Bu yüzden tasarımda datasheet'teki <b>en küçük</b> β değeriyle hesap yapılır. İletimdeki bir NPN'de beyz, emiterden yaklaşık \(V_{BE} = 0{,}7\) V yüksektir; PNP'de emiter beyzden 0,7 V yüksektir.</p>
-<figure data-devre="npn-aktif" data-yazi="RB üzerinden 24 µA beyz akımı, β = 100 ile 2,4 mA kolektör akımı oluşturur."></figure>
-<h3>Bacak sırası ve kılıflar</h3>
-<p>Aynı kılıfta (örneğin TO-92) bacak sırası modelden modele değişir. BC547'de düz yüz sana bakarken soldan sağa C, B, E; 2N2222 ve 2N3904'te E, B, C'dir. <b>Her zaman datasheet'e bak.</b></p>
-<h3>Datasheet'te bakılacaklar</h3>
-<table><thead><tr><th>Değer</th><th>Anlamı</th><th>BC547 için</th></tr></thead><tbody>
-<tr><td>\(V_{CEO}\)</td><td>Kolektör ile emiter arasındaki en büyük gerilim</td><td>45 V</td></tr>
-<tr><td>\(I_C\)</td><td>En büyük sürekli kolektör akımı</td><td>100 mA</td></tr>
-<tr><td>\(P_{tot}\)</td><td>Harcayabileceği en büyük güç</td><td>500 mW</td></tr>
-<tr><td>\(h_{FE}\)</td><td>Akım kazancı (sınıfa göre)</td><td>110 ile 800</td></tr>
-<tr><td>\(V_{CE(sat)}\)</td><td>Doyumda kolektör ile emiter arasındaki gerilim</td><td>0,1 ile 0,6 V</td></tr></tbody></table>
-<div class="kutu pratik"><b>Multimetreyle test</b>Multimetreyi diyot kademesine al. NPN'de kırmızı prob beyzdeyken, siyah prob emitere ya da kolektöre değince yaklaşık 0,6 ile 0,7 V okunmalı; diğer bütün yönlerde "OL" (iletim yok) görmelisin. PNP'de problar ters çevrilir.</div>`,
+<p>\(\beta\) (وفي أوراق البيانات \(h_{FE}\)) هو كسب التيار، وقد يكون بين 50 و800. وحتى بين قطع الطراز نفسه قد يُرى فرق بضعفين أو ثلاثة، ويتغير أيضًا مع الحرارة. لذلك يُحسب في التصميم بقيمة β <b>الصغرى</b> في ورقة البيانات. وفي NPN الموصل تكون القاعدة أعلى من الباعث بنحو \(V_{BE} = 0.7\) V؛ وفي PNP يكون الباعث أعلى من القاعدة بـ 0.7 V.</p>
+<figure data-devre="npn-aktif" data-yazi="تيار القاعدة 24 µA عبر RB يكوّن مع β = 100 تيار مجمّع 2.4 mA."></figure>
+<h3>ترتيب الأطراف والأغلفة</h3>
+<p>في الغلاف نفسه (مثل TO-92) يختلف ترتيب الأطراف من طراز لآخر. في BC547 والوجه المسطّح مقابلك يكون الترتيب من اليسار إلى اليمين C وB وE؛ وفي 2N2222 و2N3904 يكون E وB وC. <b>راجع ورقة البيانات دائمًا.</b></p>
+<h3>ما تنظر إليه في ورقة البيانات</h3>
+<table><thead><tr><th>القيمة</th><th>معناها</th><th>في BC547</th></tr></thead><tbody>
+<tr><td>\(V_{CEO}\)</td><td>أكبر جهد بين المجمّع والباعث</td><td>45 V</td></tr>
+<tr><td>\(I_C\)</td><td>أكبر تيار مجمّع مستمر</td><td>100 mA</td></tr>
+<tr><td>\(P_{tot}\)</td><td>أكبر قدرة يمكن أن يبدّدها</td><td>500 mW</td></tr>
+<tr><td>\(h_{FE}\)</td><td>كسب التيار (حسب الفئة)</td><td>من 110 إلى 800</td></tr>
+<tr><td>\(V_{CE(sat)}\)</td><td>الجهد بين المجمّع والباعث في الإشباع</td><td>من 0.1 إلى 0.6 V</td></tr></tbody></table>
+<div class="kutu pratik"><b>الفحص بالملتيميتر</b>اضبط الملتيميتر على وضع الثنائي. في NPN، والمسبار الأحمر على القاعدة، يجب أن تقرأ نحو 0.6 إلى 0.7 V حين يلمس المسبار الأسود الباعث أو المجمّع؛ وفي كل الاتجاهات الأخرى يجب أن ترى "OL" (لا توصيل). وفي PNP يُعكس المسباران.</div>`,
         formuller: [
-          { ad: 'Akımların toplamı', tex: h`I_E = I_B + I_C`, degiskenler: [['I_E', 'emiter akımı', 'A'], ['I_B', 'beyz akımı', 'A'], ['I_C', 'kolektör akımı', 'A']] },
-          { ad: 'Akım kazancı', tex: h`I_C = \beta \cdot I_B`, degiskenler: [[h`\beta`, 'akım kazancı (datasheet\'te h_{FE})', '']], not: 'Yalnızca aktif bölgede geçerlidir.' },
-          { ad: 'Alfa', tex: h`\alpha = \frac{I_C}{I_E} = \frac{\beta}{\beta + 1}`, degiskenler: [[h`\alpha`, 'kolektör akımının emiter akımına oranı (1\'e çok yakın)', '']] },
-          { ad: 'Beyz emiter gerilimi', tex: h`V_{BE} \approx 0{,}7\ \text{V}`, degiskenler: [['V_{BE}', 'iletimdeki NPN\'de beyz ile emiter arası gerilim', 'V']], not: 'PNP\'de V<sub>EB</sub> ≈ 0,7 V.' },
+          { ad: 'مجموع التيارات', tex: h`I_E = I_B + I_C`, degiskenler: [['I_E', 'تيار الباعث', 'A'], ['I_B', 'تيار القاعدة', 'A'], ['I_C', 'تيار المجمّع', 'A']] },
+          { ad: 'كسب التيار', tex: h`I_C = \beta \cdot I_B`, degiskenler: [[h`\beta`, 'كسب التيار (h_{FE} في ورقة البيانات)', '']], not: 'صالح في المنطقة الفعّالة فقط.' },
+          { ad: 'ألفا', tex: h`\alpha = \frac{I_C}{I_E} = \frac{\beta}{\beta + 1}`, degiskenler: [[h`\alpha`, 'نسبة تيار المجمّع إلى تيار الباعث (قريبة جدًا من 1)', '']] },
+          { ad: 'جهد القاعدة والباعث', tex: h`V_{BE} \approx 0.7\ \text{V}`, degiskenler: [['V_{BE}', 'الجهد بين القاعدة والباعث في NPN الموصل', 'V']], not: 'PNP\'de V<sub>EB</sub> ≈ 0.7 V.' },
         ],
         ornekler: [
-          { soru: h`<p>β = 200 olan bir NPN'in beyz akımı 50 µA. Kolektör ve emiter akımı nedir?</p>`, adimlar: [h`I<sub>C</sub> = 200 · 50 µA = 10 mA`, h`I<sub>E</sub> = 10 mA + 0,05 mA = 10,05 mA`], sonuc: 'I<sub>C</sub> = 10 mA, I<sub>E</sub> = 10,05 mA' },
-          { soru: h`<p>Bir transistörle 100 mA'lik bir yük sürülecek. Datasheet'te en küçük β = 100. Beyze en az ne kadar akım gerekir?</p>`, adimlar: [h`I<sub>B,min</sub> = I<sub>C</sub> / β<sub>min</sub> = 100 mA / 100 = 1 mA`, h`Pratikte bunun birkaç katı verilir (Ders 5.3)`], sonuc: 'En az 1 mA' },
-          { soru: h`<p>Şemadaki devrede (VCC = 12 V, RB = 470 kΩ, RC = 2,2 kΩ, β = 100) I<sub>B</sub>, I<sub>C</sub> ve V<sub>CE</sub> nedir?</p>`, adimlar: [h`I<sub>B</sub> = (12 − 0,7) / 470 kΩ = 24,0 µA`, h`I<sub>C</sub> = 100 · 24,0 µA = 2,40 mA`, h`V<sub>CE</sub> = 12 − 2,40 mA · 2,2 kΩ = 6,7 V`], sonuc: 'I<sub>B</sub> ≈ 24 µA, I<sub>C</sub> ≈ 2,4 mA, V<sub>CE</sub> ≈ 6,7 V' },
+          { soru: h`<p>تيار قاعدة ترانزستور NPN قيمة β فيه 200 يساوي 50 µA. ما تيارا المجمّع والباعث؟</p>`, adimlar: [h`I<sub>C</sub> = 200 · 50 µA = 10 mA`, h`I<sub>E</sub> = 10 mA + 0.05 mA = 10.05 mA`], sonuc: 'I<sub>C</sub> = 10 mA, I<sub>E</sub> = 10.05 mA' },
+          { soru: h`<p>سيُشغَّل حمل 100 mA بترانزستور. أصغر β في ورقة البيانات 100. كم تيار القاعدة اللازم على الأقل؟</p>`, adimlar: [h`I<sub>B,min</sub> = I<sub>C</sub> / β<sub>min</sub> = 100 mA / 100 = 1 mA`, h`في التطبيق يُعطى أضعاف هذا (الدرس 5.3)`], sonuc: 'En az 1 mA' },
+          { soru: h`<p>في الدائرة المرسومة (VCC = 12 V، RB = 470 kΩ، RC = 2.2 kΩ، β = 100) ما قيم I<sub>B</sub> وI<sub>C</sub> وV<sub>CE</sub>؟</p>`, adimlar: [h`I<sub>B</sub> = (12 − 0.7) / 470 kΩ = 24.0 µA`, h`I<sub>C</sub> = 100 · 24.0 µA = 2.40 mA`, h`V<sub>CE</sub> = 12 − 2.40 mA · 2.2 kΩ = 6.7 V`], sonuc: 'I<sub>B</sub> ≈ 24 µA, I<sub>C</sub> ≈ 2.4 mA, V<sub>CE</sub> ≈ 6.7 V' },
         ],
         odevler: [
-          { soru: h`<p>Bir NPN'de I<sub>E</sub> = 20 mA ve I<sub>B</sub> = 0,2 mA ölçülüyor. I<sub>C</sub> ve β nedir?</p>`, cevap: 'I<sub>C</sub> = 19,8 mA; β = 99', cozum: [h`I<sub>C</sub> = I<sub>E</sub> − I<sub>B</sub> = 19,8 mA`, h`β = 19,8 / 0,2 = 99`], zorluk: 'kolay' },
-          { soru: h`<p>β = 150 olan transistörde 30 mA kolektör akımı için ne kadar beyz akımı gerekir?</p>`, cevap: '0,2 mA', cozum: [h`I<sub>B</sub> = 30 mA / 150 = 0,2 mA`], zorluk: 'kolay' },
-          { soru: h`<p>Şemadaki devrede transistör değiştirildi ve yenisinin β değeri 300. Aynı hesabı yap. Ne fark ediyorsun?</p>`, cevap: 'Hesap imkânsız bir V<sub>CE</sub> verir; transistör doyuma girer, I<sub>C</sub> ≈ 5,4 mA olur.', cozum: [h`I<sub>B</sub> yine 24 µA; β · I<sub>B</sub> = 7,2 mA`, h`V<sub>CE</sub> = 12 − 7,2 · 2,2 = −3,8 V çıkıyor: bu olamaz`, h`Transistör doyuma girmiştir: V<sub>CE</sub> ≈ 0,2 V, I<sub>C</sub> = (12 − 0,2) / 2,2 kΩ = 5,36 mA`, h`Ders: bu bağlantıda çalışma noktası β'ya çok bağlıdır. Daha kararlı polarma Ders 5.4'te.`], zorluk: 'orta' },
-          { soru: h`<p>Multimetrenin diyot kademesiyle bir NPN transistörü test ediyorsun. Hangi bağlantılarda yaklaşık 0,65 V, hangilerinde "OL" görmelisin?</p>`, cevap: 'Kırmızı B, siyah E ve kırmızı B, siyah C: yaklaşık 0,65 V; diğerleri OL', cozum: [h`NPN'de beyz P tipidir; beyzden emitere ve beyzden kolektöre birer diyot vardır.`, h`Bu diyotlar kırmızı (artı) prob beyzdeyken iletir: B → E ve B → C yaklaşık 0,6 ile 0,7 V.`, h`Ters yönler ve C ile E arası iletmez: OL. Herhangi bir yönde 0 V görürsen transistör kısa devre olmuştur.`], zorluk: 'orta' },
+          { soru: h`<p>في NPN يُقاس I<sub>E</sub> = 20 mA وI<sub>B</sub> = 0.2 mA. ما I<sub>C</sub> وβ؟</p>`, cevap: 'I<sub>C</sub> = 19.8 mA؛ β = 99', cozum: [h`I<sub>C</sub> = I<sub>E</sub> − I<sub>B</sub> = 19.8 mA`, h`β = 19.8 / 0.2 = 99`], zorluk: 'kolay' },
+          { soru: h`<p>كم تيار القاعدة اللازم لتيار مجمّع 30 mA في ترانزستور β فيه 150؟</p>`, cevap: '0.2 mA', cozum: [h`I<sub>B</sub> = 30 mA / 150 = 0.2 mA`], zorluk: 'kolay' },
+          { soru: h`<p>في الدائرة المرسومة استُبدل الترانزستور، وقيمة β في الجديد 300. أعد الحساب نفسه. ماذا تلاحظ؟</p>`, cevap: 'الحساب يعطي V<sub>CE</sub> مستحيلًا؛ فيدخل الترانزستور الإشباع ويكون I<sub>C</sub> ≈ 5.4 mA.', cozum: [h`I<sub>B</sub> ما زال 24 µA؛ وβ · I<sub>B</sub> = 7.2 mA`, h`يخرج V<sub>CE</sub> = 12 − 7.2 · 2.2 = −3.8 V: وهذا مستحيل`, h`دخل الترانزستور الإشباع: V<sub>CE</sub> ≈ 0.2 V، وI<sub>C</sub> = (12 − 0.2) / 2.2 kΩ = 5.36 mA`, h`الدرس المستفاد: في هذا التوصيل تعتمد نقطة العمل كثيرًا على β. والانحياز الأكثر استقرارًا في الدرس 5.4.`], zorluk: 'orta' },
+          { soru: h`<p>تفحص ترانزستور NPN بوضع الثنائي في الملتيميتر. في أي التوصيلات يجب أن ترى نحو 0.65 V، وفي أيها "OL"؟</p>`, cevap: 'الأحمر على B والأسود على E، والأحمر على B والأسود على C: نحو 0.65 V؛ والباقي OL', cozum: [h`في NPN تكون القاعدة من النوع P؛ فبين القاعدة والباعث ثنائي، وبين القاعدة والمجمّع ثنائي آخر.`, h`هذان الثنائيان يوصلان والمسبار الأحمر (الموجب) على القاعدة: B → E وB → C نحو 0.6 إلى 0.7 V.`, h`الاتجاهان المعاكسان، وما بين C وE، لا توصل: OL. وإذا رأيت 0 V في أي اتجاه فالترانزستور في دائرة قصر.`], zorluk: 'orta' },
         ],
         test: [
-          { s: 'NPN sembolünde emiterdeki ok hangi yöne bakar?', c: ['Beyze doğru, içeri', 'Dışarı', 'Kolektöre doğru', 'Ok yoktur'], d: 1, a: 'Ok akım yönünü gösterir; NPN\'de akım emiterden dışarı çıkar.' },
-          { s: 'Emiter akımı neye eşittir?', c: ['I<sub>B</sub>', 'I<sub>C</sub>', 'I<sub>B</sub> + I<sub>C</sub>', 'β · I<sub>C</sub>'], d: 2, a: 'Beyz ve kolektör akımları emiterden birlikte çıkar.' },
-          { s: 'β = 100 ve I<sub>B</sub> = 1 mA ise aktif bölgede I<sub>C</sub> kaçtır?', c: ['1 mA', '10 mA', '100 mA', '101 mA'], d: 2, a: 'I<sub>C</sub> = β · I<sub>B</sub> = 100 mA.' },
+          { s: 'إلى أين يتجه السهم على الباعث في رمز NPN؟', c: ['إلى الداخل نحو القاعدة', 'إلى الخارج', 'نحو المجمّع', 'لا يوجد سهم'], d: 1, a: 'السهم يدل على اتجاه التيار؛ وفي NPN يخرج التيار من الباعث.' },
+          { s: 'بماذا يساوي تيار الباعث؟', c: ['I<sub>B</sub>', 'I<sub>C</sub>', 'I<sub>B</sub> + I<sub>C</sub>', 'β · I<sub>C</sub>'], d: 2, a: 'تيارا القاعدة والمجمّع يخرجان معًا من الباعث.' },
+          { s: 'إذا كان β = 100 وI<sub>B</sub> = 1 mA فكم I<sub>C</sub> في المنطقة الفعّالة؟', c: ['1 mA', '10 mA', '100 mA', '101 mA'], d: 2, a: 'I<sub>C</sub> = β · I<sub>B</sub> = 100 mA.' },
         ],
       },
       {
-        id: 'calisma-bolgeleri', ad: 'Çalışma bölgeleri: kesim, aktif, doyum', sure: 35, kisa: 'Transistörün ne zaman anahtar, ne zaman yükselteç olduğu',
-        hedefler: ['Kesim, aktif ve doyum bölgelerinin koşullarını bilmek', 'Bir devredeki transistörün hangi bölgede olduğunu hesapla bulmak', 'Anahtar ve yükselteç kullanımlarını bölgelerle ilişkilendirmek', 'Bölgeye göre transistör gücünü karşılaştırmak'],
+        id: 'calisma-bolgeleri', ad: 'مناطق العمل: القطع والفعّالة والإشباع', sure: 35, kisa: 'متى يكون الترانزستور مفتاحًا ومتى يكون مضخّمًا',
+        hedefler: ['معرفة شروط مناطق القطع والفعّالة والإشباع', 'إيجاد المنطقة التي يعمل فيها ترانزستور في دائرة بالحساب', 'ربط استخدامي المفتاح والمضخّم بالمناطق', 'مقارنة قدرة الترانزستور حسب المنطقة'],
         anlatim: h`
-<p>Bir BJT, beyz akımına ve devrenin geri kalanına bağlı olarak üç farklı biçimde davranır.</p>
-<table><thead><tr><th>Bölge</th><th>Koşul</th><th>Davranış</th><th>Kullanım</th></tr></thead><tbody>
-<tr><td><b>Kesim</b></td><td>\(V_{BE}\) yaklaşık 0,6 V'un altında, \(I_B \approx 0\)</td><td>\(I_C \approx 0\); açık anahtar</td><td>Anahtar kapalı (yük sönük)</td></tr>
-<tr><td><b>Aktif</b></td><td>\(V_{BE} \approx 0{,}7\) V, \(V_{CE}\) birkaç voltan büyük</td><td>\(I_C = \beta I_B\)</td><td>Yükselteç</td></tr>
-<tr><td><b>Doyum</b></td><td>\(\beta I_B\), devrenin izin verdiği kolektör akımından büyük</td><td>\(V_{CE} \approx 0{,}1\) ile 0,3 V; kapalı anahtar</td><td>Anahtar açık (yük çalışıyor)</td></tr></tbody></table>
-<h3>Doyumu anlamak</h3>
-<p>Kolektör akımı yalnızca transistöre bağlı değildir; kolektördeki yük de bir sınır koyar. Örneğin 12 V ve 2,2 kΩ'luk bir kolektör direnciyle, transistör tamamen kısa devre olsa bile en fazla \(12 / 2{,}2\text{ k} \approx 5{,}4\) mA geçebilir. Beyz akımı bunun β'da birinden fazlaysa transistör daha fazla akım "isteyemez": kolektör ile emiter arasındaki gerilim 0,2 V civarına iner ve transistör kapalı bir anahtar gibi davranır. Bu durumda \(I_C = \beta I_B\) artık geçerli değildir; \(I_C < \beta I_B\) olur.</p>
-<h3>Hangi bölgede olduğunu bulmak</h3>
-<ol><li>Beyz akımını hesapla. Sıfır ya da negatif çıkıyorsa transistör kesimdedir.</li><li>Aktif bölgede olduğunu varsay: \(I_C = \beta I_B\), sonra \(V_{CE}\)'yi hesapla.</li><li>\(V_{CE}\) 0,2 V'tan büyükse varsayım doğrudur: aktif bölge.</li><li>\(V_{CE}\) 0,2 V'tan küçük, hatta eksi çıktıysa transistör doyumdadır. \(V_{CE} = 0{,}2\) V alıp \(I_C\)'yi devreden yeniden hesapla.</li></ol>
-<figure data-devre="npn-aktif" data-yazi="Aktif bölge: V<sub>CE</sub> ≈ 6,7 V, I<sub>C</sub> = β · I<sub>B</sub>."></figure>
-<figure data-devre="npn-anahtar" data-yazi="Doyum: beyz akımı 2,6 mA, LED akımı yalnızca 18,5 mA. β · I<sub>B</sub> = 260 mA çok daha büyük, V<sub>CE</sub> ≈ 0,2 V."></figure>
-<div class="kutu pratik"><b>Çizim aracında dene</b>Aktif bölgedeki örneği çizim aracında aç ve RB değerini 470 kΩ'dan 47 kΩ'a düşür. Sonuç tablosunda Q1'in "aktif bölgede" durumundan "doyumda" durumuna geçtiğini göreceksin.</div>
-<h3>Güç ve ısınma</h3>
-<p>Transistörün harcadığı güç yaklaşık \(P = V_{CE} \cdot I_C\)'dir. Kesimde akım, doyumda gerilim çok küçük olduğu için iki durumda da güç azdır. Aktif bölgede ise ikisi birden büyük olabilir; yükselteç transistörleri bu yüzden ısınır. Anahtar olarak kullanılan bir transistörün aktif bölgede "yarı açık" kalması istenmez.</p>`,
+<p>يتصرف BJT بثلاث طرق مختلفة حسب تيار القاعدة وبقية الدائرة.</p>
+<table><thead><tr><th>المنطقة</th><th>الشرط</th><th>السلوك</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td><b>القطع</b></td><td>\(V_{BE}\) تحت نحو 0.6 V، و\(I_B \approx 0\)</td><td>\(I_C \approx 0\)؛ مفتاح مفتوح</td><td>المفتاح في وضع الإطفاء (الحمل مطفأ)</td></tr>
+<tr><td><b>الفعّالة</b></td><td>\(V_{BE} \approx 0.7\) V، و\(V_{CE}\) أكبر من بضعة فولتات</td><td>\(I_C = \beta I_B\)</td><td>مضخّم</td></tr>
+<tr><td><b>الإشباع</b></td><td>\(\beta I_B\) أكبر من تيار المجمّع الذي تسمح به الدائرة</td><td>\(V_{CE} \approx 0.1\) إلى 0.3 V؛ مفتاح مغلق</td><td>المفتاح في وضع التشغيل (الحمل يعمل)</td></tr></tbody></table>
+<h3>فهم الإشباع</h3>
+<p>تيار المجمّع لا يتوقف على الترانزستور وحده؛ فالحمل على المجمّع يضع حدًا أيضًا. فمثلًا مع 12 V ومقاومة مجمّع 2.2 kΩ لا يمكن أن يمرّ أكثر من \(12 / 2.2\text{ k} \approx 5.4\) mA حتى لو صار الترانزستور دائرة قصر تامة. فإذا كان تيار القاعدة أكبر من جزء من β من هذا التيار فلا يستطيع الترانزستور "طلب" تيار أكبر: ينزل الجهد بين المجمّع والباعث إلى نحو 0.2 V ويتصرف الترانزستور كمفتاح مغلق. وفي هذه الحالة لا تعود العلاقة \(I_C = \beta I_B\) صالحة؛ بل \(I_C < \beta I_B\).</p>
+<h3>إيجاد المنطقة</h3>
+<ol><li>احسب تيار القاعدة. إذا خرج صفرًا أو سالبًا فالترانزستور في القطع.</li><li>افترض أنه في المنطقة الفعّالة: \(I_C = \beta I_B\)، ثم احسب \(V_{CE}\).</li><li>إذا كان \(V_{CE}\) أكبر من 0.2 V فالافتراض صحيح: المنطقة الفعّالة.</li><li>إذا كان \(V_{CE}\) أصغر من 0.2 V، بل سالبًا، فالترانزستور في الإشباع. خذ \(V_{CE} = 0.2\) V وأعد حساب \(I_C\) من الدائرة.</li></ol>
+<figure data-devre="npn-aktif" data-yazi="المنطقة الفعّالة: V<sub>CE</sub> ≈ 6.7 V، وI<sub>C</sub> = β · I<sub>B</sub>."></figure>
+<figure data-devre="npn-anahtar" data-yazi="الإشباع: تيار القاعدة 2.6 mA، وتيار الـ LED 18.5 mA فقط. وβ · I<sub>B</sub> = 260 mA أكبر بكثير، وV<sub>CE</sub> ≈ 0.2 V."></figure>
+<div class="kutu pratik"><b>جرّب في أداة الرسم</b>افتح مثال المنطقة الفعّالة في أداة الرسم وأنزل قيمة RB من 470 kΩ إلى 47 kΩ. سترى في جدول النتائج أن حالة Q1 تنتقل من "في المنطقة الفعّالة" إلى "في الإشباع".</div>
+<h3>القدرة والتسخين</h3>
+<p>القدرة التي يبدّدها الترانزستور تقريبًا \(P = V_{CE} \cdot I_C\). وفي القطع يكون التيار صغيرًا جدًا، وفي الإشباع يكون الجهد صغيرًا جدًا، فالقدرة قليلة في الحالتين. أما في المنطقة الفعّالة فقد يكون الاثنان كبيرين معًا؛ ولهذا تسخن ترانزستورات المضخّمات. ولا يُراد للترانزستور المستخدم مفتاحًا أن يبقى "نصف موصل" في المنطقة الفعّالة.</p>`,
         formuller: [
-          { ad: 'Aktif bölgede', tex: h`I_C = \beta I_B, \qquad V_{CE} = V_{CC} - I_C R_C`, degiskenler: [['V_{CC}', 'besleme', 'V'], ['R_C', 'kolektör direnci', 'Ω']], not: 'V<sub>CE</sub> > 0,2 V çıkmalı; yoksa transistör doyumdadır.' },
-          { ad: 'Doyumda kolektör akımı', tex: h`I_{C(sat)} = \frac{V_{CC} - V_{CE(sat)}}{R_C}`, degiskenler: [['V_{CE(sat)}', 'doyum gerilimi (yaklaşık 0,2 V)', 'V']] },
-          { ad: 'Doyum koşulu', tex: h`\beta \cdot I_B > I_{C(sat)}`, degiskenler: [['I_B', 'beyz akımı', 'A']] },
-          { ad: 'Transistör gücü', tex: h`P \approx V_{CE} \cdot I_C`, degiskenler: [['P', 'transistörün ısıya çevirdiği güç', 'W']] },
+          { ad: 'في المنطقة الفعّالة', tex: h`I_C = \beta I_B, \qquad V_{CE} = V_{CC} - I_C R_C`, degiskenler: [['V_{CC}', 'besleme', 'V'], ['R_C', 'مقاومة المجمّع', 'Ω']], not: 'يجب أن يخرج V<sub>CE</sub> > 0.2 V؛ وإلا فالترانزستور في الإشباع.' },
+          { ad: 'تيار المجمّع في الإشباع', tex: h`I_{C(sat)} = \frac{V_{CC} - V_{CE(sat)}}{R_C}`, degiskenler: [['V_{CE(sat)}', 'جهد الإشباع (نحو 0.2 V)', 'V']] },
+          { ad: 'شرط الإشباع', tex: h`\beta \cdot I_B > I_{C(sat)}`, degiskenler: [['I_B', 'تيار القاعدة', 'A']] },
+          { ad: 'قدرة الترانزستور', tex: h`P \approx V_{CE} \cdot I_C`, degiskenler: [['P', 'القدرة التي يحوّلها الترانزستور إلى حرارة', 'W']] },
         ],
         ornekler: [
-          { soru: h`<p>VCC = 12 V, RB = 470 kΩ, RC = 2,2 kΩ, β = 100. Transistör hangi bölgede?</p>`, adimlar: [h`I<sub>B</sub> = 11,3 / 470k = 24 µA > 0`, h`Aktif varsay: I<sub>C</sub> = 2,4 mA; V<sub>CE</sub> = 12 − 2,4 · 2,2 = 6,7 V`, h`6,7 V > 0,2 V: varsayım doğru`], sonuc: 'Aktif bölge' },
-          { soru: h`<p>Aynı devrede RB = 47 kΩ yapılırsa ne olur?</p>`, adimlar: [h`I<sub>B</sub> = 11,3 / 47k = 240 µA; β · I<sub>B</sub> = 24 mA`, h`Aktif varsayımla V<sub>CE</sub> = 12 − 24 · 2,2 = −40,8 V: imkânsız`, h`Doyum: V<sub>CE</sub> ≈ 0,2 V, I<sub>C</sub> = (12 − 0,2) / 2,2 kΩ = 5,36 mA`], sonuc: 'Doyum, I<sub>C</sub> ≈ 5,4 mA' },
-          { soru: h`<p>Bu iki durumda transistörün harcadığı gücü karşılaştır.</p>`, adimlar: [h`Aktif: 6,7 V · 2,4 mA = 16 mW`, h`Doyum: 0,2 V · 5,36 mA = 1,1 mW`], sonuc: 'Doyumda, daha fazla akım geçmesine rağmen güç yaklaşık 15 kat daha az' },
+          { soru: h`<p>VCC = 12 V، وRB = 470 kΩ، وRC = 2.2 kΩ، وβ = 100. في أي منطقة الترانزستور؟</p>`, adimlar: [h`I<sub>B</sub> = 11.3 / 470k = 24 µA > 0`, h`افترض أنه فعّال: I<sub>C</sub> = 2.4 mA؛ وV<sub>CE</sub> = 12 − 2.4 · 2.2 = 6.7 V`, h`6.7 V > 0.2 V: الافتراض صحيح`], sonuc: 'المنطقة الفعّالة' },
+          { soru: h`<p>ماذا يحدث إذا جُعلت RB = 47 kΩ في الدائرة نفسها؟</p>`, adimlar: [h`I<sub>B</sub> = 11.3 / 47k = 240 µA؛ β · I<sub>B</sub> = 24 mA`, h`بافتراض أنه فعّال: V<sub>CE</sub> = 12 − 24 · 2.2 = −40.8 V: مستحيل`, h`الإشباع: V<sub>CE</sub> ≈ 0.2 V، وI<sub>C</sub> = (12 − 0.2) / 2.2 kΩ = 5.36 mA`], sonuc: 'الإشباع، وI<sub>C</sub> ≈ 5.4 mA' },
+          { soru: h`<p>قارن القدرة التي يبدّدها الترانزستور في هاتين الحالتين.</p>`, adimlar: [h`الفعّالة: 6.7 V · 2.4 mA = 16 mW`, h`الإشباع: 0.2 V · 5.36 mA = 1.1 mW`], sonuc: 'في الإشباع، ومع أن التيار أكبر، القدرة أقل بنحو 15 مرة' },
         ],
         odevler: [
-          { soru: h`<p>VCC = 9 V, RC = 1 kΩ, β = 100 ve I<sub>B</sub> = 20 µA. I<sub>C</sub>, V<sub>CE</sub> ve bölge nedir?</p>`, cevap: '2 mA; 7 V; aktif', cozum: [h`I<sub>C</sub> = 100 · 20 µA = 2 mA`, h`V<sub>CE</sub> = 9 − 2 · 1 = 7 V > 0,2 V → aktif`], zorluk: 'kolay' },
-          { soru: h`<p>Aynı devrede I<sub>B</sub> = 200 µA yapılırsa I<sub>C</sub> ve bölge ne olur?</p>`, cevap: 'Yaklaşık 8,8 mA; doyum', cozum: [h`β · I<sub>B</sub> = 20 mA; aktif varsayımla V<sub>CE</sub> = 9 − 20 = −11 V: olamaz`, h`I<sub>C(sat)</sub> = (9 − 0,2) / 1 kΩ = 8,8 mA; transistör doyumda`], zorluk: 'kolay' },
-          { soru: h`<p>Bu devrede transistörü doyuma sokmak için en az ne kadar beyz akımı gerekir?</p>`, cevap: '88 µA', cozum: [h`I<sub>B,min</sub> = I<sub>C(sat)</sub> / β = 8,8 mA / 100 = 88 µA`, h`Garanti için bunun birkaç katı verilir.`], zorluk: 'orta' },
-          { soru: h`<p>Çalışan bir devrede bir NPN'in V<sub>BE</sub> değeri 0,3 V ölçülüyor. Transistör hangi bölgededir?</p>`, cevap: 'Kesim', cozum: [h`İletim için V<sub>BE</sub> yaklaşık 0,6 ile 0,7 V olmalı.`, h`0,3 V'ta beyz akımı yok denecek kadar azdır; kolektör akımı da yoktur.`], zorluk: 'kolay' },
+          { soru: h`<p>VCC = 9 V، وRC = 1 kΩ، وβ = 100، وI<sub>B</sub> = 20 µA. ما I<sub>C</sub> وV<sub>CE</sub> والمنطقة؟</p>`, cevap: '2 mA؛ 7 V؛ فعّالة', cozum: [h`I<sub>C</sub> = 100 · 20 µA = 2 mA`, h`V<sub>CE</sub> = 9 − 2 · 1 = 7 V > 0.2 V → فعّالة`], zorluk: 'kolay' },
+          { soru: h`<p>إذا جُعل I<sub>B</sub> = 200 µA في الدائرة نفسها فماذا يصبح I<sub>C</sub> والمنطقة؟</p>`, cevap: 'نحو 8.8 mA؛ إشباع', cozum: [h`β · I<sub>B</sub> = 20 mA؛ وبافتراض أنه فعّال V<sub>CE</sub> = 9 − 20 = −11 V: مستحيل`, h`I<sub>C(sat)</sub> = (9 − 0.2) / 1 kΩ = 8.8 mA؛ والترانزستور في الإشباع`], zorluk: 'kolay' },
+          { soru: h`<p>كم تيار القاعدة اللازم على الأقل لإدخال الترانزستور الإشباع في هذه الدائرة؟</p>`, cevap: '88 µA', cozum: [h`I<sub>B,min</sub> = I<sub>C(sat)</sub> / β = 8.8 mA / 100 = 88 µA`, h`وللضمان يُعطى أضعاف هذا.`], zorluk: 'orta' },
+          { soru: h`<p>في دائرة تعمل تُقاس قيمة V<sub>BE</sub> لترانزستور NPN فتكون 0.3 V. في أي منطقة الترانزستور؟</p>`, cevap: 'القطع', cozum: [h`للتوصيل يجب أن يكون V<sub>BE</sub> نحو 0.6 إلى 0.7 V.`, h`عند 0.3 V يكون تيار القاعدة ضئيلًا لا يُذكر؛ ولا يوجد تيار مجمّع أيضًا.`], zorluk: 'kolay' },
         ],
         test: [
-          { s: 'Transistör kapalı bir anahtar gibi davranıyorsa (yük çalışıyor) hangi bölgededir?', c: ['Kesim', 'Aktif', 'Doyum', 'Kırılma'], d: 2, a: 'Doyumda V<sub>CE</sub> yalnızca 0,1 ile 0,3 V\'tur.' },
-          { s: 'Yükselteç olarak kullanılan transistör hangi bölgede çalışır?', c: ['Kesim', 'Aktif', 'Doyum', 'Fark etmez'], d: 1, a: 'Aktif bölgede I<sub>C</sub> = β · I<sub>B</sub> ilişkisi geçerlidir.' },
-          { s: 'Aktif varsayımla V<sub>CE</sub> eksi çıktı. Bu ne demektir?', c: ['Transistör bozuk', 'Transistör doyumda', 'Transistör kesimde', 'β çok küçük'], d: 1, a: 'Devre bu kadar kolektör akımına izin vermiyor; transistör doyumdadır.' },
+          { s: 'إذا كان الترانزستور يتصرف كمفتاح مغلق (الحمل يعمل) ففي أي منطقة هو؟', c: ['القطع', 'الفعّالة', 'الإشباع', 'الانهيار'], d: 2, a: 'في الإشباع لا يكون V<sub>CE</sub> إلا 0.1 إلى 0.3 V.' },
+          { s: 'في أي منطقة يعمل الترانزستور المستخدم مضخّمًا؟', c: ['القطع', 'الفعّالة', 'الإشباع', 'لا فرق'], d: 1, a: 'في المنطقة الفعّالة تصح العلاقة I<sub>C</sub> = β · I<sub>B</sub>.' },
+          { s: 'خرج V<sub>CE</sub> سالبًا بافتراض المنطقة الفعّالة. ماذا يعني ذلك؟', c: ['الترانزستور معطّل', 'الترانزستور في الإشباع', 'الترانزستور في القطع', 'β صغيرة جدًا'], d: 1, a: 'الدائرة لا تسمح بهذا القدر من تيار المجمّع؛ فالترانزستور في الإشباع.' },
         ],
       },
       {
-        id: 'transistorle-anahtarlama', ad: 'Transistörle anahtarlama', sure: 40, kisa: 'NPN alçak taraf, PNP yüksek taraf ve röle sürme',
-        hedefler: ['NPN ile alçak taraf anahtar tasarlamak (beyz direnci hesabı)', 'Beyzde aşağı çekme direncinin görevini bilmek', 'PNP ile yüksek taraf anahtarlamayı ve sınırlarını anlamak', 'Röleyi serbest geçiş diyotuyla güvenle sürmek'],
+        id: 'transistorle-anahtarlama', ad: 'التبديل بالترانزستور', sure: 40, kisa: 'NPN في الجانب المنخفض، وPNP في الجانب المرتفع، وتشغيل المرحّل',
+        hedefler: ['تصميم مفتاح في الجانب المنخفض بـ NPN (حساب مقاومة القاعدة)', 'معرفة وظيفة مقاومة الخفض على القاعدة', 'فهم التبديل في الجانب المرتفع بـ PNP وحدوده', 'تشغيل المرحّل بأمان مع ثنائي الإخماد'],
         anlatim: h`
-<p>Bir mikrodenetleyici pini 3,3 ya da 5 V ve birkaç mA verebilir. Bir röle, motor ya da LED şeridi ise 5 ile 24 V'ta yüzlerce mA ister. Aradaki köprü transistördür: pin transistörün beyzini sürer, transistör yükü anahtarlar.</p>
-<h3>NPN ile alçak taraf anahtar</h3>
-<p>Yük besleme ile kolektör arasına, emiter toprağa bağlanır. Transistör yükün toprak tarafını açıp kapattığı için buna <b>alçak taraf</b> (low-side) anahtarlama denir.</p>
-<figure data-devre="npn-anahtar" data-yazi="3,3 V kontrol sinyali, 1 kΩ beyz direnci ve 100 kΩ aşağı çekme. S1'i çizim aracında açıp kapatabilirsin."></figure>
-<h4>Tasarım adımları</h4>
-<ol><li>Yük akımını bul: \(I_C\).</li><li>Datasheet'ten en küçük β'yı al.</li><li>Doyum için gereken en küçük beyz akımı \(I_C / \beta_{min}\)'dir. Güvenli doyum için bunun 3 ile 10 katını ver.</li><li>\(R_B = (V_{sürme} - 0{,}7) / I_B\); bir <b>alttaki</b> standart değeri seç ki akım yetsin.</li><li>Pin akımını kontrol et; mikrodenetleyicinin sınırını aşmasın.</li></ol>
-<div class="kutu ipucu"><b>Beyzi boşta bırakma</b>Mikrodenetleyici açılırken pinler kısa bir süre tanımsız (yüksek empedans) kalır. Beyz ile emiter arasına konan 10 ile 100 kΩ'luk bir aşağı çekme direnci, bu sırada transistörün kendiliğinden açılmasını engeller.</div>
-<h3>PNP ile yüksek taraf anahtar</h3>
-<p>Bazen yükün toprağı ortak olmalıdır ve artı taraftan anahtarlamak gerekir. PNP'nin emiteri beslemeye bağlanır, yük kolektör ile toprak arasındadır. PNP, beyzi emiterden yaklaşık 0,7 V aşağı çekilince açılır.</p>
-<figure data-devre="pnp-anahtar" data-yazi="Beyz R1 üzerinden toprağa çekilince PNP doyuma girer. R2, beyzi emitere çekerek transistörü kapalı tutar."></figure>
-<div class="kutu dikkat"><b>Gerilim farkına dikkat</b>Yük 12 V ise PNP'nin emiteri de 12 V'tadır. 3,3 V'luk bir pin beyzi 3,3 V'a çekse bile emiterden 8,7 V aşağıdadır; transistör hep açık kalır, pin de zarar görebilir. Bu durumda beyzi toprağa bir NPN ile çekersin (aynı fikrin P-MOSFET'li hâli Paket 6'da).</div>
-<h3>Röle sürmek</h3>
-<p>Röle bobini bir bobindir: akım kesilince yüksek bir ters gerilim üretir (Paket 3). Bobine ters yönde paralel bir diyot (1N4148 ya da 1N4007) mutlaka konur. Diyot normalde kesimdedir, transistör kapanınca bobin akımını söndürür.</p>
-<figure data-devre="role" data-yazi="5 V röle bobini (70 Ω, yaklaşık 69 mA) ve serbest geçiş diyotu D1."></figure>
-<h3>Darlington ve sınırlar</h3>
-<p>İki transistörün art arda bağlandığı <b>Darlington</b> (TIP120, ULN2003 dizisi) çok yüksek kazanç verir; küçük bir beyz akımıyla amperleri sürebilir. Bedeli, doyumda bile 1 ile 2 V'luk \(V_{CE}\)'dir: 2 A'de 2 ile 4 W ısı demektir. Birkaç yüz mA'in üstündeki yüklerde MOSFET genellikle daha iyi bir seçimdir (Paket 6).</p>
+<p>طرف المتحكّم الدقيق يعطي 3.3 أو 5 V وبضعة mA. أما المرحّل أو المحرك أو شريط LED فيريد مئات mA عند 5 إلى 24 V. والجسر بينهما هو الترانزستور: الطرف يشغّل قاعدة الترانزستور، والترانزستور يبدّل الحمل.</p>
+<h3>مفتاح الجانب المنخفض بـ NPN</h3>
+<p>يوصل الحمل بين التغذية والمجمّع، والباعث بالأرضي. ولأن الترانزستور يفتح جهة الأرضي من الحمل ويغلقها يسمى هذا التبديل في <b>الجانب المنخفض</b> (low-side).</p>
+<figure data-devre="npn-anahtar" data-yazi="إشارة تحكم 3.3 V، ومقاومة قاعدة 1 kΩ، ومقاومة خفض 100 kΩ. يمكنك فتح S1 وإغلاقه في أداة الرسم."></figure>
+<h4>خطوات التصميم</h4>
+<ol><li>أوجد تيار الحمل: \(I_C\).</li><li>خذ من ورقة البيانات أصغر β.</li><li>أصغر تيار قاعدة لازم للإشباع هو \(I_C / \beta_{min}\). وللإشباع الآمن أعطِ 3 إلى 10 أضعافه.</li><li>\(R_B = (V_{drive} - 0.7) / I_B\)؛ واختر القيمة القياسية <b>الأدنى</b> التالية ليكفي التيار.</li><li>تحقّق من تيار الطرف؛ يجب ألا يتجاوز حد المتحكّم الدقيق.</li></ol>
+<div class="kutu ipucu"><b>لا تترك القاعدة عائمة</b>عند تشغيل المتحكّم الدقيق تبقى الأطراف مدة قصيرة في حالة غير محددة (معاوقة عالية). ومقاومة خفض بين 10 و100 kΩ توضع بين القاعدة والباعث تمنع الترانزستور من أن يعمل من تلقاء نفسه في هذه الأثناء.</div>
+<h3>مفتاح الجانب المرتفع بـ PNP</h3>
+<p>أحيانًا يجب أن يكون أرضي الحمل مشتركًا، فيلزم التبديل من الجهة الموجبة. يوصل باعث PNP بالتغذية، ويكون الحمل بين المجمّع والأرضي. ويعمل PNP حين تُسحب قاعدته تحت الباعث بنحو 0.7 V.</p>
+<figure data-devre="pnp-anahtar" data-yazi="عندما تُسحب القاعدة إلى الأرضي عبر R1 يدخل PNP الإشباع. وR2 تسحب القاعدة إلى الباعث فتُبقي الترانزستور مطفأً."></figure>
+<div class="kutu dikkat"><b>انتبه إلى فرق الجهد</b>إذا كان الحمل 12 V فباعث PNP عند 12 V أيضًا. وحتى لو رفع طرف 3.3 V القاعدة إلى 3.3 V فإنها تبقى تحت الباعث بـ 8.7 V؛ فيبقى الترانزستور يعمل دائمًا، وقد يتضرر الطرف أيضًا. وفي هذه الحالة تسحب القاعدة إلى الأرضي بترانزستور NPN (والفكرة نفسها بموسفت P في الحزمة 6).</div>
+<h3>تشغيل المرحّل</h3>
+<p>ملف المرحّل ملف: عند قطع تياره يولّد جهدًا عكسيًا عاليًا (الحزمة 3). فيجب حتمًا وضع ثنائي (1N4148 أو 1N4007) على التوازي مع الملف وبالاتجاه المعاكس. يكون الثنائي عادةً في القطع، وعندما يُطفأ الترانزستور يخمد تيار الملف.</p>
+<figure data-devre="role" data-yazi="ملف مرحّل 5 V (70 Ω، نحو 69 mA) وثنائي الإخماد D1."></figure>
+<h3>دارلنغتون والحدود</h3>
+<p>ترانزستور <b>دارلنغتون</b> (TIP120، ومصفوفة ULN2003) المكوّن من ترانزستورين متتاليين يعطي كسبًا عاليًا جدًا؛ فيستطيع تشغيل أمبيرات بتيار قاعدة صغير. وثمن ذلك \(V_{CE}\) بين 1 و2 V حتى في الإشباع: أي حرارة 2 إلى 4 W عند 2 A. وللأحمال التي تتجاوز بضع مئات mA يكون الموسفت عادةً خيارًا أفضل (الحزمة 6).</p>
 <div data-hesap="bjt-anahtar"></div>`,
         formuller: [
-          { ad: 'Beyz akımı (doyum payıyla)', tex: h`I_B = k \cdot \frac{I_C}{\beta_{min}}`, degiskenler: [['k', 'doyum katsayısı (3 ile 10)', ''], [h`\beta_{min}`, 'datasheet\'teki en küçük akım kazancı', '']] },
-          { ad: 'Beyz direnci', tex: h`R_B = \frac{V_{sürme} - V_{BE}}{I_B}`, degiskenler: [['V_{sürme}', 'mikrodenetleyici pin gerilimi', 'V']], not: 'Bir alttaki standart değer seçilir.' },
-          { ad: 'Anahtar transistörün gücü', tex: h`P = V_{CE(sat)} \cdot I_C`, degiskenler: [['V_{CE(sat)}', 'doyum gerilimi (tek transistör 0,1 ile 0,3 V, Darlington 1 ile 2 V)', 'V']] },
+          { ad: 'تيار القاعدة (مع هامش الإشباع)', tex: h`I_B = k \cdot \frac{I_C}{\beta_{min}}`, degiskenler: [['k', 'معامل الإشباع (بين 3 و10)', ''], [h`\beta_{min}`, 'أصغر كسب تيار في ورقة البيانات', '']] },
+          { ad: 'مقاومة القاعدة', tex: h`R_B = \frac{V_{drive} - V_{BE}}{I_B}`, degiskenler: [['V_{drive}', 'جهد طرف المتحكّم الدقيق', 'V']], not: 'تُختار القيمة القياسية الأدنى التالية.' },
+          { ad: 'قدرة ترانزستور التبديل', tex: h`P = V_{CE(sat)} \cdot I_C`, degiskenler: [['V_{CE(sat)}', 'جهد الإشباع (ترانزستور واحد 0.1 إلى 0.3 V، ودارلنغتون 1 إلى 2 V)', 'V']] },
         ],
         ornekler: [
-          { soru: h`<p>Şemadaki LED devresinde (5 V, 150 Ω, kırmızı LED, 3,3 V sürme, R<sub>B</sub> = 1 kΩ, β = 100) transistör doyumda mı?</p>`, adimlar: [h`LED akımı (doyumda): (5 − 2 − 0,2) / 150 ≈ 18,5 mA`, h`Gereken en küçük I<sub>B</sub>: 18,5 / 100 = 0,185 mA`, h`Verilen I<sub>B</sub> ≈ (3,3 − 0,7) / 1 kΩ = 2,6 mA: gerekenin 14 katı`], sonuc: 'Evet, rahatlıkla doyumda' },
-          { soru: h`<p>5 V'luk bir röle (bobin 70 Ω) 3,3 V'luk bir pinle bir NPN üzerinden sürülecek. β<sub>min</sub> = 100, doyum katsayısı 5. R<sub>B</sub> ne olmalı?</p>`, adimlar: [h`Bobin akımı: (5 − 0,2) / 70 = 68,6 mA`, h`I<sub>B</sub> = 5 · 68,6 / 100 = 3,4 mA`, h`R<sub>B</sub> = (3,3 − 0,7) / 3,4 mA = 765 Ω → E12'de alttaki 680 Ω`, h`Gerçek I<sub>B</sub> = 2,6 / 680 = 3,8 mA; çoğu mikrodenetleyici pini için güvenli`], sonuc: 'R<sub>B</sub> = 680 Ω ve bobine ters paralel diyot' },
-          { soru: h`<p>PNP'li şemada (5 V, R1 = 4,7 kΩ, R2 = 10 kΩ, 220 Ω ve kırmızı LED) S1 kapalıyken beyz akımı ve LED akımı nedir?</p>`, adimlar: [h`Beyz gerilimi: 5 − 0,7 = 4,3 V`, h`R1'den toprağa: 4,3 / 4,7k = 0,915 mA; R2'den beyze gelen: 0,7 / 10k = 0,07 mA`, h`I<sub>B</sub> = 0,915 − 0,07 = 0,845 mA`, h`LED akımı: (5 − 0,2 − 2) / 220 ≈ 12,7 mA; β · I<sub>B</sub> = 84,5 mA çok daha büyük → doyum`], sonuc: 'I<sub>B</sub> ≈ 0,85 mA, LED ≈ 12,7 mA' },
+          { soru: h`<p>في دائرة الـ LED المرسومة (5 V، 150 Ω، LED أحمر، تشغيل بـ 3.3 V، R<sub>B</sub> = 1 kΩ، β = 100) هل الترانزستور في الإشباع؟</p>`, adimlar: [h`تيار الـ LED (في الإشباع): (5 − 2 − 0.2) / 150 ≈ 18.5 mA`, h`أصغر I<sub>B</sub> لازم: 18.5 / 100 = 0.185 mA`, h`I<sub>B</sub> المعطى ≈ (3.3 − 0.7) / 1 kΩ = 2.6 mA: أي 14 ضعف اللازم`], sonuc: 'نعم، في الإشباع بهامش كبير' },
+          { soru: h`<p>سيُشغَّل مرحّل 5 V (ملفه 70 Ω) من طرف 3.3 V عبر NPN. β<sub>min</sub> = 100 ومعامل الإشباع 5. كم يجب أن تكون R<sub>B</sub>؟</p>`, adimlar: [h`تيار الملف: (5 − 0.2) / 70 = 68.6 mA`, h`I<sub>B</sub> = 5 · 68.6 / 100 = 3.4 mA`, h`R<sub>B</sub> = (3.3 − 0.7) / 3.4 mA = 765 Ω → القيمة الأدنى في E12 هي 680 Ω`, h`I<sub>B</sub> الحقيقي = 2.6 / 680 = 3.8 mA؛ وهو آمن لمعظم أطراف المتحكّمات الدقيقة`], sonuc: 'R<sub>B</sub> = 680 Ω، وثنائي على التوازي مع الملف ومعكوس' },
+          { soru: h`<p>في المخطط الذي فيه PNP (5 V، R1 = 4.7 kΩ، R2 = 10 kΩ، 220 Ω وLED أحمر) ما تيار القاعدة وتيار الـ LED عندما يكون S1 مغلقًا؟</p>`, adimlar: [h`جهد القاعدة: 5 − 0.7 = 4.3 V`, h`من R1 إلى الأرضي: 4.3 / 4.7k = 0.915 mA؛ والآتي من R2 إلى القاعدة: 0.7 / 10k = 0.07 mA`, h`I<sub>B</sub> = 0.915 − 0.07 = 0.845 mA`, h`تيار الـ LED: (5 − 0.2 − 2) / 220 ≈ 12.7 mA؛ وβ · I<sub>B</sub> = 84.5 mA أكبر بكثير → إشباع`], sonuc: 'I<sub>B</sub> ≈ 0.85 mA, LED ≈ 12.7 mA' },
         ],
         odevler: [
-          { soru: h`<p>12 V'luk, 100 mA çeken bir lamba, 3,3 V'luk bir pinle NPN (β<sub>min</sub> = 100) üzerinden sürülecek. Doyum katsayısı 5 ile R<sub>B</sub>'yi E12'den seç.</p>`, cevap: '470 Ω (I<sub>B</sub> ≈ 5,5 mA)', cozum: [h`I<sub>B</sub> = 5 · 100 / 100 = 5 mA`, h`R<sub>B</sub> = 2,6 / 5 mA = 520 Ω → alttaki standart 470 Ω`, h`Gerçek I<sub>B</sub> = 2,6 / 470 = 5,5 mA`], zorluk: 'kolay' },
-          { soru: h`<p>Beyz ile emiter arasına konan 100 kΩ'luk direnç ne işe yarar?</p>`, cevap: 'Pin tanımsızken transistörü kapalı tutar.', cozum: [h`Mikrodenetleyici açılırken ya da pin giriş moduna geçince beyz boşta kalır; parazit ve kaçak akım transistörü yarı açabilir.`, h`Aşağı çekme direnci beyzi emitere (toprağa) çekerek kesimi garanti eder.`, h`Pin sürerken bu dirençten yalnızca 0,7 / 100k = 7 µA geçer; tasarımı etkilemez.`], zorluk: 'kolay' },
-          { soru: h`<p>12 V'luk bir yükü PNP ile yüksek taraftan anahtarlamak istiyorsun. Beyzi doğrudan 3,3 V'luk bir pinle sürebilir misin? Neden?</p>`, cevap: 'Hayır; pin yüksekken bile V<sub>EB</sub> = 8,7 V olur, PNP kapanmaz.', cozum: [h`PNP'yi kapatmak için beyzin emitere (12 V) yakın olması gerekir.`, h`3,3 V'luk pin en fazla 3,3 V verebilir; V<sub>EB</sub> = 12 − 3,3 − (direnç düşümü) hâlâ büyüktür ve transistör açık kalır. Pin de zarar görebilir.`, h`Çözüm: beyz ile emiter arasına bir direnç koy, beyzi bir NPN ile toprağa çek.`], zorluk: 'orta' },
-          { soru: h`<p>12 V'luk bir rölenin bobini 400 Ω. 3,3 V'luk pin, β<sub>min</sub> = 100 ve doyum katsayısı 5 ile R<sub>B</sub>'yi E12'den seç.</p>`, cevap: '1,5 kΩ', cozum: [h`I<sub>C</sub> = (12 − 0,2) / 400 = 29,5 mA`, h`I<sub>B</sub> = 5 · 29,5 / 100 = 1,48 mA`, h`R<sub>B</sub> = 2,6 / 1,48 mA = 1,76 kΩ → alttaki standart 1,5 kΩ (I<sub>B</sub> = 1,73 mA)`, h`Bobine ters paralel diyotu unutma.`], zorluk: 'orta' },
-          { soru: h`<p>3 A'lik bir motor TIP120 Darlington ile sürülüyor; V<sub>CE(sat)</sub> yaklaşık 2 V. Transistörde ne kadar güç harcanır? RDS(on) = 30 mΩ olan bir MOSFET ile?</p>`, cevap: 'TIP120: 6 W; MOSFET: 0,27 W', cozum: [h`TIP120: P = 2 V · 3 A = 6 W, soğutucu şart`, h`MOSFET: P = 3² · 0,03 = 0,27 W`, h`Bu fark yüzünden yüksek akımlı yüklerde MOSFET tercih edilir.`], zorluk: 'orta' },
+          { soru: h`<p>سيُشغَّل مصباح 12 V يسحب 100 mA من طرف 3.3 V عبر NPN (β<sub>min</sub> = 100). اختر R<sub>B</sub> من E12 بمعامل إشباع 5.</p>`, cevap: '470 Ω (I<sub>B</sub> ≈ 5.5 mA)', cozum: [h`I<sub>B</sub> = 5 · 100 / 100 = 5 mA`, h`R<sub>B</sub> = 2.6 / 5 mA = 520 Ω → القيمة القياسية الأدنى 470 Ω`, h`I<sub>B</sub> الحقيقي = 2.6 / 470 = 5.5 mA`], zorluk: 'kolay' },
+          { soru: h`<p>ما فائدة المقاومة 100 kΩ الموضوعة بين القاعدة والباعث؟</p>`, cevap: 'تُبقي الترانزستور مطفأً حين يكون الطرف غير محدد.', cozum: [h`عند تشغيل المتحكّم الدقيق أو عند تحويل الطرف إلى وضع الدخل تبقى القاعدة عائمة؛ وقد يجعل التشويش وتيار التسرّب الترانزستور نصف موصل.`, h`مقاومة الخفض تسحب القاعدة إلى الباعث (الأرضي) فتضمن القطع.`, h`وعندما يقود الطرف لا يمرّ في هذه المقاومة إلا 0.7 / 100k = 7 µA؛ فلا تؤثر في التصميم.`], zorluk: 'kolay' },
+          { soru: h`<p>تريد تبديل حمل 12 V من الجانب المرتفع بـ PNP. هل يمكنك تشغيل القاعدة مباشرة من طرف 3.3 V؟ ولماذا؟</p>`, cevap: 'لا؛ حتى والطرف مرتفع يكون V<sub>EB</sub> = 8.7 V، فلا ينطفئ PNP.', cozum: [h`لإطفاء PNP يجب أن تكون القاعدة قريبة من الباعث (12 V).`, h`لا يستطيع طرف 3.3 V أن يعطي أكثر من 3.3 V؛ فيبقى V<sub>EB</sub> = 12 − 3.3 − (هبوط المقاومة) كبيرًا ويبقى الترانزستور يعمل. وقد يتضرر الطرف أيضًا.`, h`الحل: ضع مقاومة بين القاعدة والباعث، واسحب القاعدة إلى الأرضي بترانزستور NPN.`], zorluk: 'orta' },
+          { soru: h`<p>ملف مرحّل 12 V مقاومته 400 Ω. اختر R<sub>B</sub> من E12 مع طرف 3.3 V وβ<sub>min</sub> = 100 ومعامل إشباع 5.</p>`, cevap: '1.5 kΩ', cozum: [h`I<sub>C</sub> = (12 − 0.2) / 400 = 29.5 mA`, h`I<sub>B</sub> = 5 · 29.5 / 100 = 1.48 mA`, h`R<sub>B</sub> = 2.6 / 1.48 mA = 1.76 kΩ → القيمة القياسية الأدنى 1.5 kΩ (I<sub>B</sub> = 1.73 mA)`, h`لا تنسَ الثنائي الموصول على التوازي مع الملف ومعكوسًا.`], zorluk: 'orta' },
+          { soru: h`<p>يُشغَّل محرك 3 A بدارلنغتون TIP120؛ وV<sub>CE(sat)</sub> نحو 2 V. كم القدرة المبدّدة في الترانزستور؟ وكم تكون مع موسفت RDS(on) فيه 30 mΩ؟</p>`, cevap: 'TIP120: 6 W؛ MOSFET: 0.27 W', cozum: [h`TIP120: P = 2 V · 3 A = 6 W، والمبدّد الحراري ضروري`, h`MOSFET: P = 3² · 0.03 = 0.27 W`, h`بسبب هذا الفرق يُفضَّل الموسفت في الأحمال ذات التيار العالي.`], zorluk: 'orta' },
         ],
         test: [
-          { s: 'NPN alçak taraf anahtarda yük nereye bağlanır?', c: ['Emiter ile toprak arasına', 'Besleme ile kolektör arasına', 'Beyze seri', 'Beyz ile emiter arasına'], d: 1, a: 'Transistör yükün toprak tarafını anahtarlar.' },
-          { s: 'Beyz direncinin görevi nedir?', c: ['Kolektör akımını ölçmek', 'Beyz akımını sınırlamak', 'Transistörü soğutmak', 'Gerilimi yükseltmek'], d: 1, a: 'Beyz emiter eklemi bir diyottur; direnç olmazsa pin ve transistör aşırı akımla zarar görür.' },
-          { s: 'Röle bobinine paralel ne bağlanmalıdır?', c: ['Ters yönde bir diyot', 'Bir LED', 'Seri bir kondansatör', 'Hiçbir şey'], d: 0, a: 'Serbest geçiş diyotu, akım kesilince oluşan ters gerilimi söndürür.' },
+          { s: 'أين يوصل الحمل في مفتاح الجانب المنخفض بـ NPN؟', c: ['بين الباعث والأرضي', 'بين التغذية والمجمّع', 'على التوالي مع القاعدة', 'بين القاعدة والباعث'], d: 1, a: 'الترانزستور يبدّل جهة الأرضي من الحمل.' },
+          { s: 'ما وظيفة مقاومة القاعدة؟', c: ['قياس تيار المجمّع', 'تحديد تيار القاعدة', 'تبريد الترانزستور', 'رفع الجهد'], d: 1, a: 'وصلة القاعدة والباعث ثنائي؛ ومن دون مقاومة يتضرر الطرف والترانزستور بتيار زائد.' },
+          { s: 'ماذا يجب أن يوصل على التوازي مع ملف المرحّل؟', c: ['ثنائي في الاتجاه المعاكس', 'LED', 'مكثّف على التوالي', 'لا شيء'], d: 0, a: 'ثنائي الإخماد يخمد الجهد العكسي الناشئ عند قطع التيار.' },
         ],
       },
       {
-        id: 'polarma-ve-yukseltec', ad: 'Polarma ve ortak emiterli yükselteç', sure: 45, kisa: 'Çalışma noktasını sabitlemek ve sinyal kazancı',
-        hedefler: ['Çalışma noktası (Q noktası) kavramını anlamak', 'Sabit beyz polarmasının neden kararsız olduğunu görmek', 'Gerilim bölücü polarmasını tam ve yaklaşık yöntemle çözmek', 'Ortak emiterli yükseltecin kazancını yaklaşık hesaplamak'],
+        id: 'polarma-ve-yukseltec', ad: 'الانحياز والمضخّم بباعث مشترك', sure: 45, kisa: 'تثبيت نقطة العمل وكسب الإشارة',
+        hedefler: ['فهم مفهوم نقطة العمل (النقطة Q)', 'رؤية لماذا الانحياز بقاعدة ثابتة غير مستقر', 'حل الانحياز بمقسّم جهد بالطريقة الدقيقة والتقريبية', 'حساب كسب المضخّم بباعث مشترك تقريبيًا'],
         anlatim: h`
-<p>Transistör yükselteç olarak kullanılacaksa aktif bölgenin ortasında tutulmalıdır: sinyal geldiğinde kolektör gerilimi hem yukarı hem aşağı salınabilmeli. Sinyal yokken transistörün sahip olduğu DC akım ve gerilime <b>çalışma noktası</b> ya da <b>Q noktası</b> (\(I_C\), \(V_{CE}\)) denir. Bu noktayı kuran DC devreye <b>polarma</b> devresi denir.</p>
-<h3>Sabit beyz polarması neden yetmez?</h3>
-<p>Beyze tek bir dirençle akım vermek en basit yoldur, ama \(I_C = \beta I_B\) olduğu için çalışma noktası doğrudan β'ya bağlıdır. β, aynı modelde bile parçadan parçaya iki üç kat değiştiği için devre bir transistörle iyi çalışırken diğeriyle doyuma girebilir (Ders 5.1, ödev 3).</p>
-<h3>Gerilim bölücü polarması</h3>
-<p>Beyze bir gerilim bölücüyle sabit bir gerilim verilir ve emitere bir direnç (\(R_E\)) eklenir. Beyz gerilimi sabit kaldıkça emiter gerilimi \(V_E = V_B - 0{,}7\) de sabit kalır; emiter akımı \(V_E / R_E\) ile belirlenir ve β'dan neredeyse bağımsız olur.</p>
-<figure data-devre="npn-polarma" data-yazi="VCC = 12 V, R1 = 47 kΩ, R2 = 10 kΩ, RC = 4,7 kΩ, RE = 1 kΩ, β = 100: I<sub>C</sub> ≈ 1,29 mA, V<sub>CE</sub> ≈ 4,7 V."></figure>
-<h4>Yaklaşık yöntem</h4>
-<p>Bölücüden geçen akım beyz akımından çok büyükse beyz akımı ihmal edilir: \(V_B = V_{CC} \cdot R_2/(R_1+R_2)\), \(I_E = (V_B - 0{,}7)/R_E\), \(I_C \approx I_E\).</p>
-<h4>Tam yöntem (Thevenin)</h4>
-<p>Bölücü, beyze göre \(V_{TH} = V_{CC}R_2/(R_1+R_2)\) gerilimli ve \(R_{TH} = R_1 \parallel R_2\) iç dirençli bir kaynağa eşdeğerdir. Beyz çevresi için KGY:</p>
+<p>إذا كان الترانزستور سيُستخدم مضخّمًا فيجب أن يُبقى في وسط المنطقة الفعّالة: فعندما تأتي الإشارة يجب أن يستطيع جهد المجمّع التأرجح صعودًا وهبوطًا. والتيار والجهد المستمران للترانزستور في غياب الإشارة يسميان <b>نقطة العمل</b> أو <b>النقطة Q</b> (\(I_C\)، \(V_{CE}\)). والدائرة المستمرة التي تقيم هذه النقطة تسمى دائرة <b>الانحياز</b>.</p>
+<h3>لماذا لا يكفي الانحياز بقاعدة ثابتة؟</h3>
+<p>إعطاء القاعدة تيارًا بمقاومة واحدة أبسط الطرق، لكن لأن \(I_C = \beta I_B\) فإن نقطة العمل تتوقف مباشرة على β. ولأن β تتغير بين قطع الطراز نفسه ضعفين أو ثلاثة، قد تعمل الدائرة جيدًا مع ترانزستور وتدخل الإشباع مع آخر (الدرس 5.1، الواجب 3).</p>
+<h3>الانحياز بمقسّم جهد</h3>
+<p>يُعطى للقاعدة جهد ثابت بمقسّم جهد، وتضاف مقاومة إلى الباعث (\(R_E\)). وما دام جهد القاعدة ثابتًا يبقى جهد الباعث \(V_E = V_B - 0.7\) ثابتًا أيضًا؛ فيتحدد تيار الباعث بـ \(V_E / R_E\) ويصبح شبه مستقل عن β.</p>
+<figure data-devre="npn-polarma" data-yazi="VCC = 12 V، وR1 = 47 kΩ، وR2 = 10 kΩ، وRC = 4.7 kΩ، وRE = 1 kΩ، وβ = 100: I<sub>C</sub> ≈ 1.29 mA، وV<sub>CE</sub> ≈ 4.7 V."></figure>
+<h4>الطريقة التقريبية</h4>
+<p>إذا كان التيار المارّ في المقسّم أكبر كثيرًا من تيار القاعدة يُهمل تيار القاعدة: \(V_B = V_{CC} \cdot R_2/(R_1+R_2)\)، و\(I_E = (V_B - 0.7)/R_E\)، و\(I_C \approx I_E\).</p>
+<h4>الطريقة الدقيقة (ثيفنن)</h4>
+<p>المقسّم، بالنسبة إلى القاعدة، يكافئ مصدرًا جهده \(V_{TH} = V_{CC}R_2/(R_1+R_2)\) ومقاومته الداخلية \(R_{TH} = R_1 \parallel R_2\). وبقانون الجهد لحلقة القاعدة:</p>
 \[ I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1) R_E} \]
-<h4>Tasarım kuralları</h4>
-<ul><li>\(V_E\) yaklaşık \(V_{CC}/10\) olsun; sıcaklık ve β değişimlerine karşı yeterli kararlılık sağlar.</li><li>\(V_{CE}\) yaklaşık \(V_{CC}/2\) civarında olsun ki sinyal iki yöne de salınabilsin.</li><li>Bölücü akımı, beyz akımının en az 10 katı olsun.</li></ul>
-<h3>Ortak emiterli yükselteç</h3>
-<p>Girişteki küçük bir sinyal bir kondansatörle (kuplaj kondansatörü) beyze verilir. Beyz akımındaki küçük değişim kolektör akımını β kat değiştirir; bu değişim \(R_C\) üzerinde büyük bir gerilim değişimi oluşturur. Kolektör akımı artınca kolektör gerilimi düştüğü için <b>çıkış girişe göre ters fazdadır</b>.</p>
-<p>Küçük sinyaller için transistörün emiter tarafında \(r_e = 25\text{ mV} / I_E\) büyüklüğünde bir iç direnç vardır. Kazanç yaklaşık olarak:</p>
+<h4>قواعد التصميم</h4>
+<ul><li>ليكن \(V_E\) نحو \(V_{CC}/10\)؛ فهذا يعطي استقرارًا كافيًا في وجه تغيّرات الحرارة وβ.</li><li>ليكن \(V_{CE}\) نحو \(V_{CC}/2\) كي تستطيع الإشارة التأرجح في الاتجاهين.</li><li>ليكن تيار المقسّم 10 أضعاف تيار القاعدة على الأقل.</li></ul>
+<h3>المضخّم بباعث مشترك</h3>
+<p>تُعطى إشارة صغيرة في الدخل إلى القاعدة عبر مكثّف (مكثّف الربط). والتغير الصغير في تيار القاعدة يغيّر تيار المجمّع β مرة؛ وهذا التغير يُحدث على \(R_C\) تغيرًا كبيرًا في الجهد. ولأن جهد المجمّع ينخفض عندما يزداد تيار المجمّع يكون <b>الخرج في طور معاكس للدخل</b>.</p>
+<p>للإشارات الصغيرة توجد في جهة الباعث من الترانزستور مقاومة داخلية مقدارها \(r_e = 25\text{ mV} / I_E\). والكسب تقريبًا:</p>
 \[ A_v \approx -\frac{R_C}{r_e + R_E} \]
-<p>\(R_E\) bir kondansatörle köprülenirse (AC için kısa devre olur) kazanç \(-R_C / r_e\)'ye çıkar: çok daha büyük ama transistöre ve sıcaklığa daha bağımlı. Pratik devrelerde çoğu zaman \(R_E\)'nin bir kısmı köprülenmeden bırakılır.</p>
+<p>إذا تجاوزنا \(R_E\) بمكثّف (فيصبح دائرة قصر للتيار المتناوب) يرتفع الكسب إلى \(-R_C / r_e\): أكبر بكثير لكنه أكثر اعتمادًا على الترانزستور والحرارة. وفي الدوائر العملية يُترك غالبًا جزء من \(R_E\) دون تجاوز.</p>
 <div data-hesap="bjt-polarma"></div>`,
         formuller: [
-          { ad: 'Thevenin eşdeğeri', tex: h`V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2}, \qquad R_{TH} = \frac{R_1 R_2}{R_1 + R_2}`, degiskenler: [['R_1', 'VCC ile beyz arasındaki direnç', 'Ω'], ['R_2', 'beyz ile toprak arasındaki direnç', 'Ω']] },
-          { ad: 'Beyz akımı (tam)', tex: h`I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1) R_E}`, degiskenler: [['R_E', 'emiter direnci', 'Ω']] },
-          { ad: 'Emiter akımı (yaklaşık)', tex: h`I_E \approx \frac{V_B - 0{,}7}{R_E}`, degiskenler: [['V_B', 'bölücünün verdiği beyz gerilimi', 'V']], not: 'Bölücü akımı beyz akımından çok büyükse geçerli.' },
-          { ad: 'Kolektör emiter gerilimi', tex: h`V_{CE} = V_{CC} - I_C R_C - I_E R_E`, degiskenler: [['V_{CE}', 'çalışma noktasındaki gerilim', 'V']] },
-          { ad: 'Gerilim kazancı', tex: h`A_v \approx -\frac{R_C}{r_e + R_E}, \qquad r_e = \frac{25\ \text{mV}}{I_E}`, degiskenler: [['r_e', 'küçük sinyal emiter direnci', 'Ω']], not: 'R<sub>E</sub> köprülenirse A<sub>v</sub> ≈ −R<sub>C</sub> / r<sub>e</sub>.' },
+          { ad: 'مكافئ ثيفنن', tex: h`V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2}, \qquad R_{TH} = \frac{R_1 R_2}{R_1 + R_2}`, degiskenler: [['R_1', 'المقاومة بين VCC والقاعدة', 'Ω'], ['R_2', 'المقاومة بين القاعدة والأرضي', 'Ω']] },
+          { ad: 'تيار القاعدة (دقيق)', tex: h`I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1) R_E}`, degiskenler: [['R_E', 'مقاومة الباعث', 'Ω']] },
+          { ad: 'تيار الباعث (تقريبي)', tex: h`I_E \approx \frac{V_B - 0.7}{R_E}`, degiskenler: [['V_B', 'جهد القاعدة الذي يعطيه المقسّم', 'V']], not: 'صالح إذا كان تيار المقسّم أكبر كثيرًا من تيار القاعدة.' },
+          { ad: 'جهد المجمّع والباعث', tex: h`V_{CE} = V_{CC} - I_C R_C - I_E R_E`, degiskenler: [['V_{CE}', 'الجهد عند نقطة العمل', 'V']] },
+          { ad: 'كسب الجهد', tex: h`A_v \approx -\frac{R_C}{r_e + R_E}, \qquad r_e = \frac{25\ \text{mV}}{I_E}`, degiskenler: [['r_e', 'مقاومة الباعث للإشارة الصغيرة', 'Ω']], not: 'إذا تجاوزنا R<sub>E</sub> يكون A<sub>v</sub> ≈ −R<sub>C</sub> / r<sub>e</sub>.' },
         ],
         ornekler: [
-          { soru: h`<p>Şemadaki devrede (VCC = 12 V, R1 = 47 kΩ, R2 = 10 kΩ, RC = 4,7 kΩ, RE = 1 kΩ, β = 100) çalışma noktasını önce yaklaşık, sonra tam yöntemle bul.</p>`, adimlar: [h`Yaklaşık: V<sub>B</sub> = 12 · 10 / 57 = 2,11 V; V<sub>E</sub> = 1,41 V; I<sub>E</sub> = 1,41 mA ≈ I<sub>C</sub>`, h`V<sub>CE</sub> ≈ 12 − 1,41 · (4,7 + 1) = 4,0 V`, h`Tam: V<sub>TH</sub> = 2,11 V, R<sub>TH</sub> = 47k ∥ 10k = 8,25 kΩ`, h`I<sub>B</sub> = (2,11 − 0,7) / (8,25k + 101 · 1k) = 1,41 / 109,25k = 12,9 µA`, h`I<sub>C</sub> = 1,29 mA, I<sub>E</sub> = 1,30 mA; V<sub>CE</sub> = 12 − 1,29 · 4,7 − 1,30 · 1 = 4,66 V`], sonuc: 'I<sub>C</sub> ≈ 1,29 mA, V<sub>CE</sub> ≈ 4,7 V (yaklaşık yöntem %9 farkla 1,41 mA)' },
-          { soru: h`<p>Aynı devrede transistörün β değeri 200 olursa I<sub>C</sub> ne olur? Sabit beyz polarmasıyla karşılaştır.</p>`, adimlar: [h`I<sub>B</sub> = 1,41 / (8,25k + 201 · 1k) = 6,71 µA`, h`I<sub>C</sub> = 200 · 6,71 µA = 1,34 mA`, h`β iki katına çıktı, I<sub>C</sub> yalnızca %4 arttı. Sabit beyz polarmasında I<sub>C</sub> de iki katına çıkardı.`], sonuc: 'I<sub>C</sub> ≈ 1,34 mA: devre β değişimine karşı kararlı' },
-          { soru: h`<p>Bu yükseltecin kazancını R<sub>E</sub> köprülenmemişken ve köprülüyken hesapla.</p>`, adimlar: [h`r<sub>e</sub> = 25 mV / 1,30 mA = 19,2 Ω`, h`Köprülenmemiş: A<sub>v</sub> ≈ −4700 / (19,2 + 1000) = −4,6`, h`Köprülü: A<sub>v</sub> ≈ −4700 / 19,2 = −245`], sonuc: 'Yaklaşık −4,6 ve −245' },
+          { soru: h`<p>في الدائرة المرسومة (VCC = 12 V، R1 = 47 kΩ، R2 = 10 kΩ، RC = 4.7 kΩ، RE = 1 kΩ، β = 100) أوجد نقطة العمل بالطريقة التقريبية أولًا، ثم بالطريقة الدقيقة.</p>`, adimlar: [h`التقريبية: V<sub>B</sub> = 12 · 10 / 57 = 2.11 V؛ وV<sub>E</sub> = 1.41 V؛ وI<sub>E</sub> = 1.41 mA ≈ I<sub>C</sub>`, h`V<sub>CE</sub> ≈ 12 − 1.41 · (4.7 + 1) = 4.0 V`, h`الدقيقة: V<sub>TH</sub> = 2.11 V، وR<sub>TH</sub> = 47k ∥ 10k = 8.25 kΩ`, h`I<sub>B</sub> = (2.11 − 0.7) / (8.25k + 101 · 1k) = 1.41 / 109.25k = 12.9 µA`, h`I<sub>C</sub> = 1.29 mA, I<sub>E</sub> = 1.30 mA؛ V<sub>CE</sub> = 12 − 1.29 · 4.7 − 1.30 · 1 = 4.66 V`], sonuc: 'I<sub>C</sub> ≈ 1.29 mA، وV<sub>CE</sub> ≈ 4.7 V (والطريقة التقريبية تعطي 1.41 mA بفرق 9%)' },
+          { soru: h`<p>إذا صارت قيمة β للترانزستور في الدائرة نفسها 200 فماذا يصبح I<sub>C</sub>؟ قارن بالانحياز بقاعدة ثابتة.</p>`, adimlar: [h`I<sub>B</sub> = 1.41 / (8.25k + 201 · 1k) = 6.71 µA`, h`I<sub>C</sub> = 200 · 6.71 µA = 1.34 mA`, h`تضاعفت β، ولم يزد I<sub>C</sub> إلا 4%. أما في الانحياز بقاعدة ثابتة فكان I<sub>C</sub> سيتضاعف أيضًا.`], sonuc: 'I<sub>C</sub> ≈ 1.34 mA: الدائرة مستقرة في وجه تغيّر β' },
+          { soru: h`<p>احسب كسب هذا المضخّم بلا تجاوز لـ R<sub>E</sub> ومع تجاوزها.</p>`, adimlar: [h`r<sub>e</sub> = 25 mV / 1.30 mA = 19.2 Ω`, h`بلا تجاوز: A<sub>v</sub> ≈ −4700 / (19.2 + 1000) = −4.6`, h`مع التجاوز: A<sub>v</sub> ≈ −4700 / 19.2 = −245`], sonuc: 'نحو −4.6 و−245' },
         ],
         odevler: [
-          { soru: h`<p>VCC = 9 V, R1 = 33 kΩ, R2 = 10 kΩ, RE = 680 Ω, RC = 2,2 kΩ. Yaklaşık yöntemle I<sub>C</sub> ve V<sub>CE</sub>'yi bul.</p>`, cevap: 'I<sub>C</sub> ≈ 2,05 mA; V<sub>CE</sub> ≈ 3,1 V', cozum: [h`V<sub>B</sub> = 9 · 10 / 43 = 2,09 V; V<sub>E</sub> = 1,39 V`, h`I<sub>E</sub> = 1,39 / 680 = 2,05 mA ≈ I<sub>C</sub>`, h`V<sub>CE</sub> = 9 − 2,05 · (2,2 + 0,68) = 3,1 V`], zorluk: 'kolay' },
-          { soru: h`<p>Aynı devreyi β = 150 ile tam yöntemle çöz.</p>`, cevap: 'I<sub>C</sub> ≈ 1,89 mA; V<sub>CE</sub> ≈ 3,5 V', cozum: [h`V<sub>TH</sub> = 2,09 V; R<sub>TH</sub> = 33k ∥ 10k = 7,67 kΩ`, h`I<sub>B</sub> = 1,39 / (7,67k + 151 · 0,68k) = 1,39 / 110,35k = 12,6 µA`, h`I<sub>C</sub> = 150 · 12,6 µA = 1,89 mA; I<sub>E</sub> = 1,91 mA`, h`V<sub>CE</sub> = 9 − 1,89 · 2,2 − 1,91 · 0,68 = 3,54 V`], zorluk: 'orta' },
-          { soru: h`<p>Önceki ödevdeki değerlerle kazancı R<sub>E</sub> köprülenmemiş ve köprülü olarak hesapla.</p>`, cevap: 'Yaklaşık −3,2 ve −168', cozum: [h`r<sub>e</sub> = 25 mV / 1,91 mA = 13,1 Ω`, h`Köprülenmemiş: −2200 / (13,1 + 680) = −3,17`, h`Köprülü: −2200 / 13,1 = −168`], zorluk: 'orta' },
-          { soru: h`<p>12 V'luk bir besleme ile I<sub>C</sub> = 2 mA olan bir yükselteç tasarla: V<sub>E</sub> = V<sub>CC</sub>/10, V<sub>CE</sub> ≈ 6 V, β<sub>min</sub> = 100 ve bölücü akımı beyz akımının 10 katı olsun. Dirençleri standart değerlere yuvarla.</p>`, cevap: 'R<sub>E</sub> ≈ 620 Ω, R<sub>C</sub> ≈ 2,4 kΩ, R2 = 10 kΩ, R1 = 47 kΩ', cozum: [h`V<sub>E</sub> = 1,2 V → R<sub>E</sub> = 1,2 / 2 mA = 600 Ω → 620 Ω`, h`R<sub>C</sub> üzerinde 12 − 6 − 1,2 = 4,8 V → R<sub>C</sub> = 4,8 / 2 mA = 2,4 kΩ`, h`V<sub>B</sub> = 1,2 + 0,7 = 1,9 V; I<sub>B</sub> = 2 mA / 100 = 20 µA; bölücü akımı 200 µA`, h`R<sub>2</sub> = 1,9 / 0,2 mA = 9,5 kΩ → 10 kΩ`, h`R<sub>1</sub>'den bölücü akımı ile beyz akımı birlikte geçer: (12 − 1,9) / 0,22 mA = 45,9 kΩ → 47 kΩ`], zorluk: 'zor' },
+          { soru: h`<p>VCC = 9 V، وR1 = 33 kΩ، وR2 = 10 kΩ، وRE = 680 Ω، وRC = 2.2 kΩ. أوجد I<sub>C</sub> وV<sub>CE</sub> بالطريقة التقريبية.</p>`, cevap: 'I<sub>C</sub> ≈ 2.05 mA؛ V<sub>CE</sub> ≈ 3.1 V', cozum: [h`V<sub>B</sub> = 9 · 10 / 43 = 2.09 V؛ V<sub>E</sub> = 1.39 V`, h`I<sub>E</sub> = 1.39 / 680 = 2.05 mA ≈ I<sub>C</sub>`, h`V<sub>CE</sub> = 9 − 2.05 · (2.2 + 0.68) = 3.1 V`], zorluk: 'kolay' },
+          { soru: h`<p>حلّ الدائرة نفسها بالطريقة الدقيقة مع β = 150.</p>`, cevap: 'I<sub>C</sub> ≈ 1.89 mA؛ V<sub>CE</sub> ≈ 3.5 V', cozum: [h`V<sub>TH</sub> = 2.09 V؛ R<sub>TH</sub> = 33k ∥ 10k = 7.67 kΩ`, h`I<sub>B</sub> = 1.39 / (7.67k + 151 · 0.68k) = 1.39 / 110.35k = 12.6 µA`, h`I<sub>C</sub> = 150 · 12.6 µA = 1.89 mA؛ I<sub>E</sub> = 1.91 mA`, h`V<sub>CE</sub> = 9 − 1.89 · 2.2 − 1.91 · 0.68 = 3.54 V`], zorluk: 'orta' },
+          { soru: h`<p>بقيم الواجب السابق احسب الكسب بلا تجاوز لـ R<sub>E</sub> ومع تجاوزها.</p>`, cevap: 'نحو −3.2 و−168', cozum: [h`r<sub>e</sub> = 25 mV / 1.91 mA = 13.1 Ω`, h`بلا تجاوز: −2200 / (13.1 + 680) = −3.17`, h`مع التجاوز: −2200 / 13.1 = −168`], zorluk: 'orta' },
+          { soru: h`<p>صمّم مضخّمًا بتغذية 12 V وI<sub>C</sub> = 2 mA: ليكن V<sub>E</sub> = V<sub>CC</sub>/10، وV<sub>CE</sub> ≈ 6 V، وβ<sub>min</sub> = 100، وتيار المقسّم 10 أضعاف تيار القاعدة. قرّب المقاومات إلى قيم قياسية.</p>`, cevap: 'R<sub>E</sub> ≈ 620 Ω, R<sub>C</sub> ≈ 2.4 kΩ, R2 = 10 kΩ, R1 = 47 kΩ', cozum: [h`V<sub>E</sub> = 1.2 V → R<sub>E</sub> = 1.2 / 2 mA = 600 Ω → 620 Ω`, h`على R<sub>C</sub>: 12 − 6 − 1.2 = 4.8 V → R<sub>C</sub> = 4.8 / 2 mA = 2.4 kΩ`, h`V<sub>B</sub> = 1.2 + 0.7 = 1.9 V؛ وI<sub>B</sub> = 2 mA / 100 = 20 µA؛ وتيار المقسّم 200 µA`, h`R<sub>2</sub> = 1.9 / 0.2 mA = 9.5 kΩ → 10 kΩ`, h`في R<sub>1</sub> يمرّ تيار المقسّم وتيار القاعدة معًا: (12 − 1.9) / 0.22 mA = 45.9 kΩ → 47 kΩ`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'Sabit beyz polarmasının en büyük sorunu nedir?', c: ['Çok direnç gerektirmesi', 'Çalışma noktasının β\'ya bağlı olması', 'Transistörü bozması', 'Kazancının çok düşük olması'], d: 1, a: 'I<sub>C</sub> = β · I<sub>B</sub>; β değişirse çalışma noktası kayar.' },
-          { s: 'Emiter direnci (R<sub>E</sub>) eklemek ne sağlar?', c: ['Daha yüksek kazanç', 'β ve sıcaklık değişimlerine karşı kararlılık', 'Daha az direnç', 'Doyum'], d: 1, a: 'Emiter akımı V<sub>E</sub> / R<sub>E</sub> ile belirlenir, β\'dan neredeyse bağımsız olur.' },
-          { s: 'Ortak emiterli yükseltecin çıkışı girişe göre nasıldır?', c: ['Aynı fazda', 'Ters fazda', 'Çift frekanslı', 'Hep sıfır'], d: 1, a: 'Kolektör akımı artınca kolektör gerilimi düşer; kazanç eksi işaretlidir.' },
+          { s: 'ما أكبر مشكلة في الانحياز بقاعدة ثابتة؟', c: ['أنه يحتاج إلى مقاومات كثيرة', 'أن نقطة العمل تتوقف على β', 'أنه يتلف الترانزستور', 'أن كسبه منخفض جدًا'], d: 1, a: 'I<sub>C</sub> = β · I<sub>B</sub>؛ فإذا تغيّرت β انزاحت نقطة العمل.' },
+          { s: 'ماذا تحقق إضافة مقاومة الباعث (R<sub>E</sub>)؟', c: ['كسبًا أعلى', 'استقرارًا في وجه تغيّرات β والحرارة', 'مقاومات أقل', 'الإشباع'], d: 1, a: 'يتحدد تيار الباعث بـ V<sub>E</sub> / R<sub>E</sub> ويصبح شبه مستقل عن β.' },
+          { s: 'كيف يكون خرج المضخّم بباعث مشترك بالنسبة إلى الدخل؟', c: ['في الطور نفسه', 'في طور معاكس', 'بضعف التردد', 'صفرًا دائمًا'], d: 1, a: 'عندما يزداد تيار المجمّع ينخفض جهد المجمّع؛ فالكسب بإشارة سالبة.' },
         ],
       },
     ],

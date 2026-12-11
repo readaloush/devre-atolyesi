@@ -3,133 +3,133 @@
   'use strict';
   const h = String.raw;
   window.DA.paket({
-    no: 7, id: 'op-amp', ad: 'İşlemsel yükselteçler (op-amp)',
-    ozet: 'İki kuralla çözülen entegre: karşılaştırıcı, eviren ve evirmeyen yükselteç, gerilim izleyici, toplayıcı ve fark yükselteci.',
+    no: 7, id: 'op-amp', ad: 'المضخّمات العملياتية (op-amp)',
+    ozet: 'دائرة متكاملة تُحل بقاعدتين: المقارِن، والمضخّم العاكس وغير العاكس، وتابع الجهد، والجامع، ومضخّم الفرق.',
     dersler: [
       {
-        id: 'ideal-op-amp', ad: 'İdeal op-amp ve karşılaştırıcı', sure: 35, kisa: 'İki altın kural, açık çevrim ve karşılaştırıcı',
-        hedefler: ['Op-amp\'ın uçlarını ve beslemesini tanımak', 'Açık çevrim kazancının ne kadar büyük olduğunu ve sonucunu anlamak', 'İdeal op-amp\'ın iki kuralını öğrenmek', 'Op-amp\'ı karşılaştırıcı olarak kullanmak ve gerçek op-amp sınırlarını bilmek'],
+        id: 'ideal-op-amp', ad: 'المضخّم العملياتي المثالي والمقارِن', sure: 35, kisa: 'القاعدتان الذهبيتان، والحلقة المفتوحة، والمقارِن',
+        hedefler: ['التعرّف على أطراف المضخّم العملياتي وتغذيته', 'فهم مقدار كسب الحلقة المفتوحة ونتيجته', 'تعلّم القاعدتين للمضخّم العملياتي المثالي', 'استخدام المضخّم العملياتي مقارِنًا ومعرفة حدود المضخّمات الحقيقية'],
         anlatim: h`
-<p><b>İşlemsel yükselteç</b> (op-amp), iki girişi arasındaki farkı çok büyük bir kazançla yükselten bir entegredir. İçinde onlarca transistör vardır, ama onu kullanmak için içini bilmen gerekmez: iki basit kural yeter.</p>
-<h3>Uçlar</h3>
-<ul><li><b>Evirmeyen giriş (+)</b> ve <b>eviren giriş (−)</b>.</li><li><b>Çıkış</b>.</li><li><b>Besleme uçları</b>: simetrik besleme (+12 V ve −12 V) ya da tek besleme (+5 V ve 0 V). Şemalarda besleme uçları çoğu zaman çizilmez ama her zaman bağlıdır.</li></ul>
-<h3>Açık çevrim kazancı</h3>
-<p>Geri besleme yokken çıkış, girişler arasındaki farkın \(A\) katıdır: \(V_{çıkış} = A\,(V_+ - V_-)\). \(A\) yüz binler, hatta milyonlar mertebesindedir. Girişler arasında yalnızca 1 mV fark bile çıkışı yüzlerce volta götürmek ister; çıkış besleme gerilimini aşamayacağı için hemen beslemenin bir ucuna yapışır. Buna <b>doyum</b> denir.</p>
-<h3>Karşılaştırıcı</h3>
-<p>Bu davranış doğrudan kullanılabilir: artı giriş eksi girişten büyükse çıkış üst beslemeye, küçükse alt beslemeye gider. Bir gerilim bir referansı geçti mi sorusunu yanıtlayan bu devreye <b>karşılaştırıcı</b> denir.</p>
-<figure data-devre="karsilastirici" data-yazi="Eksi girişte 2,5 V referans, artı girişte potansiyometre (3,5 V). Artı giriş büyük olduğu için çıkış 5 V ve LED yanıyor. Çizim aracında sürgüyü %50'nin altına çek."></figure>
-<div class="kutu ipucu"><b>Gürültü ve histerezis</b>Yavaş değişen ve gürültülü bir sinyal referansın çevresinde dolaşırken karşılaştırıcının çıkışı defalarca hızla değişir. Çıkıştan artı girişe küçük bir pozitif geri besleme eklemek, açma ve kapama eşiklerini birbirinden ayırır (histerezis). Bu devreye Schmitt tetikleyici denir.</div>
-<h3>Negatif geri besleme ve iki altın kural</h3>
-<p>Çıkıştan eksi girişe bir bağlantı (doğrudan ya da dirençlerle) kurulursa op-amp kendini dengeler: çıkış, eksi giriş artı girişe eşit olana kadar değişir. Bu durumda ideal op-amp iki kuralla çözülür:</p>
-<ol><li><b>Girişler akım çekmez.</b> Giriş dirençleri çok yüksektir.</li><li><b>Negatif geri besleme varken \(V_- = V_+\) olur.</b> Op-amp çıkışını bu eşitliği sağlayacak şekilde ayarlar.</li></ol>
-<p>Bir sonraki dersteki bütün yükselteçler yalnızca bu iki kural ve Ohm yasasıyla çözülür. Karşılaştırıcıda geri besleme olmadığı için ikinci kural geçerli değildir.</p>
-<h3>Gerçek op-amp'ların sınırları</h3>
-<ul><li><b>Çıkış salınımı</b>: LM358 gibi eski op-amp'ların çıkışı üst beslemeye yaklaşık 1,5 V kadar yaklaşabilir. Çıkışı ve girişi beslemenin uçlarına kadar gidebilenlere <b>rail-to-rail</b> denir (MCP6002 gibi).</li>
-<li><b>Giriş aralığı</b>: girişlerin çalışabildiği gerilim aralığı da sınırlıdır; datasheet'te "input common mode range" olarak verilir.</li>
-<li><b>Kazanç bant genişliği çarpımı</b> (GBW): kapalı çevrim kazancı ile kullanılabilir frekansın çarpımı yaklaşık sabittir. 1 MHz GBW'lu bir op-amp 100 kazançla yaklaşık 10 kHz'e kadar iyi çalışır.</li>
-<li><b>Yükselme hızı</b> (slew rate): çıkışın saniyede en fazla kaç volt değişebildiği.</li></ul>`,
+<p><b>المضخّم العملياتي</b> (op-amp) دائرة متكاملة تكبّر الفرق بين دخليها بكسب كبير جدًا. في داخله عشرات الترانزستورات، لكنك لا تحتاج إلى معرفة ما بداخله لتستخدمه: تكفي قاعدتان بسيطتان.</p>
+<h3>الأطراف</h3>
+<ul><li><b>الدخل غير العاكس (+)</b> و<b>الدخل العاكس (−)</b>.</li><li><b>الخرج</b>.</li><li><b>طرفا التغذية</b>: تغذية متناظرة (+12 V و−12 V) أو تغذية أحادية (+5 V و0 V). وفي المخططات لا يُرسم طرفا التغذية في أغلب الأحيان، لكنهما موصولان دائمًا.</li></ul>
+<h3>كسب الحلقة المفتوحة</h3>
+<p>في غياب التغذية الراجعة يكون الخرج \(A\) ضعف الفرق بين الدخلين: \(V_{out} = A\,(V_+ - V_-)\). و\(A\) بمرتبة مئات الآلاف بل الملايين. فحتى فرق 1 mV فقط بين الدخلين يريد أن يأخذ الخرج إلى مئات الفولتات؛ ولأن الخرج لا يستطيع تجاوز جهد التغذية يلتصق فورًا بأحد طرفيها. ويسمى هذا <b>الإشباع</b>.</p>
+<h3>المقارِن</h3>
+<p>يمكن استخدام هذا السلوك مباشرة: إذا كان الدخل الموجب أكبر من الدخل السالب ذهب الخرج إلى التغذية العليا، وإن كان أصغر ذهب إلى التغذية الدنيا. وهذه الدائرة التي تجيب عن سؤال "هل تجاوز جهدٌ ما مرجعًا؟" تسمى <b>المقارِن</b>.</p>
+<figure data-devre="karsilastirici" data-yazi="على الدخل السالب مرجع 2.5 V، وعلى الدخل الموجب مقاومة متغيرة (3.5 V). لأن الدخل الموجب أكبر فالخرج 5 V والـ LED يضيء. حرّك المنزلق في أداة الرسم إلى ما دون 50%."></figure>
+<div class="kutu ipucu"><b>الضجيج والتخلّف (histerezis)</b>عندما تحوم إشارة بطيئة التغير وكثيرة الضجيج حول المرجع يتغير خرج المقارِن مرات كثيرة بسرعة. وإضافة تغذية راجعة موجبة صغيرة من الخرج إلى الدخل الموجب تفصل عتبة التشغيل عن عتبة الإطفاء (التخلّف). وتسمى هذه الدائرة قادح شميت (Schmitt trigger).</div>
+<h3>التغذية الراجعة السالبة والقاعدتان الذهبيتان</h3>
+<p>إذا أُقيم وصل من الخرج إلى الدخل السالب (مباشرة أو عبر مقاومات) فإن المضخّم يوازن نفسه: يتغير الخرج حتى يصبح الدخل السالب مساويًا للدخل الموجب. وفي هذه الحالة يُحل المضخّم المثالي بقاعدتين:</p>
+<ol><li><b>الدخلان لا يسحبان تيارًا.</b> فمقاومتا الدخل عاليتان جدًا.</li><li><b>مع التغذية الراجعة السالبة يكون \(V_- = V_+\).</b> فالمضخّم يضبط خرجه بحيث تتحقق هذه المساواة.</li></ol>
+<p>كل المضخّمات في الدرس التالي تُحل بهاتين القاعدتين وقانون أوم فقط. وفي المقارِن لا توجد تغذية راجعة، فلا تصح القاعدة الثانية.</p>
+<h3>حدود المضخّمات العملياتية الحقيقية</h3>
+<ul><li><b>تأرجح الخرج</b>: خرج المضخّمات القديمة مثل LM358 لا يقترب من التغذية العليا إلا إلى نحو 1.5 V منها. والتي يستطيع خرجها ودخلها الوصول إلى طرفي التغذية تسمى <b>rail-to-rail</b> (مثل MCP6002).</li>
+<li><b>مجال الدخل</b>: مجال الجهد الذي يعمل فيه الدخلان محدود أيضًا؛ ويُعطى في ورقة البيانات باسم "input common mode range".</li>
+<li><b>حاصل ضرب الكسب في عرض النطاق</b> (GBW): حاصل ضرب كسب الحلقة المغلقة في التردد القابل للاستخدام ثابت تقريبًا. فالمضخّم ذو GBW قدره 1 MHz يعمل جيدًا بكسب 100 حتى نحو 10 kHz.</li>
+<li><b>معدّل التغير</b> (slew rate): أكبر عدد من الفولتات يمكن أن يتغيره الخرج في الثانية.</li></ul>`,
         formuller: [
-          { ad: 'Açık çevrim', tex: h`V_{çıkış} = A\,(V_+ - V_-)`, degiskenler: [['A', 'açık çevrim kazancı (10<sup>5</sup> ile 10<sup>6</sup>)', ''], ['V_+, V_-', 'artı ve eksi giriş gerilimleri', 'V']], not: 'Çıkış besleme gerilimlerinin dışına çıkamaz.' },
-          { ad: 'Karşılaştırıcı', tex: h`V_{çıkış} = \begin{cases} V_{doyum+} & V_+ > V_- \\ V_{doyum-} & V_+ < V_- \end{cases}`, degiskenler: [['V_{doyum}', 'çıkışın ulaşabildiği en yüksek ve en düşük gerilim', 'V']] },
-          { ad: 'İdeal kurallar (negatif geri beslemede)', tex: h`I_+ = I_- = 0, \qquad V_- = V_+`, degiskenler: [['I_+, I_-', 'giriş akımları', 'A']] },
-          { ad: 'Kazanç bant genişliği', tex: h`f_{maks} \approx \frac{GBW}{A_{kapalı}}`, degiskenler: [['GBW', 'kazanç bant genişliği çarpımı', 'Hz'], ['A_{kapalı}', 'devrenin kazancı', '']] },
+          { ad: 'الحلقة المفتوحة', tex: h`V_{out} = A\,(V_+ - V_-)`, degiskenler: [['A', 'كسب الحلقة المفتوحة (10<sup>5</sup> إلى 10<sup>6</sup>)', ''], ['V_+, V_-', 'جهدا الدخل الموجب والسالب', 'V']], not: 'لا يستطيع الخرج الخروج عن جهدي التغذية.' },
+          { ad: 'المقارِن', tex: h`V_{out} = \begin{cases} V_{sat+} & V_+ > V_- \\ V_{sat-} & V_+ < V_- \end{cases}`, degiskenler: [['V_{sat}', 'أعلى جهد وأدنى جهد يستطيع الخرج بلوغه', 'V']] },
+          { ad: 'القاعدتان المثاليتان (مع التغذية الراجعة السالبة)', tex: h`I_+ = I_- = 0, \qquad V_- = V_+`, degiskenler: [['I_+, I_-', 'تيارا الدخل', 'A']] },
+          { ad: 'عرض النطاق والكسب', tex: h`f_{max} \approx \frac{GBW}{A_{cl}}`, degiskenler: [['GBW', 'حاصل ضرب الكسب في عرض النطاق', 'Hz'], ['A_{cl}', 'كسب الدائرة', '']] },
         ],
         ornekler: [
-          { soru: h`<p>Açık çevrim kazancı 100 000 olan bir op-amp ±12 V ile besleniyor. Girişler arasındaki fark 50 µV ve 1 mV iken çıkış ne olur?</p>`, adimlar: [h`50 µV: V<sub>çıkış</sub> = 100 000 · 50 · 10<sup>−6</sup> = 5 V`, h`1 mV: hesap 100 V verir; çıkış besleme sınırına yapışır: yaklaşık +12 V (doyum)`], sonuc: '5 V ve doyum (yaklaşık 12 V)' },
-          { soru: h`<p>Karşılaştırıcı devresinde (eksi giriş 2,5 V, 0 ile 5 V besleme) potansiyometre 3,5 V ve 1,5 V verirken çıkış ve LED ne olur?</p>`, adimlar: [h`3,5 V > 2,5 V: çıkış üst doyum, 5 V; LED yanar`, h`1,5 V < 2,5 V: çıkış 0 V; LED söner`], sonuc: 'Eşik 2,5 V: üstünde yanıyor, altında sönük' },
-          { soru: h`<p>GBW değeri 1 MHz olan bir op-amp ile kazancı 100 olan bir yükselteç kuruluyor. Yaklaşık hangi frekansa kadar kullanılabilir?</p>`, adimlar: [h`f ≈ GBW / kazanç = 1 MHz / 100 = 10 kHz`, h`Ses için (20 kHz) yetersiz kalabilir; daha yüksek GBW'lu bir op-amp ya da iki kat seçilir`], sonuc: 'Yaklaşık 10 kHz' },
+          { soru: h`<p>مضخّم عملياتي كسب حلقته المفتوحة 100 000 ويتغذى بـ ±12 V. ماذا يكون الخرج حين يكون الفرق بين الدخلين 50 µV ثم 1 mV؟</p>`, adimlar: [h`50 µV: V<sub>out</sub> = 100 000 · 50 · 10<sup>−6</sup> = 5 V`, h`1 mV: الحساب يعطي 100 V؛ فيلتصق الخرج بحد التغذية: نحو +12 V (إشباع)`], sonuc: '5 V والإشباع (نحو 12 V)' },
+          { soru: h`<p>في دائرة المقارِن (الدخل السالب 2.5 V، والتغذية بين 0 و5 V) ماذا يكون الخرج والـ LED حين تعطي المقاومة المتغيرة 3.5 V ثم 1.5 V؟</p>`, adimlar: [h`3.5 V > 2.5 V: الخرج في الإشباع الأعلى، 5 V؛ والـ LED يضيء`, h`1.5 V < 2.5 V: الخرج 0 V؛ والـ LED ينطفئ`], sonuc: 'العتبة 2.5 V: فوقها يضيء، وتحتها ينطفئ' },
+          { soru: h`<p>يُبنى بمضخّم عملياتي قيمة GBW فيه 1 MHz مضخّم كسبه 100. حتى أي تردد تقريبًا يمكن استخدامه؟</p>`, adimlar: [h`f ≈ GBW / الكسب = 1 MHz / 100 = 10 kHz`, h`قد لا يكفي للصوت (20 kHz)؛ فيُختار مضخّم بـ GBW أعلى أو مرحلتان`], sonuc: 'نحو 10 kHz' },
         ],
         odevler: [
-          { soru: h`<p>0 ile 5 V beslemeli bir karşılaştırıcıda V<sub>+</sub> = 2,0 V, V<sub>−</sub> = 2,1 V. Çıkış nedir?</p>`, cevap: 'Yaklaşık 0 V (alt doyum)', cozum: [h`V<sub>+</sub> < V<sub>−</sub>, fark −0,1 V; kazançla çarpılınca çok büyük eksi bir değer`, h`Çıkış alt beslemeye gider: yaklaşık 0 V`], zorluk: 'kolay' },
-          { soru: h`<p>Karanlıkta LED yakan bir devre tasarla: LDR üstte, 10 kΩ altta bir bölücü ve bir referans gerilimi var. Bölücü ve referans op-amp'ın hangi girişlerine bağlanmalı?</p>`, cevap: 'Bölücü eksi girişe, referans artı girişe', cozum: [h`LDR üstteyken karanlıkta LDR'nin direnci büyür, bölücü çıkışı düşer.`, h`Karanlıkta çıkışın yüksek olmasını istiyoruz: V<sub>+</sub> > V<sub>−</sub> olmalı.`, h`Referans (örneğin 1 V) artı girişe, bölücü eksi girişe bağlanır. Karanlıkta bölücü 1 V'un altına düşünce çıkış yükselir ve LED yanar.`], zorluk: 'orta' },
-          { soru: h`<p>TL072'nin GBW değeri yaklaşık 3 MHz. Kazancı 30 olan bir ses yükseltecinde yaklaşık bant genişliği nedir?</p>`, cevap: 'Yaklaşık 100 kHz', cozum: [h`3 MHz / 30 = 100 kHz; ses bandı (20 kHz) için yeterli`], zorluk: 'kolay' },
-          { soru: h`<p>5 V ile beslenen bir LM358'in çıkışı en fazla yaklaşık 3,5 V'a çıkabiliyor. Bu çıkış 5 V'luk bir mikrodenetleyicinin dijital girişine bağlanırsa sorun olur mu?</p>`, cevap: 'Sınırda; rail-to-rail bir op-amp ya da karşılaştırıcı daha güvenli.', cozum: [h`5 V'luk CMOS girişler çoğu zaman 0,7 · 5 = 3,5 V'un üstünü "1" sayar.`, h`3,5 V tam sınırda; sıcaklık ve yükle biraz düşerse "1" okunmayabilir.`, h`Rail-to-rail çıkışlı bir op-amp (MCP6002) ya da açık kolektörlü bir karşılaştırıcı (LM393) ve yukarı çekme direnci kullanılır.`], zorluk: 'orta' },
+          { soru: h`<p>في مقارِن تغذيته بين 0 و5 V يكون V<sub>+</sub> = 2.0 V وV<sub>−</sub> = 2.1 V. ما الخرج؟</p>`, cevap: 'نحو 0 V (الإشباع الأدنى)', cozum: [h`V<sub>+</sub> < V<sub>−</sub>، والفرق −0.1 V؛ وعند ضربه في الكسب تخرج قيمة سالبة كبيرة جدًا`, h`يذهب الخرج إلى التغذية الدنيا: نحو 0 V`], zorluk: 'kolay' },
+          { soru: h`<p>صمّم دائرة تضيء LED في الظلام: لديك مقسّم فيه LDR في الأعلى و10 kΩ في الأسفل، وجهد مرجعي. بأي دخلين للمضخّم يجب أن يوصل المقسّم والمرجع؟</p>`, cevap: 'المقسّم بالدخل السالب، والمرجع بالدخل الموجب', cozum: [h`حين تكون LDR في الأعلى تكبر مقاومتها في الظلام فينخفض خرج المقسّم.`, h`نريد أن يكون الخرج مرتفعًا في الظلام: فيجب أن يكون V<sub>+</sub> > V<sub>−</sub>.`, h`يوصل المرجع (مثلًا 1 V) بالدخل الموجب، والمقسّم بالدخل السالب. وفي الظلام حين ينزل المقسّم تحت 1 V يرتفع الخرج ويضيء الـ LED.`], zorluk: 'orta' },
+          { soru: h`<p>قيمة GBW للمضخّم TL072 نحو 3 MHz. ما عرض النطاق التقريبي لمضخّم صوت كسبه 30؟</p>`, cevap: 'نحو 100 kHz', cozum: [h`3 MHz / 30 = 100 kHz؛ ويكفي لنطاق الصوت (20 kHz)`], zorluk: 'kolay' },
+          { soru: h`<p>خرج LM358 المغذّى بـ 5 V لا يرتفع إلا إلى نحو 3.5 V على الأكثر. هل تحدث مشكلة إذا وُصل هذا الخرج بالدخل الرقمي لمتحكّم دقيق 5 V؟</p>`, cevap: 'على الحد؛ والمضخّم rail-to-rail أو المقارِن أكثر أمانًا.', cozum: [h`مداخل CMOS بجهد 5 V تعتبر في أغلب الأحيان ما فوق 0.7 · 5 = 3.5 V منطق "1".`, h`القيمة 3.5 V على الحد تمامًا؛ وإذا انخفضت قليلًا مع الحرارة والحمل فقد لا يُقرأ "1".`, h`يُستخدم مضخّم خرجه rail-to-rail (MCP6002)، أو مقارِن بمجمّع مفتوح (LM393) مع مقاومة رفع.`], zorluk: 'orta' },
         ],
         test: [
-          { s: 'İdeal op-amp\'ın girişleri ne kadar akım çeker?', c: ['Çıkış akımı kadar', 'Sıfır', 'Beslemenin yarısı kadar', '1 mA'], d: 1, a: 'Birinci kural: girişler akım çekmez.' },
-          { s: 'Negatif geri besleme varken ideal op-amp için hangisi doğrudur?', c: ['V<sub>+</sub> = V<sub>−</sub>', 'V<sub>çıkış</sub> = 0', 'V<sub>+</sub> = 0', 'Çıkış hep doyumdadır'], d: 0, a: 'Op-amp çıkışını iki giriş eşit olacak şekilde ayarlar.' },
-          { s: 'Geri beslemesi olmayan bir op-amp nasıl çalışır?', c: ['Gerilim izleyici gibi', 'Karşılaştırıcı gibi', 'Eviren yükselteç gibi', 'Hiç çalışmaz'], d: 1, a: 'Büyük açık çevrim kazancı yüzünden çıkış beslemenin bir ucuna gider.' },
+          { s: 'كم التيار الذي يسحبه دخلا المضخّم العملياتي المثالي؟', c: ['بقدر تيار الخرج', 'صفر', 'بقدر نصف التغذية', '1 mA'], d: 1, a: 'القاعدة الأولى: الدخلان لا يسحبان تيارًا.' },
+          { s: 'مع التغذية الراجعة السالبة، أي العبارات صحيحة للمضخّم المثالي؟', c: ['V<sub>+</sub> = V<sub>−</sub>', 'V<sub>out</sub> = 0', 'V<sub>+</sub> = 0', 'الخرج دائمًا في الإشباع'], d: 0, a: 'يضبط المضخّم خرجه بحيث يتساوى الدخلان.' },
+          { s: 'كيف يعمل مضخّم عملياتي بلا تغذية راجعة؟', c: ['كتابع جهد', 'كمقارِن', 'كمضخّم عاكس', 'لا يعمل أبدًا'], d: 1, a: 'بسبب كسب الحلقة المفتوحة الكبير يذهب الخرج إلى أحد طرفي التغذية.' },
         ],
       },
       {
-        id: 'temel-yukseltecler', ad: 'Eviren, evirmeyen yükselteç ve gerilim izleyici', sure: 40, kisa: 'İki kuralla kazanç hesabı ve tampon',
-        hedefler: ['Eviren yükseltecin kazancını iki kuraldan türetmek', 'Evirmeyen yükselteci tasarlamak', 'Gerilim izleyicinin neden kullanıldığını anlamak', 'Kırpılma ve tek besleme konularını dikkate almak'],
+        id: 'temel-yukseltecler', ad: 'المضخّم العاكس وغير العاكس وتابع الجهد', sure: 40, kisa: 'حساب الكسب بقاعدتين، والعازل',
+        hedefler: ['اشتقاق كسب المضخّم العاكس من القاعدتين', 'تصميم المضخّم غير العاكس', 'فهم سبب استخدام تابع الجهد', 'مراعاة القصّ والتغذية الأحادية'],
         anlatim: h`
-<h3>Eviren yükselteç</h3>
-<figure data-devre="opamp-eviren" data-yazi="Rgiriş = 10 kΩ, Rf = 100 kΩ: kazanç −10. 1 V giriş −10 V çıkış verir."></figure>
-<p>Artı giriş toprakta (0 V). Negatif geri besleme olduğu için ikinci kurala göre eksi giriş de 0 V'tadır; toprağa bağlı olmadığı hâlde 0 V'ta kaldığı için bu noktaya <b>sanal toprak</b> denir. Girişten gelen akım \(V_{giriş}/R_{giriş}\)'tir. Op-amp girişi akım çekmediği için (birinci kural) bu akımın hepsi \(R_f\)'den çıkışa gider. \(R_f\)'nin bir ucu 0 V'ta olduğu için çıkış:</p>
-\[ V_{çıkış} = -\frac{R_f}{R_{giriş}}\, V_{giriş} \]
-<p>Kazanç eksidir: çıkış girişin tersidir. Kaynağın gördüğü giriş direnci \(R_{giriş}\)'tir.</p>
-<h3>Evirmeyen yükselteç</h3>
-<figure data-devre="opamp-evirmeyen" data-yazi="Rf = 90 kΩ, Rg = 10 kΩ: kazanç 1 + 9 = 10. 0,5 V giriş 5 V çıkış verir."></figure>
-<p>Sinyal artı girişe gelir. Çıkış ile toprak arasındaki \(R_f\) ve \(R_g\) bir gerilim bölücüdür ve eksi girişe çıkışın \(R_g/(R_f + R_g)\) kesrini verir. İkinci kurala göre bu kesir giriş gerilimine eşittir:</p>
-\[ V_{çıkış} = \left(1 + \frac{R_f}{R_g}\right) V_{giriş} \]
-<p>Kazanç her zaman 1 ya da daha büyüktür ve işareti artıdır. Sinyal doğrudan op-amp girişine geldiği için giriş direnci çok yüksektir; zayıf kaynaklar (sensörler) için idealdir.</p>
-<h3>Gerilim izleyici (tampon)</h3>
-<p>\(R_f = 0\) ve \(R_g\) yokken evirmeyen yükseltecin kazancı 1 olur: çıkış girişi izler. Yükseltme yapmayan bu devre neden kullanılır? Çünkü girişi neredeyse hiç akım çekmez, çıkışı ise op-amp'ın verebildiği kadar akım verebilir. Zayıf bir kaynağın gerilimini, kaynağı yüklemeden başka bir devreye aktarır.</p>
-<figure data-devre="opamp-izleyici" data-yazi="Bölücü 2,5 V veriyor. 100 Ω yük doğrudan bağlansaydı bölücü çökerdi; izleyici 25 mA'i kendisi verir, bölücü 2,5 V'ta kalır."></figure>
-<div class="kutu not"><b>Kırpılma</b>Çıkış besleme sınırlarının dışına çıkamaz. ±12 V beslemeli ve kazancı 10 olan bir yükselteçte 1,5 V giriş −15 V istemez; çıkış yaklaşık −12 V'ta kalır ve sinyalin tepesi kesilir. Bu bozulmaya kırpılma denir.</div>
-<div class="kutu ipucu"><b>Tek besleme</b>0 ile 5 V arasında beslenen bir op-amp eksi gerilim üretemez. AC sinyalleri (ses gibi) yükseltirken girişi beslemenin ortasına (2,5 V) taşıyan bir bölücü ve kuplaj kondansatörleri kullanılır; bu orta noktaya da sanal toprak gibi davranılır.</div>
+<h3>المضخّم العاكس</h3>
+<figure data-devre="opamp-eviren" data-yazi="Rin = 10 kΩ وRf = 100 kΩ: الكسب −10. دخل 1 V يعطي خرج −10 V."></figure>
+<p>الدخل الموجب على الأرضي (0 V). ولأن هناك تغذية راجعة سالبة يكون الدخل السالب أيضًا عند 0 V حسب القاعدة الثانية؛ ولأنه يبقى عند 0 V مع أنه غير موصول بالأرضي تسمى هذه النقطة <b>الأرضي الافتراضي</b>. والتيار الآتي من الدخل \(V_{in}/R_{in}\). ولأن دخل المضخّم لا يسحب تيارًا (القاعدة الأولى) يذهب هذا التيار كله عبر \(R_f\) إلى الخرج. ولأن أحد طرفي \(R_f\) عند 0 V يكون الخرج:</p>
+\[ V_{out} = -\frac{R_f}{R_{in}}\, V_{in} \]
+<p>الكسب سالب: الخرج معكوس الدخل. ومقاومة الدخل التي يراها المصدر هي \(R_{in}\).</p>
+<h3>المضخّم غير العاكس</h3>
+<figure data-devre="opamp-evirmeyen" data-yazi="Rf = 90 kΩ وRg = 10 kΩ: الكسب 1 + 9 = 10. دخل 0.5 V يعطي خرج 5 V."></figure>
+<p>تأتي الإشارة إلى الدخل الموجب. والمقاومتان \(R_f\) و\(R_g\) بين الخرج والأرضي مقسّم جهد يعطي الدخل السالب الجزء \(R_g/(R_f + R_g)\) من الخرج. وحسب القاعدة الثانية يساوي هذا الجزء جهد الدخل:</p>
+\[ V_{out} = \left(1 + \frac{R_f}{R_g}\right) V_{in} \]
+<p>الكسب دائمًا 1 أو أكبر وإشارته موجبة. ولأن الإشارة تأتي مباشرة إلى دخل المضخّم تكون مقاومة الدخل عالية جدًا؛ فهو مثالي للمصادر الضعيفة (الحسّاسات).</p>
+<h3>تابع الجهد (العازل)</h3>
+<p>عندما تكون \(R_f = 0\) ولا توجد \(R_g\) يصبح كسب المضخّم غير العاكس 1: الخرج يتبع الدخل. فلماذا تُستخدم هذه الدائرة التي لا تكبّر؟ لأن دخلها لا يكاد يسحب تيارًا، أما خرجها فيعطي من التيار ما يستطيع المضخّم إعطاءه. فهي تنقل جهد مصدر ضعيف إلى دائرة أخرى دون تحميل المصدر.</p>
+<figure data-devre="opamp-izleyici" data-yazi="المقسّم يعطي 2.5 V. لو وُصل حمل 100 Ω مباشرة لانهار المقسّم؛ أما التابع فيعطي الـ 25 mA بنفسه، ويبقى المقسّم عند 2.5 V."></figure>
+<div class="kutu not"><b>القصّ</b>لا يستطيع الخرج الخروج عن حدود التغذية. ففي مضخّم تغذيته ±12 V وكسبه 10 لا يعطي دخل 1.5 V الخرج −15 V المطلوب؛ بل يبقى الخرج عند نحو −12 V وتُقطع قمة الإشارة. ويسمى هذا التشوّه القصّ.</div>
+<div class="kutu ipucu"><b>التغذية الأحادية</b>المضخّم المغذّى بين 0 و5 V لا يستطيع توليد جهد سالب. وعند تكبير إشارات AC (كالصوت) يُستخدم مقسّم ينقل الدخل إلى منتصف التغذية (2.5 V) ومكثّفات ربط؛ ويُعامل هذا المنتصف كأرضي افتراضي أيضًا.</div>
 <div data-hesap="opamp"></div>`,
         formuller: [
-          { ad: 'Eviren yükselteç', tex: h`A_v = \frac{V_{çıkış}}{V_{giriş}} = -\frac{R_f}{R_{giriş}}`, degiskenler: [['R_f', 'geri besleme direnci', 'Ω'], ['R_{giriş}', 'giriş direnci', 'Ω']] },
-          { ad: 'Evirmeyen yükselteç', tex: h`A_v = 1 + \frac{R_f}{R_g}`, degiskenler: [['R_g', 'eksi girişten toprağa direnç', 'Ω']] },
-          { ad: 'Gerilim izleyici', tex: h`V_{çıkış} = V_{giriş}`, degiskenler: [['A_v', 'kazanç = 1', '']] },
-          { ad: 'Desibel cinsinden kazanç', tex: h`A_{dB} = 20 \log_{10} |A_v|`, degiskenler: [['A_{dB}', 'kazanç', 'dB']], not: 'Kazanç 10: 20 dB, kazanç 100: 40 dB.' },
+          { ad: 'المضخّم العاكس', tex: h`A_v = \frac{V_{out}}{V_{in}} = -\frac{R_f}{R_{in}}`, degiskenler: [['R_f', 'مقاومة التغذية الراجعة', 'Ω'], ['R_{in}', 'مقاومة الدخل', 'Ω']] },
+          { ad: 'المضخّم غير العاكس', tex: h`A_v = 1 + \frac{R_f}{R_g}`, degiskenler: [['R_g', 'المقاومة من الدخل السالب إلى الأرضي', 'Ω']] },
+          { ad: 'تابع الجهد', tex: h`V_{out} = V_{in}`, degiskenler: [['A_v', 'الكسب = 1', '']] },
+          { ad: 'الكسب بالديسيبل', tex: h`A_{dB} = 20 \log_{10} |A_v|`, degiskenler: [['A_{dB}', 'الكسب', 'dB']], not: 'الكسب 10: 20 dB، والكسب 100: 40 dB.' },
         ],
         ornekler: [
-          { soru: h`<p>Eviren yükselteçte R<sub>giriş</sub> = 10 kΩ, R<sub>f</sub> = 100 kΩ, besleme ±12 V. Giriş 1 V ve 1,5 V iken çıkış nedir?</p>`, adimlar: [h`Kazanç: −100k / 10k = −10`, h`1 V: V<sub>çıkış</sub> = −10 V`, h`1,5 V: hesap −15 V verir ama besleme −12 V; çıkış yaklaşık −12 V'ta kırpılır`], sonuc: '−10 V ve yaklaşık −12 V (kırpılma)' },
-          { soru: h`<p>Evirmeyen yükselteçte R<sub>g</sub> = 10 kΩ, R<sub>f</sub> = 90 kΩ. 0,5 V giriş için çıkış nedir?</p>`, adimlar: [h`Kazanç: 1 + 90 / 10 = 10`, h`V<sub>çıkış</sub> = 10 · 0,5 = 5 V`], sonuc: '5 V' },
-          { soru: h`<p>Bir mikrofonun 10 mV'luk sinyali 1 V'a yükseltilecek. Evirmeyen yükselteç dirençlerini seç.</p>`, adimlar: [h`Gereken kazanç: 1 / 0,01 = 100`, h`1 + R<sub>f</sub>/R<sub>g</sub> = 100 → R<sub>f</sub>/R<sub>g</sub> = 99`, h`R<sub>g</sub> = 1 kΩ, R<sub>f</sub> = 100 kΩ seçilirse kazanç 101 (yeterince yakın)`], sonuc: 'R<sub>g</sub> = 1 kΩ, R<sub>f</sub> = 100 kΩ' },
+          { soru: h`<p>في مضخّم عاكس R<sub>in</sub> = 10 kΩ وR<sub>f</sub> = 100 kΩ والتغذية ±12 V. ما الخرج حين يكون الدخل 1 V ثم 1.5 V؟</p>`, adimlar: [h`الكسب: −100k / 10k = −10`, h`1 V: V<sub>out</sub> = −10 V`, h`1.5 V: الحساب يعطي −15 V لكن التغذية −12 V؛ فيُقصّ الخرج عند نحو −12 V`], sonuc: '−10 V ونحو −12 V (قصّ)' },
+          { soru: h`<p>في مضخّم غير عاكس R<sub>g</sub> = 10 kΩ وR<sub>f</sub> = 90 kΩ. ما الخرج لدخل 0.5 V؟</p>`, adimlar: [h`الكسب: 1 + 90 / 10 = 10`, h`V<sub>out</sub> = 10 · 0.5 = 5 V`], sonuc: '5 V' },
+          { soru: h`<p>ستُكبَّر إشارة ميكروفون قدرها 10 mV إلى 1 V. اختر مقاومات المضخّم غير العاكس.</p>`, adimlar: [h`الكسب اللازم: 1 / 0.01 = 100`, h`1 + R<sub>f</sub>/R<sub>g</sub> = 100 → R<sub>f</sub>/R<sub>g</sub> = 99`, h`إذا اختيرت R<sub>g</sub> = 1 kΩ وR<sub>f</sub> = 100 kΩ كان الكسب 101 (قريب بما يكفي)`], sonuc: 'R<sub>g</sub> = 1 kΩ, R<sub>f</sub> = 100 kΩ' },
         ],
         odevler: [
-          { soru: h`<p>Eviren yükselteçte R<sub>giriş</sub> = 4,7 kΩ, R<sub>f</sub> = 47 kΩ ve giriş −0,3 V. Çıkış nedir?</p>`, cevap: '+3 V', cozum: [h`Kazanç −10; V<sub>çıkış</sub> = −10 · (−0,3) = 3 V`], zorluk: 'kolay' },
-          { soru: h`<p>Kazancı 11 olan bir evirmeyen yükselteç için R<sub>g</sub> = 10 kΩ ise R<sub>f</sub> ne olmalı?</p>`, cevap: '100 kΩ', cozum: [h`1 + R<sub>f</sub>/10k = 11 → R<sub>f</sub> = 100 kΩ`], zorluk: 'kolay' },
-          { soru: h`<p>Çıkış direnci 10 kΩ olan bir sensör, 5 kΩ gibi davranan bir girişe doğrudan bağlanıyor. Sensörün 3 V'u ne olur? Nasıl düzeltirsin?</p>`, cevap: '1 V\'a düşer; araya gerilim izleyici konur.', cozum: [h`Sensör iç direnci ile giriş bir bölücü oluşturur: 3 · 5 / (10 + 5) = 1 V`, h`Araya bir gerilim izleyici konursa sensör yalnızca op-amp girişini görür (akım çekmez), 3 V korunur; 5 kΩ'luk yükü op-amp sürer.`], zorluk: 'orta' },
-          { soru: h`<p>±12 V beslemeli, kazancı 20 olan evirmeyen bir yükselteçte giriş en fazla kaç volt olabilir ki çıkış kırpılmasın? Çıkış beslemeye 1,5 V kadar yaklaşabiliyorsa?</p>`, cevap: 'İdealde 0,6 V; gerçekte yaklaşık 0,525 V', cozum: [h`İdeal (rail-to-rail): 12 / 20 = 0,6 V`, h`Çıkış en fazla 10,5 V'a çıkabiliyorsa: 10,5 / 20 = 0,525 V`], zorluk: 'orta' },
+          { soru: h`<p>في مضخّم عاكس R<sub>in</sub> = 4.7 kΩ وR<sub>f</sub> = 47 kΩ والدخل −0.3 V. ما الخرج؟</p>`, cevap: '+3 V', cozum: [h`الكسب −10؛ وV<sub>out</sub> = −10 · (−0.3) = 3 V`], zorluk: 'kolay' },
+          { soru: h`<p>لمضخّم غير عاكس كسبه 11، إذا كانت R<sub>g</sub> = 10 kΩ فكم يجب أن تكون R<sub>f</sub>؟</p>`, cevap: '100 kΩ', cozum: [h`1 + R<sub>f</sub>/10k = 11 → R<sub>f</sub> = 100 kΩ`], zorluk: 'kolay' },
+          { soru: h`<p>حسّاس مقاومة خرجه 10 kΩ يوصل مباشرة بدخل يتصرف كمقاومة 5 kΩ. ماذا يحدث للـ 3 V التي يعطيها الحسّاس؟ وكيف تصلح ذلك؟</p>`, cevap: 'تنخفض إلى 1 V؛ ويوضع بينهما تابع جهد.', cozum: [h`المقاومة الداخلية للحسّاس والدخل يكوّنان مقسّمًا: 3 · 5 / (10 + 5) = 1 V`, h`إذا وُضع بينهما تابع جهد فلا يرى الحسّاس إلا دخل المضخّم (لا يسحب تيارًا)، فتُحفظ 3 V؛ ويقود المضخّم الحمل 5 kΩ.`], zorluk: 'orta' },
+          { soru: h`<p>في مضخّم غير عاكس تغذيته ±12 V وكسبه 20، كم فولتًا يمكن أن يكون الدخل على الأكثر كي لا يُقصّ الخرج؟ وماذا لو كان الخرج لا يقترب من التغذية إلا إلى 1.5 V منها؟</p>`, cevap: 'مثاليًا 0.6 V؛ وفي الواقع نحو 0.525 V', cozum: [h`مثاليًا (rail-to-rail): 12 / 20 = 0.6 V`, h`إذا كان الخرج لا يرتفع إلا إلى 10.5 V: 10.5 / 20 = 0.525 V`], zorluk: 'orta' },
         ],
         test: [
-          { s: 'Eviren yükseltecin kazancı nedir?', c: ['1 + R<sub>f</sub>/R<sub>giriş</sub>', '−R<sub>f</sub>/R<sub>giriş</sub>', 'R<sub>giriş</sub>/R<sub>f</sub>', '1'], d: 1, a: 'Sanal toprak ve sıfır giriş akımı kurallarından çıkar.' },
-          { s: 'Gerilim izleyicinin kazancı kaçtır?', c: ['0', '1', '−1', 'Sonsuz'], d: 1, a: 'Çıkış girişi izler; amaç kaynağı yüklememektir.' },
-          { s: 'Evirmeyen yükseltecin giriş direnci nasıldır?', c: ['R<sub>g</sub> kadar', 'Çok yüksek', 'Sıfır', 'R<sub>f</sub> kadar'], d: 1, a: 'Sinyal doğrudan op-amp girişine gelir; giriş akım çekmez.' },
+          { s: 'ما كسب المضخّم العاكس؟', c: ['1 + R<sub>f</sub>/R<sub>in</sub>', '−R<sub>f</sub>/R<sub>in</sub>', 'R<sub>in</sub>/R<sub>f</sub>', '1'], d: 1, a: 'ينتج من قاعدتي الأرضي الافتراضي وانعدام تيار الدخل.' },
+          { s: 'كم كسب تابع الجهد؟', c: ['0', '1', '−1', 'لا نهائي'], d: 1, a: 'الخرج يتبع الدخل؛ والغاية عدم تحميل المصدر.' },
+          { s: 'كيف تكون مقاومة دخل المضخّم غير العاكس؟', c: ['بمقدار R<sub>g</sub>', 'عالية جدًا', 'صفر', 'بمقدار R<sub>f</sub>'], d: 1, a: 'تأتي الإشارة مباشرة إلى دخل المضخّم؛ والدخل لا يسحب تيارًا.' },
         ],
       },
       {
-        id: 'toplayici-ve-fark', ad: 'Toplayıcı ve fark yükselteci', sure: 35, kisa: 'Gerilimleri toplamak, farkını almak ve akım ölçmek',
-        hedefler: ['Toplayıcı yükselteci çözmek ve ağırlıklı toplama yapmak', 'Fark yükseltecinin ortak gerilimi nasıl yok saydığını anlamak', 'Şönt direnci ve fark yükseltecile akım ölçmek', 'Direnç eşleşmesinin önemini bilmek'],
+        id: 'toplayici-ve-fark', ad: 'الجامع ومضخّم الفرق', sure: 35, kisa: 'جمع الجهود، وأخذ فرقها، وقياس التيار',
+        hedefler: ['حل المضخّم الجامع وإجراء جمع موزون', 'فهم كيف يتجاهل مضخّم الفرق الجهد المشترك', 'قياس التيار بمقاومة تحويلة ومضخّم فرق', 'معرفة أهمية تطابق المقاومات'],
         anlatim: h`
-<h3>Toplayıcı</h3>
-<p>Eviren yükselteçte eksi girişe birden fazla giriş direnci bağlanırsa, her girişin akımı sanal toprak noktasında toplanır ve hepsi birlikte \(R_f\)'den geçer:</p>
-\[ V_{çıkış} = -R_f\left(\frac{V_1}{R_1} + \frac{V_2}{R_2} + \dots\right) \]
-<p>Bütün dirençler eşitse çıkış girişlerin toplamının eksisidir: \(-(V_1 + V_2 + \dots)\). Farklı dirençlerle her girişe farklı ağırlık verilir; ses mikserleri ve basit dijital analog çeviriciler bu fikre dayanır. Girişler sanal toprağa bağlandığı için birbirlerini etkilemezler.</p>
-<figure data-devre="toplayici" data-yazi="1 V ve 2 V, eşit 10 kΩ dirençler: çıkış −3 V."></figure>
-<h3>Fark yükselteci</h3>
-<p>Dört dirençle kurulan bu devre iki girişin <b>farkını</b> yükseltir. Bir giriş \(R_1\) üzerinden eksi girişe, diğeri \(R_3\) ve \(R_4\) bölücüsüyle artı girişe bağlanır; geri besleme \(R_2\)'dir. \(R_1 = R_3\) ve \(R_2 = R_4\) seçilirse:</p>
-\[ V_{çıkış} = \frac{R_2}{R_1}\,(V_2 - V_1) \]
-<p>İki girişte ortak olan gerilim (örneğin ikisinde de bulunan 2 V) çıkışa geçmez; yalnızca aradaki fark yükseltilir. Bu, uzun kablolarda iki tele aynı biçimde binen gürültüyü bastırır.</p>
-<div class="kutu not"><b>Direnç eşleşmesi</b>Dirençler arasındaki küçük farklar ortak gerilimin bir kısmının çıkışa sızmasına yol açar. Fark yükselteçlerinde %1 ya da daha iyi toleranslı dirençler kullanılır. Daha hassas işler için üç op-amp'lı <b>enstrümantasyon yükselteçleri</b> (INA128 gibi) hazır entegre olarak bulunur.</div>
-<h3>Akım ölçmek</h3>
-<p>Ölçülecek akımın yoluna küçük bir direnç (<b>şönt</b>, örneğin 0,1 Ω) konur. Üzerindeki gerilim \(V = I \cdot R_{şönt}\) çok küçüktür; fark yükselteciyle büyütülüp ADC ile okunur. Şönt küçük seçilir ki devreye kaybı ve gerilim düşümü az olsun. INA219, INA181 gibi hazır akım ölçme entegreleri de aynı ilkeyle çalışır.</p>`,
+<h3>الجامع</h3>
+<p>إذا وُصلت بالدخل السالب في المضخّم العاكس أكثر من مقاومة دخل واحدة، تُجمع تيارات كل المداخل عند نقطة الأرضي الافتراضي وتمرّ كلها معًا عبر \(R_f\):</p>
+\[ V_{out} = -R_f\left(\frac{V_1}{R_1} + \frac{V_2}{R_2} + \dots\right) \]
+<p>إذا كانت كل المقاومات متساوية فالخرج سالب مجموع المداخل: \(-(V_1 + V_2 + \dots)\). وبمقاومات مختلفة يُعطى كل دخل وزنًا مختلفًا؛ وعلى هذه الفكرة تقوم خلّاطات الصوت والمحوّلات الرقمية التماثلية البسيطة. ولأن المداخل موصولة بالأرضي الافتراضي لا يؤثر بعضها في بعض.</p>
+<figure data-devre="toplayici" data-yazi="1 V و2 V، ومقاومات متساوية 10 kΩ: الخرج −3 V."></figure>
+<h3>مضخّم الفرق</h3>
+<p>هذه الدائرة المبنية بأربع مقاومات تكبّر <b>الفرق</b> بين الدخلين. يوصل أحد الدخلين عبر \(R_1\) بالدخل السالب، والآخر بالدخل الموجب عبر المقسّم \(R_3\) و\(R_4\)؛ والتغذية الراجعة \(R_2\). وإذا اختيرت \(R_1 = R_3\) و\(R_2 = R_4\):</p>
+\[ V_{out} = \frac{R_2}{R_1}\,(V_2 - V_1) \]
+<p>الجهد المشترك بين الدخلين (مثل 2 V موجودة في كليهما) لا يمرّ إلى الخرج؛ ولا يُكبَّر إلا الفرق بينهما. وهذا يخمد الضجيج الذي يركب السلكين بالشكل نفسه في الأسلاك الطويلة.</p>
+<div class="kutu not"><b>تطابق المقاومات</b>الفروق الصغيرة بين المقاومات تسمح بتسرّب جزء من الجهد المشترك إلى الخرج. وفي مضخّمات الفرق تُستخدم مقاومات سماحيتها 1% أو أفضل. وللأعمال الأدق توجد <b>مضخّمات القياس</b> بثلاثة مضخّمات عملياتية (مثل INA128) دوائرَ متكاملة جاهزة.</div>
+<h3>قياس التيار</h3>
+<p>توضع في مسار التيار المراد قياسه مقاومة صغيرة (<b>تحويلة</b>، shunt، مثلًا 0.1 Ω). والجهد عليها \(V = I \cdot R_{sh}\) صغير جدًا؛ فيُكبَّر بمضخّم فرق ويُقرأ بـ ADC. وتُختار التحويلة صغيرة كي يكون فقدها وهبوط الجهد عليها في الدائرة قليلين. ودوائر قياس التيار الجاهزة مثل INA219 وINA181 تعمل بالمبدأ نفسه.</p>`,
         formuller: [
-          { ad: 'Toplayıcı', tex: h`V_{çıkış} = -R_f\left(\frac{V_1}{R_1} + \frac{V_2}{R_2} + \dots + \frac{V_n}{R_n}\right)`, degiskenler: [['R_k', 'k. girişin direnci', 'Ω']], not: 'Eşit dirençlerde −(V<sub>1</sub> + V<sub>2</sub> + ...).' },
-          { ad: 'Fark yükselteci', tex: h`V_{çıkış} = \frac{R_2}{R_1}\,(V_2 - V_1)`, degiskenler: [['V_1', 'eksi tarafa giden giriş', 'V'], ['V_2', 'artı tarafa giden giriş', 'V']], not: 'R<sub>1</sub> = R<sub>3</sub> ve R<sub>2</sub> = R<sub>4</sub> olmalı.' },
-          { ad: 'Şönt gerilimi', tex: h`V_{şönt} = I \cdot R_{şönt}`, degiskenler: [['R_{şönt}', 'akım ölçme direnci', 'Ω']] },
+          { ad: 'الجامع', tex: h`V_{out} = -R_f\left(\frac{V_1}{R_1} + \frac{V_2}{R_2} + \dots + \frac{V_n}{R_n}\right)`, degiskenler: [['R_k', 'مقاومة الدخل رقم k', 'Ω']], not: 'مع مقاومات متساوية −(V<sub>1</sub> + V<sub>2</sub> + ...).' },
+          { ad: 'مضخّم الفرق', tex: h`V_{out} = \frac{R_2}{R_1}\,(V_2 - V_1)`, degiskenler: [['V_1', 'الدخل الذاهب إلى الجهة السالبة', 'V'], ['V_2', 'الدخل الذاهب إلى الجهة الموجبة', 'V']], not: 'يجب أن تكون R<sub>1</sub> = R<sub>3</sub> وR<sub>2</sub> = R<sub>4</sub>.' },
+          { ad: 'جهد التحويلة', tex: h`V_{sh} = I \cdot R_{sh}`, degiskenler: [['R_{sh}', 'مقاومة قياس التيار', 'Ω']] },
         ],
         ornekler: [
-          { soru: h`<p>Toplayıcıda V<sub>1</sub> = 1 V, V<sub>2</sub> = 2 V, bütün dirençler 10 kΩ. Çıkış nedir?</p>`, adimlar: [h`V<sub>çıkış</sub> = −10k · (1/10k + 2/10k) = −(1 + 2)`, h`= −3 V`], sonuc: '−3 V' },
-          { soru: h`<p>R<sub>1</sub> = 10 kΩ, R<sub>2</sub> = 20 kΩ, R<sub>f</sub> = 10 kΩ; V<sub>1</sub> = 1 V, V<sub>2</sub> = 2 V. Çıkış nedir?</p>`, adimlar: [h`V<sub>1</sub>'in katkısı: −(10k/10k) · 1 = −1 V`, h`V<sub>2</sub>'nin katkısı: −(10k/20k) · 2 = −1 V`, h`Toplam: −2 V`], sonuc: '−2 V: ikinci girişin ağırlığı yarıdır' },
-          { soru: h`<p>0,1 Ω şönt üzerinden 2 A geçiyor. Kazancı 10 olan fark yükselteci çıkışı nedir?</p>`, adimlar: [h`V<sub>şönt</sub> = 2 · 0,1 = 0,2 V`, h`V<sub>çıkış</sub> = 10 · 0,2 = 2 V`, h`Şöntte harcanan güç: 2² · 0,1 = 0,4 W (1 W şönt seçilir)`], sonuc: '2 V' },
+          { soru: h`<p>في الجامع V<sub>1</sub> = 1 V وV<sub>2</sub> = 2 V وكل المقاومات 10 kΩ. ما الخرج؟</p>`, adimlar: [h`V<sub>out</sub> = −10k · (1/10k + 2/10k) = −(1 + 2)`, h`= −3 V`], sonuc: '−3 V' },
+          { soru: h`<p>R<sub>1</sub> = 10 kΩ، وR<sub>2</sub> = 20 kΩ، وR<sub>f</sub> = 10 kΩ؛ وV<sub>1</sub> = 1 V، وV<sub>2</sub> = 2 V. ما الخرج؟</p>`, adimlar: [h`إسهام V<sub>1</sub>: −(10k/10k) · 1 = −1 V`, h`إسهام V<sub>2</sub>: −(10k/20k) · 2 = −1 V`, h`المجموع: −2 V`], sonuc: '−2 V: وزن الدخل الثاني النصف' },
+          { soru: h`<p>يمرّ 2 A عبر تحويلة 0.1 Ω. ما خرج مضخّم فرق كسبه 10؟</p>`, adimlar: [h`V<sub>sh</sub> = 2 · 0.1 = 0.2 V`, h`V<sub>out</sub> = 10 · 0.2 = 2 V`, h`القدرة المبدّدة في التحويلة: 2² · 0.1 = 0.4 W (تُختار تحويلة 1 W)`], sonuc: '2 V' },
         ],
         odevler: [
-          { soru: h`<p>Eşit dirençli toplayıcının üç girişinde 0,5 V, 1 V ve 1,5 V var. Çıkış nedir?</p>`, cevap: '−3 V', cozum: [h`−(0,5 + 1 + 1,5) = −3 V`], zorluk: 'kolay' },
-          { soru: h`<p>Fark yükseltecinde R<sub>1</sub> = R<sub>3</sub> = 10 kΩ, R<sub>2</sub> = R<sub>4</sub> = 50 kΩ. V<sub>1</sub> = 2,0 V ve V<sub>2</sub> = 2,1 V. Çıkış nedir?</p>`, cevap: '0,5 V', cozum: [h`Kazanç 50k / 10k = 5`, h`V<sub>çıkış</sub> = 5 · (2,1 − 2,0) = 0,5 V; ortak 2 V çıkışa geçmez`], zorluk: 'kolay' },
-          { soru: h`<p>0,05 Ω'luk şöntle en fazla 3 A ölçülecek ve sonuç 3,3 V'luk bir ADC'ye verilecek. Fark yükseltecinin kazancı ne olmalı?</p>`, cevap: 'En fazla 22; pratikte 20 (3 A\'de 3 V)', cozum: [h`3 A'de şönt gerilimi: 3 · 0,05 = 0,15 V`, h`3,3 / 0,15 = 22 kat en büyük kazanç`, h`Pay bırakmak için 20 seçilir: 3 A → 3 V`], zorluk: 'orta' },
-          { soru: h`<p>İki bitlik basit bir dijital analog çevirici: üst bit (b1) 10 kΩ, alt bit (b0) 20 kΩ üzerinden toplayıcıya bağlı, R<sub>f</sub> = 10 kΩ, mantık 1 = 5 V. Dört giriş durumu için çıkışları bul.</p>`, cevap: '00: 0 V; 01: −2,5 V; 10: −5 V; 11: −7,5 V', cozum: [h`b1'in katkısı: −(10k/10k) · 5 = −5 V; b0'ın katkısı: −(10k/20k) · 5 = −2,5 V`, h`00 → 0; 01 → −2,5 V; 10 → −5 V; 11 → −7,5 V`, h`Çıkış, ikili sayıyla orantılı adımlarla değişir (simetrik besleme gerekir).`], zorluk: 'zor' },
+          { soru: h`<p>على المداخل الثلاثة لجامع بمقاومات متساوية 0.5 V و1 V و1.5 V. ما الخرج؟</p>`, cevap: '−3 V', cozum: [h`−(0.5 + 1 + 1.5) = −3 V`], zorluk: 'kolay' },
+          { soru: h`<p>في مضخّم فرق R<sub>1</sub> = R<sub>3</sub> = 10 kΩ وR<sub>2</sub> = R<sub>4</sub> = 50 kΩ. وV<sub>1</sub> = 2.0 V وV<sub>2</sub> = 2.1 V. ما الخرج؟</p>`, cevap: '0.5 V', cozum: [h`الكسب 50k / 10k = 5`, h`V<sub>out</sub> = 5 · (2.1 − 2.0) = 0.5 V؛ والجهد المشترك 2 V لا يمرّ إلى الخرج`], zorluk: 'kolay' },
+          { soru: h`<p>سيُقاس بتحويلة 0.05 Ω تيار حتى 3 A، وتُعطى النتيجة لـ ADC بجهد 3.3 V. كم يجب أن يكون كسب مضخّم الفرق؟</p>`, cevap: '22 على الأكثر؛ وفي التطبيق 20 (3 V عند 3 A)', cozum: [h`جهد التحويلة عند 3 A: 3 · 0.05 = 0.15 V`, h`أكبر كسب 3.3 / 0.15 = 22`, h`لترك هامش يُختار 20: 3 A → 3 V`], zorluk: 'orta' },
+          { soru: h`<p>محوّل رقمي تماثلي بسيط ببتّين: البت الأعلى (b1) عبر 10 kΩ، والبت الأدنى (b0) عبر 20 kΩ موصولان بالجامع، وR<sub>f</sub> = 10 kΩ، والمنطق 1 = 5 V. أوجد الخرج لحالات الدخل الأربع.</p>`, cevap: '00: 0 V؛ 01: −2.5 V؛ 10: −5 V؛ 11: −7.5 V', cozum: [h`إسهام b1: −(10k/10k) · 5 = −5 V؛ وإسهام b0: −(10k/20k) · 5 = −2.5 V`, h`00 → 0؛ 01 → −2.5 V؛ 10 → −5 V؛ 11 → −7.5 V`, h`يتغير الخرج بخطوات تتناسب مع العدد الثنائي (وتلزم تغذية متناظرة).`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'Eşit dirençli bir toplayıcının çıkışı nedir?', c: ['V<sub>1</sub> + V<sub>2</sub>', '−(V<sub>1</sub> + V<sub>2</sub>)', 'V<sub>1</sub> − V<sub>2</sub>', '(V<sub>1</sub> + V<sub>2</sub>) / 2'], d: 1, a: 'Eviren yapı olduğu için toplamın eksisidir.' },
-          { s: 'Fark yükselteci neyi yükseltir?', c: ['İki girişin toplamını', 'İki girişin farkını', 'Yalnızca artı girişi', 'Besleme gerilimini'], d: 1, a: 'Ortak gerilim bastırılır, fark yükseltilir.' },
-          { s: 'Akım ölçmede şönt direnci neden küçük seçilir?', c: ['Daha ucuz olduğu için', 'Devreye az kayıp ve az gerilim düşümü eklesin diye', 'Ölçüm hassasiyetini sıfırlamak için', 'Op-amp gerektirmediği için'], d: 1, a: 'Şönt, ölçülen devrenin bir parçası olur; küçük olması devreyi az etkiler.' },
+          { s: 'ما خرج جامع بمقاومات متساوية؟', c: ['V<sub>1</sub> + V<sub>2</sub>', '−(V<sub>1</sub> + V<sub>2</sub>)', 'V<sub>1</sub> − V<sub>2</sub>', '(V<sub>1</sub> + V<sub>2</sub>) / 2'], d: 1, a: 'لأن البنية عاكسة فهو سالب المجموع.' },
+          { s: 'ماذا يكبّر مضخّم الفرق؟', c: ['مجموع الدخلين', 'الفرق بين الدخلين', 'الدخل الموجب فقط', 'جهد التغذية'], d: 1, a: 'يُخمد الجهد المشترك، ويُكبَّر الفرق.' },
+          { s: 'لماذا تُختار مقاومة التحويلة صغيرة في قياس التيار؟', c: ['لأنها أرخص', 'كي تضيف إلى الدائرة فقدًا قليلًا وهبوط جهد قليلًا', 'لجعل حساسية القياس صفرًا', 'لأنها لا تحتاج إلى مضخّم عملياتي'], d: 1, a: 'التحويلة تصبح جزءًا من الدائرة المقيسة؛ وصغرها يجعل تأثيرها في الدائرة قليلًا.' },
         ],
       },
     ],

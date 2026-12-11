@@ -3,186 +3,186 @@
   'use strict';
   const h = String.raw;
   window.DA.paket({
-    no: 8, id: 'uygulama', ad: 'Uygulamalı devreler',
-    ozet: 'Gerçek projelerde her gün kullanılan devreler: regülatörler, 555 zamanlayıcı, mikrodenetleyici girişleri ve çıkışları.',
+    no: 8, id: 'uygulama', ad: 'دوائر تطبيقية',
+    ozet: 'دوائر تُستخدم كل يوم في المشاريع الحقيقية: المنظّمات، والمؤقّت 555، ومداخل المتحكّم الدقيق ومخارجه.',
     dersler: [
       {
-        id: 'gerilim-regulatorleri', ad: 'Gerilim regülatörleri', sure: 35, kisa: '7805, LM317, LDO ve anahtarlamalı dönüştürücüler',
-        hedefler: ['Lineer regülatörün nasıl çalıştığını ve neden ısındığını anlamak', '7805, LM317 ve LDO\'ları doğru seçmek', 'Düşüm gerilimi, verim ve ısıyı hesaplamak', 'Ne zaman anahtarlamalı dönüştürücüye geçileceğini bilmek'],
+        id: 'gerilim-regulatorleri', ad: 'منظّمات الجهد', sure: 35, kisa: '7805 وLM317 وLDO والمحوّلات التبديلية',
+        hedefler: ['فهم كيف يعمل المنظّم الخطي ولماذا يسخن', 'اختيار 7805 وLM317 وLDO اختيارًا صحيحًا', 'حساب جهد الهبوط والكفاءة والحرارة', 'معرفة متى يُنتقل إلى المحوّل التبديلي'],
         anlatim: h`
-<p>Mikrodenetleyiciler ve sensörler sabit bir gerilim ister: 5 V ya da 3,3 V. Pil boşaldıkça, adaptör yüklendikçe ya da doğrultucu çıkışı dalgalandıkça giriş gerilimi değişir. <b>Regülatör</b>, giriş değişse de çıkışı sabit tutar.</p>
-<h3>Lineer regülatör nasıl çalışır?</h3>
-<p>İçinde girişle çıkış arasına seri bağlı bir transistör, kararlı bir referans gerilimi ve bir yükselteç vardır. Yükselteç çıkışı referansla karşılaştırır ve seri transistörü, çıkış tam istenen değerde kalacak kadar açar. Seri transistör girişle çıkış arasındaki farkı üstlenir; bu farkın akımla çarpımı <b>ısıya</b> dönüşür.</p>
-<figure data-devre="regulator" data-yazi="12 V girişten 5 V, 100 mA: regülatör (12 − 5) · 0,1 = 0,7 W ısı üretiyor."></figure>
-<h3>Yaygın regülatörler</h3>
-<table><thead><tr><th>Parça</th><th>Çıkış</th><th>Düşüm</th><th>Not</th></tr></thead><tbody>
-<tr><td>7805 (78xx ailesi)</td><td>5 V sabit (7812: 12 V)</td><td>yaklaşık 2 V</td><td>1 A; bacaklar IN, GND, OUT</td></tr>
-<tr><td>LM317</td><td>1,25 ile 37 V ayarlı</td><td>yaklaşık 2 ile 3 V</td><td>İki dirençle ayarlanır</td></tr>
-<tr><td>AMS1117-3.3</td><td>3,3 V</td><td>yaklaşık 1,1 V (1 A'de)</td><td>Ucuz LDO; geliştirme kartlarında yaygın</td></tr>
-<tr><td>MCP1700</td><td>1,2 ile 5 V seçenekleri</td><td>birkaç yüz mV</td><td>Boşta akımı yaklaşık 1,6 µA; pilli cihazlar için</td></tr></tbody></table>
-<p><b>Düşüm gerilimi</b> (dropout), girişin çıkıştan en az ne kadar yüksek olması gerektiğidir. 7805 için giriş en az 7 V olmalıdır. Bu farkın küçük olduğu regülatörlere <b>LDO</b> (low dropout) denir; tek hücreli Li-ion pilden (3,7 ile 4,2 V) 3,3 V almak için ancak düşüm gerilimi küçük bir LDO işe yarar.</p>
-<h3>LM317 ile ayarlı çıkış</h3>
-<p>LM317 çıkış ile ayar bacağı arasında 1,25 V'luk bir referans tutar. Çıkıştan ayar bacağına \(R_1\), ayar bacağından toprağa \(R_2\) bağlanırsa:</p>
-\[ V_{çıkış} \approx 1{,}25\ \text{V} \left(1 + \frac{R_2}{R_1}\right) \]
-<p>\(R_1\) genellikle 240 Ω seçilir.</p>
-<h3>Isı ve verim</h3>
-<p>Lineer regülatörün kaybı \(P = (V_{giriş} - V_{çıkış}) \cdot I\)'dir; verimi yaklaşık \(V_{çıkış}/V_{giriş}\)'tir. 12 V'tan 5 V almak, enerjinin yarısından fazlasını ısıya çevirmek demektir. Akım büyük ya da gerilim farkı yüksekse soğutucu gerekir.</p>
-<div class="kutu ipucu"><b>Kondansatörleri unutma</b>Datasheet'in önerdiği giriş ve çıkış kondansatörlerini regülatörün bacaklarına yakın koy. 7805 için girişte 0,33 µF, çıkışta 0,1 µF; LDO'larda çıkış kondansatörü kararlılık için şarttır ve bazen belirli bir ESR aralığı ister.</div>
-<h3>Anahtarlamalı dönüştürücüler</h3>
-<p>Fark büyükse ya da akım yüksekse <b>anahtarlamalı</b> (switching) dönüştürücüler kullanılır. Bir transistör bir bobini hızla açıp kapatır; enerji bobinde depolanıp aktarılır. Verim %85 ile %95 arasıdır. Gerilimi düşürene <b>buck</b>, yükseltene <b>boost</b> denir. Hazır modüller (LM2596, MP1584 gibi) ucuzdur. Bedeli, çıkıştaki küçük anahtarlama gürültüsü ve biraz daha karmaşık bir devredir.</p>
+<p>المتحكّمات الدقيقة والحسّاسات تريد جهدًا ثابتًا: 5 V أو 3.3 V. ويتغير جهد الدخل كلما فرغت البطارية، أو حُمّل المحوّل، أو تموّج خرج المقوّم. و<b>المنظّم</b> يُبقي الخرج ثابتًا حتى لو تغيّر الدخل.</p>
+<h3>كيف يعمل المنظّم الخطي؟</h3>
+<p>في داخله ترانزستور موصول على التوالي بين الدخل والخرج، وجهد مرجعي مستقر، ومضخّم. يقارن المضخّم الخرج بالمرجع ويفتح الترانزستور الموصول على التوالي بالقدر الذي يُبقي الخرج عند القيمة المطلوبة تمامًا. والترانزستور الموصول على التوالي يأخذ الفرق بين الدخل والخرج؛ وحاصل ضرب هذا الفرق في التيار يتحول إلى <b>حرارة</b>.</p>
+<figure data-devre="regulator" data-yazi="من دخل 12 V إلى 5 V و100 mA: يولّد المنظّم حرارة (12 − 5) · 0.1 = 0.7 W."></figure>
+<h3>المنظّمات الشائعة</h3>
+<table><thead><tr><th>القطعة</th><th>الخرج</th><th>الهبوط</th><th>ملاحظة</th></tr></thead><tbody>
+<tr><td>7805 (عائلة 78xx)</td><td>5 V ثابت (7812: 12 V)</td><td>نحو 2 V</td><td>1 A؛ الأطراف IN وGND وOUT</td></tr>
+<tr><td>LM317</td><td>قابل للضبط بين 1.25 و37 V</td><td>نحو 2 إلى 3 V</td><td>يُضبط بمقاومتين</td></tr>
+<tr><td>AMS1117-3.3</td><td>3.3 V</td><td>نحو 1.1 V (عند 1 A)</td><td>LDO رخيص؛ شائع في لوحات التطوير</td></tr>
+<tr><td>MCP1700</td><td>خيارات بين 1.2 و5 V</td><td>بضع مئات mV</td><td>تيار السكون نحو 1.6 µA؛ للأجهزة العاملة بالبطارية</td></tr></tbody></table>
+<p><b>جهد الهبوط</b> (dropout) هو أقل مقدار يجب أن يزيد به الدخل على الخرج. ففي 7805 يجب أن يكون الدخل 7 V على الأقل. والمنظّمات التي يكون فيها هذا الفرق صغيرًا تسمى <b>LDO</b> (low dropout)؛ وللحصول على 3.3 V من بطارية Li-ion بخلية واحدة (3.7 إلى 4.2 V) لا ينفع إلا LDO جهد هبوطه صغير.</p>
+<h3>خرج قابل للضبط بـ LM317</h3>
+<p>يحافظ LM317 على مرجع 1.25 V بين الخرج وطرف الضبط. فإذا وُصلت \(R_1\) من الخرج إلى طرف الضبط، و\(R_2\) من طرف الضبط إلى الأرضي:</p>
+\[ V_{out} \approx 1.25\ \text{V} \left(1 + \frac{R_2}{R_1}\right) \]
+<p>وتُختار \(R_1\) عادةً 240 Ω.</p>
+<h3>الحرارة والكفاءة</h3>
+<p>فقد المنظّم الخطي \(P = (V_{in} - V_{out}) \cdot I\)؛ وكفاءته تقريبًا \(V_{out}/V_{in}\). فأخذ 5 V من 12 V يعني تحويل أكثر من نصف الطاقة إلى حرارة. وإذا كان التيار كبيرًا أو فرق الجهد عاليًا لزم مبدّد حراري.</p>
+<div class="kutu ipucu"><b>لا تنسَ المكثّفات</b>ضع مكثّفات الدخل والخرج التي توصي بها ورقة البيانات قرب أطراف المنظّم. في 7805 على الدخل 0.33 µF وعلى الخرج 0.1 µF؛ وفي منظّمات LDO يكون مكثّف الخرج ضروريًا للاستقرار، وأحيانًا يتطلب مجالًا معيّنًا من ESR.</div>
+<h3>المحوّلات التبديلية</h3>
+<p>إذا كان الفرق كبيرًا أو التيار عاليًا تُستخدم محوّلات <b>تبديلية</b> (switching). ترانزستور يشغّل ملفًا ويطفئه بسرعة؛ فتُخزّن الطاقة في الملف ثم تُنقل. وكفاءتها بين 85% و95%. والذي يخفض الجهد يسمى <b>buck</b>، والذي يرفعه <b>boost</b>. والوحدات الجاهزة (مثل LM2596 وMP1584) رخيصة. وثمن ذلك ضجيج تبديل صغير في الخرج ودائرة أعقد قليلًا.</p>
 <div data-hesap="regulator"></div>`,
         formuller: [
-          { ad: 'Lineer regülatör kaybı', tex: h`P = (V_{giriş} - V_{çıkış}) \cdot I + V_{giriş} \cdot I_q`, degiskenler: [['I', 'yük akımı', 'A'], ['I_q', 'regülatörün boşta akımı', 'A']] },
-          { ad: 'Verim', tex: h`\eta = \frac{P_{çıkış}}{P_{giriş}} \approx \frac{V_{çıkış}}{V_{giriş}}`, degiskenler: [[h`\eta`, 'verim', '']], not: 'Lineer regülatör için geçerlidir.' },
-          { ad: 'En düşük giriş', tex: h`V_{giriş,min} = V_{çıkış} + V_{düşüm}`, degiskenler: [['V_{düşüm}', 'düşüm gerilimi (dropout)', 'V']] },
-          { ad: 'LM317 çıkışı', tex: h`V_{çıkış} \approx 1{,}25\ \text{V}\left(1 + \frac{R_2}{R_1}\right)`, degiskenler: [['R_1', 'çıkış ile ayar bacağı arası (genellikle 240 Ω)', 'Ω'], ['R_2', 'ayar bacağı ile toprak arası', 'Ω']] },
+          { ad: 'فقد المنظّم الخطي', tex: h`P = (V_{in} - V_{out}) \cdot I + V_{in} \cdot I_q`, degiskenler: [['I', 'تيار الحمل', 'A'], ['I_q', 'تيار سكون المنظّم', 'A']] },
+          { ad: 'الكفاءة', tex: h`\eta = \frac{P_{out}}{P_{in}} \approx \frac{V_{out}}{V_{in}}`, degiskenler: [[h`\eta`, 'verim', '']], not: 'صالحة للمنظّم الخطي.' },
+          { ad: 'أدنى دخل', tex: h`V_{in,min} = V_{out} + V_{drop}`, degiskenler: [['V_{drop}', 'جهد الهبوط (dropout)', 'V']] },
+          { ad: 'خرج LM317', tex: h`V_{out} \approx 1.25\ \text{V}\left(1 + \frac{R_2}{R_1}\right)`, degiskenler: [['R_1', 'بين الخرج وطرف الضبط (عادةً 240 Ω)', 'Ω'], ['R_2', 'بين طرف الضبط والأرضي', 'Ω']] },
         ],
         ornekler: [
-          { soru: h`<p>Şemadaki 7805, 12 V'tan 100 mA'lik bir yükü 5 V ile besliyor. Kayıp ve verim nedir?</p>`, adimlar: [h`P = (12 − 5) · 0,1 = 0,7 W`, h`η ≈ 5 / 12 = %41,7`], sonuc: '0,7 W; yaklaşık %42' },
-          { soru: h`<p>Aynı dönüşüm 1 A için yapılırsa lineer regülatörle ve %90 verimli bir buck dönüştürücüyle kayıplar nedir?</p>`, adimlar: [h`Lineer: (12 − 5) · 1 = 7 W, büyük bir soğutucu gerekir`, h`Buck: P<sub>çıkış</sub> = 5 W, P<sub>giriş</sub> = 5 / 0,9 = 5,56 W, kayıp 0,56 W`], sonuc: '7 W ile 0,56 W' },
-          { soru: h`<p>LM317 ile 9 V elde edilecek. R<sub>1</sub> = 240 Ω ise R<sub>2</sub> ne olmalı? Standart değerle çıkış nedir?</p>`, adimlar: [h`9 = 1,25 · (1 + R<sub>2</sub>/240) → R<sub>2</sub>/240 = 6,2 → R<sub>2</sub> = 1488 Ω`, h`Standart 1,5 kΩ ile: 1,25 · (1 + 1500/240) = 1,25 · 7,25 = 9,06 V`], sonuc: 'R<sub>2</sub> = 1,5 kΩ; yaklaşık 9,06 V' },
+          { soru: h`<p>المنظّم 7805 في المخطط يغذّي حملًا 100 mA بـ 5 V من 12 V. ما الفقد والكفاءة؟</p>`, adimlar: [h`P = (12 − 5) · 0.1 = 0.7 W`, h`η ≈ 5 / 12 = 41.7%`], sonuc: '0.7 W؛ ونحو 42%' },
+          { soru: h`<p>إذا أُجري التحويل نفسه لـ 1 A فما الفقد بمنظّم خطي، وبمحوّل buck كفاءته 90%؟</p>`, adimlar: [h`الخطي: (12 − 5) · 1 = 7 W، ويلزم مبدّد كبير`, h`buck: P<sub>out</sub> = 5 W، وP<sub>in</sub> = 5 / 0.9 = 5.56 W، والفقد 0.56 W`], sonuc: '7 W مقابل 0.56 W' },
+          { soru: h`<p>سيُحصل على 9 V بـ LM317. إذا كانت R<sub>1</sub> = 240 Ω فكم يجب أن تكون R<sub>2</sub>؟ وكم الخرج بالقيمة القياسية؟</p>`, adimlar: [h`9 = 1.25 · (1 + R<sub>2</sub>/240) → R<sub>2</sub>/240 = 6.2 → R<sub>2</sub> = 1488 Ω`, h`بالقيمة القياسية 1.5 kΩ: 1.25 · (1 + 1500/240) = 1.25 · 7.25 = 9.06 V`], sonuc: 'R<sub>2</sub> = 1.5 kΩ؛ ونحو 9.06 V' },
         ],
         odevler: [
-          { soru: h`<p>9 V'luk bir pilden AMS1117-3.3 ile 200 mA çekiliyor. Kayıp nedir? SOT-223 kılıf (yaklaşık 90 °C/W) ve 25 °C ortamda sıcaklığı tahmin et.</p>`, cevap: '1,14 W; yaklaşık 128 °C (çok sıcak)', cozum: [h`P = (9 − 3,3) · 0,2 = 1,14 W`, h`T<sub>j</sub> = 25 + 1,14 · 90 = 127,6 °C; regülatörün aşırı sıcaklık korumasına çok yakın`, h`Daha geniş bakır alan, daha düşük giriş gerilimi ya da bir buck modülü gerekir. Ayrıca 9 V pil 200 mA'de uzun dayanmaz.`], zorluk: 'orta' },
-          { soru: h`<p>Tek hücreli bir Li-ion pilden (3,7 ile 4,2 V) 3,3 V elde edilecek. AMS1117 mi, MCP1700 mü uygun?</p>`, cevap: 'MCP1700', cozum: [h`AMS1117'nin düşüm gerilimi yaklaşık 1,1 V: 3,3 V için girişin en az 4,4 V olması gerekir. Pil bu değere hiç çıkmaz.`, h`MCP1700'ün düşümü birkaç yüz mV; pil 3,6 V civarına inene kadar 3,3 V verebilir.`, h`Boşta akımının çok küçük olması da pil ömrü için ayrıca avantajdır.`], zorluk: 'orta' },
-          { soru: h`<p>LM317'de R<sub>1</sub> = 240 Ω ve R<sub>2</sub> = 720 Ω. Çıkış kaç volttur?</p>`, cevap: '5 V', cozum: [h`1,25 · (1 + 720 / 240) = 1,25 · 4 = 5 V`], zorluk: 'kolay' },
-          { soru: h`<p>24 V'tan 3,3 V, 500 mA elde edilecek. Lineer regülatör ile %88 verimli bir buck dönüştürücünün kayıplarını karşılaştır.</p>`, cevap: 'Lineer yaklaşık 10,4 W; buck yaklaşık 0,23 W', cozum: [h`Lineer: (24 − 3,3) · 0,5 = 10,35 W, pratikte uygulanamaz`, h`Buck: P<sub>çıkış</sub> = 1,65 W, P<sub>giriş</sub> = 1,65 / 0,88 = 1,875 W, kayıp 0,225 W`], zorluk: 'kolay' },
+          { soru: h`<p>يُسحب 200 mA من بطارية 9 V عبر AMS1117-3.3. ما الفقد؟ وقدّر الحرارة لغلاف SOT-223 (نحو 90 °C/W) في محيط 25 °C.</p>`, cevap: '1.14 W؛ ونحو 128 °C (ساخن جدًا)', cozum: [h`P = (9 − 3.3) · 0.2 = 1.14 W`, h`T<sub>j</sub> = 25 + 1.14 · 90 = 127.6 °C؛ قريب جدًا من حماية المنظّم من الحرارة الزائدة`, h`يلزم مساحة نحاس أوسع، أو جهد دخل أدنى، أو وحدة buck. ثم إن بطارية 9 V لا تدوم طويلًا عند 200 mA.`], zorluk: 'orta' },
+          { soru: h`<p>سيُحصل على 3.3 V من بطارية Li-ion بخلية واحدة (3.7 إلى 4.2 V). أيهما المناسب: AMS1117 أم MCP1700؟</p>`, cevap: 'MCP1700', cozum: [h`جهد هبوط AMS1117 نحو 1.1 V: فلـ 3.3 V يجب أن يكون الدخل 4.4 V على الأقل. والبطارية لا تبلغ هذه القيمة أبدًا.`, h`هبوط MCP1700 بضع مئات mV؛ فيستطيع إعطاء 3.3 V حتى تنزل البطارية إلى نحو 3.6 V.`, h`وصغر تيار سكونه جدًا ميزة إضافية لعمر البطارية.`], zorluk: 'orta' },
+          { soru: h`<p>في LM317 تكون R<sub>1</sub> = 240 Ω وR<sub>2</sub> = 720 Ω. كم فولتًا الخرج؟</p>`, cevap: '5 V', cozum: [h`1.25 · (1 + 720 / 240) = 1.25 · 4 = 5 V`], zorluk: 'kolay' },
+          { soru: h`<p>سيُحصل على 3.3 V و500 mA من 24 V. قارن فقد المنظّم الخطي بفقد محوّل buck كفاءته 88%.</p>`, cevap: 'الخطي نحو 10.4 W؛ وbuck نحو 0.23 W', cozum: [h`الخطي: (24 − 3.3) · 0.5 = 10.35 W، ولا يمكن تطبيقه عمليًا`, h`buck: P<sub>out</sub> = 1.65 W، وP<sub>in</sub> = 1.65 / 0.88 = 1.875 W، والفقد 0.225 W`], zorluk: 'kolay' },
         ],
         test: [
-          { s: '7805\'in düzgün çalışması için giriş en az yaklaşık kaç volt olmalıdır?', c: ['5 V', '6 V', '7 V', '12 V'], d: 2, a: 'Çıkış 5 V artı yaklaşık 2 V düşüm.' },
-          { s: 'Lineer regülatör giriş ile çıkış arasındaki fazla enerjiyi ne yapar?', c: ['Pile geri verir', 'Isıya çevirir', 'Bobinde depolar', 'Çıkışa ekler'], d: 1, a: 'P = (V<sub>giriş</sub> − V<sub>çıkış</sub>) · I kadar güç ısı olur.' },
-          { s: 'Giriş ile çıkış arasındaki fark büyükse hangisi tercih edilir?', c: ['Zener', 'Lineer regülatör', 'Anahtarlamalı (buck) dönüştürücü', 'Gerilim bölücü'], d: 2, a: 'Verimi %85 ile %95 arasıdır.' },
+          { s: 'كم فولتًا يجب أن يكون الدخل تقريبًا على الأقل كي يعمل 7805 جيدًا؟', c: ['5 V', '6 V', '7 V', '12 V'], d: 2, a: 'الخرج 5 V مضافًا إليه هبوط نحو 2 V.' },
+          { s: 'ماذا يفعل المنظّم الخطي بالطاقة الزائدة بين الدخل والخرج؟', c: ['يعيدها إلى البطارية', 'يحوّلها إلى حرارة', 'يخزّنها في ملف', 'يضيفها إلى الخرج'], d: 1, a: 'تتحول إلى حرارة قدرةٌ مقدارها P = (V<sub>in</sub> − V<sub>out</sub>) · I.' },
+          { s: 'إذا كان الفرق بين الدخل والخرج كبيرًا فأيها يُفضّل؟', c: ['زينر', 'المنظّم الخطي', 'المحوّل التبديلي (buck)', 'مقسّم الجهد'], d: 2, a: 'كفاءته بين 85% و95%.' },
         ],
       },
       {
-        id: 'zamanlayici-555', ad: '555 zamanlayıcı', sure: 35, kisa: 'Kare dalga ve tek atımlık gecikme üretmek',
-        hedefler: ['555\'in iç yapısını ve pinlerini tanımak', 'Kararsız (astable) modda frekans ve görev oranını hesaplamak', 'Tek atımlı (monostable) modda süreyi hesaplamak', 'Formüllerin RC devresiyle bağlantısını görmek'],
+        id: 'zamanlayici-555', ad: 'المؤقّت 555', sure: 35, kisa: 'توليد موجة مربعة وتأخير بنبضة واحدة',
+        hedefler: ['التعرّف على البنية الداخلية للمؤقّت 555 وأطرافه', 'حساب التردد ونسبة التشغيل في الوضع غير المستقر (astable)', 'حساب المدة في وضع النبضة الواحدة (monostable)', 'رؤية صلة العلاقات بدائرة RC'],
         anlatim: h`
-<p>1972'den beri üretilen 555, iki karşılaştırıcı, bir flip-flop (bellek elemanı) ve bir deşarj transistöründen oluşan küçük bir entegredir. Dışına bir iki direnç ve bir kondansatör bağlanarak saat sinyali, LED flaşörü, buzzer sesi ya da belirli süreli bir gecikme yapılır.</p>
-<h3>İçinde ne var?</h3>
-<p>Üç eşit direnç besleme gerilimini böler ve iki referans üretir: \(\tfrac13 V_{CC}\) ve \(\tfrac23 V_{CC}\).</p>
-<ul><li><b>Tetik</b> (pin 2) \(\tfrac13 V_{CC}\)'nin altına inince çıkış yüksek (1) olur.</li><li><b>Eşik</b> (pin 6) \(\tfrac23 V_{CC}\)'yi geçince çıkış düşük (0) olur ve <b>deşarj</b> (pin 7) transistörü açılarak kondansatörü boşaltır.</li></ul>
-<table><thead><tr><th>Pin</th><th>Ad</th><th>Görev</th></tr></thead><tbody>
-<tr><td>1</td><td>GND</td><td>Toprak</td></tr><tr><td>2</td><td>Tetik</td><td>1/3 VCC altında çıkışı 1 yapar</td></tr><tr><td>3</td><td>Çıkış</td><td>Yaklaşık 200 mA verebilir</td></tr><tr><td>4</td><td>Reset</td><td>Kullanılmıyorsa VCC'ye bağla</td></tr>
-<tr><td>5</td><td>Kontrol</td><td>Referansı değiştirir; kullanılmıyorsa 10 nF ile toprağa</td></tr><tr><td>6</td><td>Eşik</td><td>2/3 VCC üstünde çıkışı 0 yapar</td></tr><tr><td>7</td><td>Deşarj</td><td>Çıkış 0 iken kondansatörü boşaltır</td></tr><tr><td>8</td><td>VCC</td><td>Besleme (NE555: 4,5 ile 16 V)</td></tr></tbody></table>
-<h3>Kararsız (astable) mod: kare dalga</h3>
-<p>VCC'den R1 ve R2 üzerinden C'ye, C'den hem tetik hem eşik bacağına bağlanır; deşarj R1 ile R2'nin arasına gelir. Kondansatör R1 + R2 üzerinden \(\tfrac13\)'ten \(\tfrac23 V_{CC}\)'ye dolarken çıkış yüksektir; deşarj açılınca yalnızca R2 üzerinden \(\tfrac13\)'e boşalırken çıkış düşüktür. Böylece kendi kendine salınır.</p>
-<p>Formüllerdeki 0,693 sayısı RC dersinden tanıdık: kondansatör gerilimi \(\tfrac13\) ile \(\tfrac23\) arasında giderken geçen süre tam olarak \(\tau \ln 2 \approx 0{,}693\,\tau\)'dur.</p>
-\[ t_H = 0{,}693\,(R_1 + R_2)\,C, \qquad t_L = 0{,}693\,R_2\,C \]
-<p>Dolma yolunda R1 de olduğu için yüksek süre her zaman düşük süreden uzundur: görev oranı %50'nin üstündedir. R2'yi R1'den çok büyük seçmek %50'ye yaklaştırır; R2'ye paralel bir diyot ise dolmayı yalnızca R1 üzerinden yaptırarak %50'nin altına inmeyi sağlar.</p>
-<h3>Tek atımlı (monostable) mod: gecikme</h3>
-<p>Tetik bacağı kısa bir an \(\tfrac13 V_{CC}\)'nin altına çekilince çıkış yükselir ve kondansatör R üzerinden \(\tfrac23 V_{CC}\)'ye dolana kadar yüksek kalır. Bu süre \(t = RC \ln 3 \approx 1{,}1\,RC\)'dir. Merdiven otomatiği ya da buton basılınca birkaç saniye yanan bir lamba bu modla yapılır.</p>
+<p>المؤقّت 555، المصنوع منذ 1972، دائرة متكاملة صغيرة تتكوّن من مقارِنين وقلّاب (flip-flop، عنصر ذاكرة) وترانزستور تفريغ. وبوصل مقاومة أو اثنتين ومكثّف به تُصنع إشارة ساعة، أو وامض LED، أو صوت طنّان، أو تأخير بمدة محددة.</p>
+<h3>ما الذي بداخله؟</h3>
+<p>ثلاث مقاومات متساوية تقسم جهد التغذية وتولّد مرجعين: \(\tfrac13 V_{CC}\) و\(\tfrac23 V_{CC}\).</p>
+<ul><li>عندما ينزل <b>الزناد</b> (الطرف 2) تحت \(\tfrac13 V_{CC}\) يصبح الخرج مرتفعًا (1).</li><li>وعندما يتجاوز <b>العتبة</b> (الطرف 6) \(\tfrac23 V_{CC}\) يصبح الخرج منخفضًا (0) ويعمل ترانزستور <b>التفريغ</b> (الطرف 7) فيفرّغ المكثّف.</li></ul>
+<table><thead><tr><th>الطرف</th><th>الاسم</th><th>الوظيفة</th></tr></thead><tbody>
+<tr><td>1</td><td>GND</td><td>الأرضي</td></tr><tr><td>2</td><td>الزناد</td><td>تحت 1/3 VCC يجعل الخرج 1</td></tr><tr><td>3</td><td>الخرج</td><td>يعطي نحو 200 mA</td></tr><tr><td>4</td><td>إعادة الضبط</td><td>إذا لم يُستخدم فصِله بـ VCC</td></tr>
+<tr><td>5</td><td>التحكم</td><td>يغيّر المرجع؛ إذا لم يُستخدم فصِله بالأرضي عبر 10 nF</td></tr><tr><td>6</td><td>العتبة</td><td>فوق 2/3 VCC يجعل الخرج 0</td></tr><tr><td>7</td><td>التفريغ</td><td>يفرّغ المكثّف حين يكون الخرج 0</td></tr><tr><td>8</td><td>VCC</td><td>التغذية (NE555: من 4.5 إلى 16 V)</td></tr></tbody></table>
+<h3>الوضع غير المستقر (astable): موجة مربعة</h3>
+<p>يوصل من VCC عبر R1 وR2 إلى C، ومن C إلى طرفي الزناد والعتبة معًا؛ ويأتي التفريغ بين R1 وR2. وبينما يُشحن المكثّف عبر R1 + R2 من \(\tfrac13\) إلى \(\tfrac23 V_{CC}\) يكون الخرج مرتفعًا؛ وعندما يعمل التفريغ ويفرغ المكثّف عبر R2 وحدها إلى \(\tfrac13\) يكون الخرج منخفضًا. وهكذا يتذبذب من تلقاء نفسه.</p>
+<p>العدد 0.693 في العلاقات مألوف من درس RC: فالزمن الذي يستغرقه جهد المكثّف بين \(\tfrac13\) و\(\tfrac23\) يساوي بالضبط \(\tau \ln 2 \approx 0.693\,\tau\).</p>
+\[ t_H = 0.693\,(R_1 + R_2)\,C, \qquad t_L = 0.693\,R_2\,C \]
+<p>لأن R1 موجودة في مسار الشحن يكون زمن الارتفاع دائمًا أطول من زمن الانخفاض: فنسبة التشغيل فوق 50%. واختيار R2 أكبر كثيرًا من R1 يقرّبها من 50%؛ أما ثنائي على التوازي مع R2 فيجعل الشحن عبر R1 وحدها فيسمح بالنزول تحت 50%.</p>
+<h3>وضع النبضة الواحدة (monostable): التأخير</h3>
+<p>عندما يُسحب طرف الزناد لحظة قصيرة تحت \(\tfrac13 V_{CC}\) يرتفع الخرج ويبقى مرتفعًا حتى يُشحن المكثّف عبر R إلى \(\tfrac23 V_{CC}\). وهذه المدة \(t = RC \ln 3 \approx 1.1\,RC\). ومؤقّت إنارة الدرج، أو المصباح الذي يضيء بضع ثوانٍ عند الضغط على زر، يُصنع بهذا الوضع.</p>
 <div data-hesap="ne555"></div>
-<div class="kutu not"><b>Bugün hâlâ neden 555?</b>Bir mikrodenetleyici aynı işi yazılımla yapabilir. Ama hiç kod yazmadan, 5 ile 15 V arası beslemeyle ve birkaç kuruşa çalışan bir zamanlayıcı gerektiğinde 555 hâlâ en kolay çözümdür. Düşük güçlü CMOS sürümleri (TLC555, LMC555) 2 V'tan itibaren çalışır.</div>`,
+<div class="kutu not"><b>لماذا ما زال 555 مستخدمًا اليوم؟</b>يستطيع متحكّم دقيق أن يفعل العمل نفسه بالبرمجة. لكن حين يلزم مؤقّت يعمل دون كتابة أي برنامج، بتغذية بين 5 و15 V، وبتكلفة زهيدة، يبقى 555 أسهل الحلول. وإصدارات CMOS منخفضة القدرة (TLC555 وLMC555) تعمل ابتداءً من 2 V.</div>`,
         formuller: [
-          { ad: 'Yüksek ve düşük süre (astable)', tex: h`t_H = 0{,}693\,(R_1 + R_2)C, \quad t_L = 0{,}693\,R_2 C`, degiskenler: [['t_H, t_L', 'çıkışın yüksek ve düşük kaldığı süreler', 's']] },
-          { ad: 'Frekans (astable)', tex: h`f = \frac{1}{t_H + t_L} = \frac{1{,}44}{(R_1 + 2R_2)\,C}`, degiskenler: [['f', 'çıkış frekansı', 'Hz']] },
-          { ad: 'Görev oranı (astable)', tex: h`D = \frac{t_H}{t_H + t_L} = \frac{R_1 + R_2}{R_1 + 2R_2}`, degiskenler: [['D', 'yüksekte kalma oranı', '']] },
-          { ad: 'Darbe süresi (monostable)', tex: h`t = 1{,}1\,R\,C`, degiskenler: [['R, C', 'zamanlama direnci ve kondansatörü', 'Ω, F']] },
+          { ad: 'زمنا الارتفاع والانخفاض (astable)', tex: h`t_H = 0.693\,(R_1 + R_2)C, \quad t_L = 0.693\,R_2 C`, degiskenler: [['t_H, t_L', 'المدتان اللتان يبقى فيهما الخرج مرتفعًا ومنخفضًا', 's']] },
+          { ad: 'التردد (astable)', tex: h`f = \frac{1}{t_H + t_L} = \frac{1.44}{(R_1 + 2R_2)\,C}`, degiskenler: [['f', 'تردد الخرج', 'Hz']] },
+          { ad: 'نسبة التشغيل (astable)', tex: h`D = \frac{t_H}{t_H + t_L} = \frac{R_1 + R_2}{R_1 + 2R_2}`, degiskenler: [['D', 'نسبة البقاء مرتفعًا', '']] },
+          { ad: 'مدة النبضة (monostable)', tex: h`t = 1.1\,R\,C`, degiskenler: [['R, C', 'مقاومة التوقيت ومكثّفه', 'Ω, F']] },
         ],
         ornekler: [
-          { soru: h`<p>R<sub>1</sub> = 1 kΩ, R<sub>2</sub> = 10 kΩ, C = 10 µF. Yüksek ve düşük süreleri, frekansı ve görev oranını bul.</p>`, adimlar: [h`t<sub>H</sub> = 0,693 · 11 kΩ · 10 µF = 76,2 ms`, h`t<sub>L</sub> = 0,693 · 10 kΩ · 10 µF = 69,3 ms`, h`f = 1 / 145,5 ms = 6,87 Hz`, h`D = 76,2 / 145,5 = %52,4`], sonuc: 'Yaklaşık 6,9 Hz, %52' },
-          { soru: h`<p>Saniyede bir yanıp sönen bir LED flaşörü için C = 10 µF ve R<sub>1</sub> = 1 kΩ seçiliyor. R<sub>2</sub> ne olmalı?</p>`, adimlar: [h`R<sub>1</sub> + 2R<sub>2</sub> = 1,44 / (f · C) = 1,44 / (1 · 10 · 10<sup>−6</sup>) = 144 kΩ`, h`2R<sub>2</sub> = 143 kΩ → R<sub>2</sub> = 71,5 kΩ`, h`Standart 68 kΩ ile: f = 1,44 / (137k · 10 µF) = 1,05 Hz`], sonuc: 'R<sub>2</sub> = 68 kΩ' },
-          { soru: h`<p>Butona basılınca 5 saniye yanan bir lamba için C = 100 µF ile R ne olmalı?</p>`, adimlar: [h`R = t / (1,1 · C) = 5 / (1,1 · 100 · 10<sup>−6</sup>) = 45,5 kΩ`, h`Standart 47 kΩ: t = 1,1 · 47k · 100 µF = 5,17 s`], sonuc: 'R = 47 kΩ (yaklaşık 5,2 s)' },
+          { soru: h`<p>R<sub>1</sub> = 1 kΩ، وR<sub>2</sub> = 10 kΩ، وC = 10 µF. أوجد زمني الارتفاع والانخفاض، والتردد، ونسبة التشغيل.</p>`, adimlar: [h`t<sub>H</sub> = 0.693 · 11 kΩ · 10 µF = 76.2 ms`, h`t<sub>L</sub> = 0.693 · 10 kΩ · 10 µF = 69.3 ms`, h`f = 1 / 145.5 ms = 6.87 Hz`, h`D = 76.2 / 145.5 = 52.4%`], sonuc: 'نحو 6.9 Hz، و52%' },
+          { soru: h`<p>لوامض LED يضيء وينطفئ مرة في الثانية اختيرت C = 10 µF وR<sub>1</sub> = 1 kΩ. كم يجب أن تكون R<sub>2</sub>؟</p>`, adimlar: [h`R<sub>1</sub> + 2R<sub>2</sub> = 1.44 / (f · C) = 1.44 / (1 · 10 · 10<sup>−6</sup>) = 144 kΩ`, h`2R<sub>2</sub> = 143 kΩ → R<sub>2</sub> = 71.5 kΩ`, h`بالقيمة القياسية 68 kΩ: f = 1.44 / (137k · 10 µF) = 1.05 Hz`], sonuc: 'R<sub>2</sub> = 68 kΩ' },
+          { soru: h`<p>لمصباح يضيء 5 ثوانٍ عند الضغط على زر، كم يجب أن تكون R مع C = 100 µF؟</p>`, adimlar: [h`R = t / (1.1 · C) = 5 / (1.1 · 100 · 10<sup>−6</sup>) = 45.5 kΩ`, h`القيمة القياسية 47 kΩ: t = 1.1 · 47k · 100 µF = 5.17 s`], sonuc: 'R = 47 kΩ (نحو 5.2 s)' },
         ],
         odevler: [
-          { soru: h`<p>R<sub>1</sub> = R<sub>2</sub> = 10 kΩ, C = 100 nF. t<sub>H</sub>, t<sub>L</sub>, f ve görev oranı nedir?</p>`, cevap: 't<sub>H</sub> ≈ 1,39 ms; t<sub>L</sub> ≈ 0,69 ms; f ≈ 481 Hz; %66,7', cozum: [h`t<sub>H</sub> = 0,693 · 20k · 100n = 1,386 ms`, h`t<sub>L</sub> = 0,693 · 10k · 100n = 0,693 ms`, h`f = 1 / 2,079 ms = 481 Hz; D = 1,386 / 2,079 = %66,7`], zorluk: 'kolay' },
-          { soru: h`<p>Yaklaşık 1 kHz'lik bir ses için C = 10 nF, R<sub>1</sub> = 1 kΩ. R<sub>2</sub>'yi E12'den seç ve gerçek frekansı bul.</p>`, cevap: 'R<sub>2</sub> = 68 kΩ; yaklaşık 1,05 kHz', cozum: [h`R<sub>1</sub> + 2R<sub>2</sub> = 1,44 / (1000 · 10 · 10<sup>−9</sup>) = 144 kΩ → R<sub>2</sub> = 71,5 kΩ`, h`E12: 68 kΩ → f = 1,44 / (137k · 10 nF) = 1051 Hz`], zorluk: 'orta' },
-          { soru: h`<p>Tek atımlı modda R = 47 kΩ ile 10 saniyelik bir darbe için kondansatör ne olmalı? Standart değerle süre nedir?</p>`, cevap: 'Yaklaşık 193 µF; 220 µF ile 11,4 s', cozum: [h`C = t / (1,1 · R) = 10 / (1,1 · 47 000) = 193 µF`, h`220 µF ile t = 1,1 · 47k · 220 µF = 11,4 s`, h`Elektrolitik kondansatörlerin toleransı %20 olabilir; hassas süre gerekiyorsa mikrodenetleyici kullan.`], zorluk: 'orta' },
-          { soru: h`<p>Standart astable bağlantıda görev oranı neden %50'nin altına inemez? Nasıl indirilir?</p>`, cevap: 'Dolma yolunda R1 de vardır; R2\'ye paralel diyotla dolma yalnızca R1 üzerinden yapılır.', cozum: [h`t<sub>H</sub> = 0,693 (R<sub>1</sub> + R<sub>2</sub>) C ve t<sub>L</sub> = 0,693 R<sub>2</sub> C: R<sub>1</sub> sıfır olamayacağı için t<sub>H</sub> > t<sub>L</sub>.`, h`R<sub>2</sub>'ye paralel bir diyot konursa kondansatör R<sub>1</sub> ve diyot üzerinden dolar (t<sub>H</sub> ≈ 0,693 R<sub>1</sub> C), R<sub>2</sub> üzerinden boşalır.`, h`Böylece R<sub>1</sub> < R<sub>2</sub> seçilerek görev oranı %50'nin altına iner.`], zorluk: 'zor' },
+          { soru: h`<p>R<sub>1</sub> = R<sub>2</sub> = 10 kΩ، وC = 100 nF. ما t<sub>H</sub> وt<sub>L</sub> وf ونسبة التشغيل؟</p>`, cevap: 't<sub>H</sub> ≈ 1.39 ms؛ t<sub>L</sub> ≈ 0.69 ms؛ f ≈ 481 Hz؛ 66.7%', cozum: [h`t<sub>H</sub> = 0.693 · 20k · 100n = 1.386 ms`, h`t<sub>L</sub> = 0.693 · 10k · 100n = 0.693 ms`, h`f = 1 / 2.079 ms = 481 Hz؛ D = 1.386 / 2.079 = 66.7%`], zorluk: 'kolay' },
+          { soru: h`<p>لصوت تردده نحو 1 kHz اختيرت C = 10 nF وR<sub>1</sub> = 1 kΩ. اختر R<sub>2</sub> من E12 وأوجد التردد الحقيقي.</p>`, cevap: 'R<sub>2</sub> = 68 kΩ؛ ونحو 1.05 kHz', cozum: [h`R<sub>1</sub> + 2R<sub>2</sub> = 1.44 / (1000 · 10 · 10<sup>−9</sup>) = 144 kΩ → R<sub>2</sub> = 71.5 kΩ`, h`E12: 68 kΩ → f = 1.44 / (137k · 10 nF) = 1051 Hz`], zorluk: 'orta' },
+          { soru: h`<p>في وضع النبضة الواحدة، كم يجب أن يكون المكثّف لنبضة 10 ثوانٍ مع R = 47 kΩ؟ وكم المدة بالقيمة القياسية؟</p>`, cevap: 'نحو 193 µF؛ ومع 220 µF تكون 11.4 s', cozum: [h`C = t / (1.1 · R) = 10 / (1.1 · 47 000) = 193 µF`, h`مع 220 µF يكون t = 1.1 · 47k · 220 µF = 11.4 s`, h`قد تبلغ سماحية المكثّفات الكهرلية 20%؛ فإذا لزمت مدة دقيقة فاستخدم متحكّمًا دقيقًا.`], zorluk: 'orta' },
+          { soru: h`<p>لماذا لا يمكن أن تنزل نسبة التشغيل تحت 50% في التوصيل القياسي غير المستقر؟ وكيف تُنزل؟</p>`, cevap: 'في مسار الشحن توجد R1 أيضًا؛ وبثنائي على التوازي مع R2 يجري الشحن عبر R1 وحدها.', cozum: [h`t<sub>H</sub> = 0.693 (R<sub>1</sub> + R<sub>2</sub>) C وt<sub>L</sub> = 0.693 R<sub>2</sub> C: ولأن R<sub>1</sub> لا يمكن أن تكون صفرًا يكون t<sub>H</sub> > t<sub>L</sub>.`, h`إذا وُضع ثنائي على التوازي مع R<sub>2</sub> شُحن المكثّف عبر R<sub>1</sub> والثنائي (t<sub>H</sub> ≈ 0.693 R<sub>1</sub> C)، وفُرّغ عبر R<sub>2</sub>.`, h`وهكذا باختيار R<sub>1</sub> < R<sub>2</sub> تنزل نسبة التشغيل تحت 50%.`], zorluk: 'zor' },
         ],
         test: [
-          { s: '555\'in tetik bacağı hangi gerilimin altına inince çıkış yükselir?', c: ['1/3 VCC', '1/2 VCC', '2/3 VCC', '0 V'], d: 0, a: 'İçerideki bölücü 1/3 ve 2/3 VCC referanslarını üretir.' },
-          { s: 'Standart astable bağlantıda görev oranı için hangisi doğrudur?', c: ['Her zaman %50', '%50\'den küçük', '%50\'den büyük', 'Sıfır'], d: 2, a: 'Dolma yolu R1 + R2, boşalma yolu yalnızca R2.' },
-          { s: 'Monostable modda darbe süresi yaklaşık nedir?', c: ['0,693 RC', '1,1 RC', '1,44 RC', '5 RC'], d: 1, a: 't = RC ln 3 ≈ 1,1 RC.' },
+          { s: 'تحت أي جهد يجب أن ينزل طرف الزناد في 555 ليرتفع الخرج؟', c: ['1/3 VCC', '1/2 VCC', '2/3 VCC', '0 V'], d: 0, a: 'المقسّم الداخلي يولّد المرجعين 1/3 و2/3 من VCC.' },
+          { s: 'أي العبارات صحيحة عن نسبة التشغيل في التوصيل القياسي غير المستقر؟', c: ['50% دائمًا', 'أقل من 50%', 'أكبر من 50%', 'صفر'], d: 2, a: 'مسار الشحن R1 + R2، ومسار التفريغ R2 وحدها.' },
+          { s: 'كم مدة النبضة تقريبًا في وضع النبضة الواحدة؟', c: ['0.693 RC', '1.1 RC', '1.44 RC', '5 RC'], d: 1, a: 't = RC ln 3 ≈ 1.1 RC.' },
         ],
       },
       {
-        id: 'mcu-girisleri', ad: 'Mikrodenetleyici girişleri', sure: 35, kisa: 'Yukarı ve aşağı çekme, buton, sıçrama ve seviye dönüştürme',
-        hedefler: ['Dijital giriş seviyelerini ve boşta kalan girişin sorununu anlamak', 'Yukarı ve aşağı çekme dirençlerini doğru kullanmak', 'Buton sıçramasını gidermek', '5 V ile 3,3 V arasında güvenli bağlantı kurmak'],
+        id: 'mcu-girisleri', ad: 'مداخل المتحكّم الدقيق', sure: 35, kisa: 'الرفع والخفض، والزر، والارتداد، وتحويل المستوى',
+        hedefler: ['فهم مستويات الدخل الرقمي ومشكلة الدخل العائم', 'استخدام مقاومات الرفع والخفض استخدامًا صحيحًا', 'إزالة ارتداد الزر', 'إقامة وصل آمن بين 5 V و3.3 V'],
         anlatim: h`
-<h3>Dijital giriş seviyeleri</h3>
-<p>Bir mikrodenetleyici girişi gerilimi iki duruma ayırır: belirli bir değerin üstü 1 (yüksek), belirli bir değerin altı 0 (düşük). Datasheet'te bunlar \(V_{IH}\) ve \(V_{IL}\) olarak verilir; CMOS girişlerde çoğu zaman \(V_{IH} \approx 0{,}7\,V_{DD}\), \(V_{IL} \approx 0{,}3\,V_{DD}\)'dir. Aradaki gerilimler belirsizdir.</p>
-<div class="kutu dikkat"><b>Boşta giriş</b>Hiçbir yere bağlı olmayan bir giriş (floating) anten gibi davranır; çevredeki parazitle rastgele 0 ve 1 okur. Elini yaklaştırınca değişen okumalar bundandır. Her giriş mutlaka bir yere çekilmelidir.</div>
-<h3>Yukarı ve aşağı çekme dirençleri</h3>
-<p><b>Yukarı çekme</b> (pull-up) direnci girişi beslemeye bağlar. Buton girişi toprağa bağlar: buton açıkken giriş 1, basılıyken 0 okunur (aktif düşük). <b>Aşağı çekme</b> (pull-down) ise tersidir. Mikrodenetleyicilerin çoğunda yazılımla açılabilen dahili yukarı çekme dirençleri (20 ile 50 kΩ) bulunur.</p>
-<figure data-devre="buton-pullup" data-yazi="10 kΩ yukarı çekme: buton açıkken giriş 3,3 V. Çizim aracında butonu kapatınca 0 V olur."></figure>
-<p>Değer seçerken iki şey dengelenir: direnç küçükse buton basılıyken boşuna akım akar (pilli cihazlarda önemli); çok büyükse giriş gürültüye hassaslaşır. 4,7 ile 10 kΩ çoğu durum için iyidir; uzun kablolarda daha küçük değerler seçilir.</p>
-<h3>Buton sıçraması (bounce)</h3>
-<p>Mekanik kontaklar kapanırken birkaç milisaniye boyunca açılıp kapanır. Hızlı bir mikrodenetleyici bunu onlarca basma olarak görebilir. İki çözüm vardır:</p>
-<ul><li><b>Yazılım</b>: değişimden sonra 10 ile 50 ms bekleyip girişi yeniden oku.</li><li><b>Donanım</b>: 10 kΩ ve 100 nF gibi bir RC filtresi (τ = 1 ms) titreşimi yumuşatır; Schmitt tetikli bir giriş ya da kapı temiz bir geçiş sağlar.</li></ul>
-<h3>5 V ile 3,3 V arasında</h3>
-<p>3,3 V ile çalışan bir mikrodenetleyicinin girişine 5 V uygulamak, girişin içindeki koruma diyotlarından akım akıtır ve zamanla zarar verir (girişin "5 V toleranslı" olduğu datasheet'te açıkça yazmıyorsa).</p>
-<ul><li><b>Tek yönlü, 5 V'tan 3,3 V'a</b>: bir gerilim bölücü yeter. 1,8 kΩ ve 3,3 kΩ ile 5 V, 3,24 V'a iner.</li><li><b>3,3 V'tan 5 V'a</b>: 3,3 V çoğu 5 V'luk girişte yine 1 sayılır, ama \(V_{IH} = 0{,}7 \cdot 5 = 3{,}5\) V isteyen girişler için bir transistör ya da seviye dönüştürücü gerekir.</li><li><b>Çift yönlü hatlar</b> (I2C gibi): bir N-MOSFET (BSS138) ve iki yukarı çekme direnciyle kurulan devre iki yönde de çalışır.</li></ul>
-<figure data-devre="seviye-donusturucu" data-yazi="S1 kapanınca 3,3 V tarafı 0 olur, V<sub>GS</sub> = 3,3 V ile MOSFET açılır ve 5 V tarafını da 0'a çeker. S2 kapanınca önce gövde diyotu, sonra kanal iletir."></figure>
-<div class="kutu ipucu"><b>Dış dünyaya açılan girişler</b>Kablo ile gelen girişlere seri bir direnç (1 ile 10 kΩ) koymak, yanlışlıkla yüksek gerilim gelirse iç diyotlardan akacak akımı sınırlar. Endüstriyel girişlerde optokuplör ile tam yalıtım yapılır.</div>`,
+<h3>مستويات الدخل الرقمي</h3>
+<p>يقسم دخل المتحكّم الدقيق الجهد إلى حالتين: ما فوق قيمة معيّنة 1 (مرتفع)، وما تحت قيمة معيّنة 0 (منخفض). وتُعطى هاتان القيمتان في ورقة البيانات باسم \(V_{IH}\) و\(V_{IL}\)؛ وفي مداخل CMOS يكون غالبًا \(V_{IH} \approx 0.7\,V_{DD}\) و\(V_{IL} \approx 0.3\,V_{DD}\). والجهود بينهما غير محددة.</p>
+<div class="kutu dikkat"><b>الدخل العائم</b>الدخل غير الموصول بأي شيء (floating) يتصرف كهوائي؛ فيقرأ 0 و1 عشوائيًا بسبب التشويش المحيط. والقراءات التي تتغير حين تقرّب يدك سببها هذا. ويجب أن يُسحب كل دخل إلى مستوى ما حتمًا.</div>
+<h3>مقاومات الرفع والخفض</h3>
+<p>مقاومة <b>الرفع</b> (pull-up) تصل الدخل بالتغذية. والزر يصل الدخل بالأرضي: حين يكون الزر غير مضغوط يُقرأ 1، وحين يُضغط يُقرأ 0 (فعّال عند الانخفاض). ومقاومة <b>الخفض</b> (pull-down) عكس ذلك. وفي معظم المتحكّمات الدقيقة مقاومات رفع داخلية (20 إلى 50 kΩ) يمكن تفعيلها بالبرمجة.</p>
+<figure data-devre="buton-pullup" data-yazi="مقاومة رفع 10 kΩ: حين يكون الزر غير مضغوط يكون الدخل 3.3 V. وعند إغلاق الزر في أداة الرسم يصبح 0 V."></figure>
+<p>عند اختيار القيمة يُوازن أمران: إذا كانت المقاومة صغيرة جرى تيار بلا فائدة والزر مضغوط (وهذا مهم في الأجهزة العاملة بالبطارية)؛ وإذا كانت كبيرة جدًا صار الدخل حساسًا للضجيج. والقيم بين 4.7 و10 kΩ جيدة لمعظم الحالات؛ وفي الأسلاك الطويلة تُختار قيم أصغر.</p>
+<h3>ارتداد الزر (bounce)</h3>
+<p>التلامسات الميكانيكية تنفتح وتنغلق مدة بضعة أجزاء من الألف من الثانية وهي تُغلق. وقد يراها المتحكّم الدقيق السريع عشرات الضغطات. وهناك حلّان:</p>
+<ul><li><b>البرمجيات</b>: انتظر بعد التغير 10 إلى 50 ms ثم اقرأ الدخل من جديد.</li><li><b>العتاد</b>: مرشح RC مثل 10 kΩ و100 nF (τ = 1 ms) ينعّم الاهتزاز؛ ودخل أو بوابة بقادح شميت يعطي انتقالًا نظيفًا.</li></ul>
+<h3>بين 5 V و3.3 V</h3>
+<p>تطبيق 5 V على دخل متحكّم دقيق يعمل بـ 3.3 V يُجري تيارًا عبر ثنائيات الحماية داخل الدخل ويضرّه مع الوقت (ما لم يُكتب صراحة في ورقة البيانات أن الدخل "يتحمل 5 V").</p>
+<ul><li><b>باتجاه واحد، من 5 V إلى 3.3 V</b>: يكفي مقسّم جهد. فمع 1.8 kΩ و3.3 kΩ تنزل 5 V إلى 3.24 V.</li><li><b>من 3.3 V إلى 5 V</b>: في معظم مداخل 5 V تُعدّ 3.3 V منطق 1 أيضًا، لكن المداخل التي تريد \(V_{IH} = 0.7 \cdot 5 = 3.5\) V تحتاج إلى ترانزستور أو محوّل مستوى.</li><li><b>الخطوط ثنائية الاتجاه</b> (مثل I2C): الدائرة المبنية بموسفت N (BSS138) ومقاومتي رفع تعمل في الاتجاهين.</li></ul>
+<figure data-devre="seviye-donusturucu" data-yazi="عند إغلاق S1 تصبح جهة 3.3 V صفرًا، فيعمل الموسفت بـ V<sub>GS</sub> = 3.3 V ويسحب جهة 5 V أيضًا إلى 0. وعند إغلاق S2 يوصل الثنائي الداخلي أولًا ثم القناة."></figure>
+<div class="kutu ipucu"><b>المداخل المفتوحة على العالم الخارجي</b>وضع مقاومة على التوالي (1 إلى 10 kΩ) في المداخل الآتية عبر الأسلاك يحدّ التيار الذي سيجري في الثنائيات الداخلية إذا جاء جهد عالٍ خطأً. وفي المداخل الصناعية يُعمل عزل كامل بمقرن ضوئي (optocoupler).</div>`,
         formuller: [
-          { ad: 'Yukarı çekme akımı (basılıyken)', tex: h`I = \frac{V_{DD}}{R_{çekme}}`, degiskenler: [['V_{DD}', 'mikrodenetleyici beslemesi', 'V'], ['R_{çekme}', 'yukarı çekme direnci', 'Ω']] },
-          { ad: 'Giriş eşikleri (CMOS, tipik)', tex: h`V_{IH} \approx 0{,}7\,V_{DD}, \qquad V_{IL} \approx 0{,}3\,V_{DD}`, degiskenler: [['V_{IH}', '1 kabul edilen en düşük gerilim', 'V'], ['V_{IL}', '0 kabul edilen en yüksek gerilim', 'V']], not: 'Kesin değerler datasheet\'tedir.' },
-          { ad: 'Seviye düşürme bölücüsü', tex: h`V_{çıkış} = V_{giriş} \cdot \frac{R_2}{R_1 + R_2}`, degiskenler: [['R_1, R_2', 'üst ve alt direnç', 'Ω']] },
-          { ad: 'Sıçrama filtresi zaman sabiti', tex: h`\tau = R \cdot C`, degiskenler: [[h`\tau`, 'filtrenin zaman sabiti (birkaç ms yeterli)', 's']] },
+          { ad: 'تيار الرفع (والزر مضغوط)', tex: h`I = \frac{V_{DD}}{R_{pull}}`, degiskenler: [['V_{DD}', 'تغذية المتحكّم الدقيق', 'V'], ['R_{pull}', 'مقاومة الرفع', 'Ω']] },
+          { ad: 'عتبتا الدخل (CMOS، نموذجي)', tex: h`V_{IH} \approx 0.7\,V_{DD}, \qquad V_{IL} \approx 0.3\,V_{DD}`, degiskenler: [['V_{IH}', 'أدنى جهد يُعدّ 1', 'V'], ['V_{IL}', 'أعلى جهد يُعدّ 0', 'V']], not: 'القيم الدقيقة في ورقة البيانات.' },
+          { ad: 'مقسّم خفض المستوى', tex: h`V_{out} = V_{in} \cdot \frac{R_2}{R_1 + R_2}`, degiskenler: [['R_1, R_2', 'المقاومة العليا والسفلى', 'Ω']] },
+          { ad: 'الثابت الزمني لمرشح الارتداد', tex: h`\tau = R \cdot C`, degiskenler: [[h`\tau`, 'الثابت الزمني للمرشح (بضعة ms تكفي)', 's']] },
         ],
         ornekler: [
-          { soru: h`<p>3,3 V'luk bir mikrodenetleyicide 10 kΩ yukarı çekme direncine bağlı bir buton var. Buton açıkken ve basılıyken giriş gerilimi ve akım nedir?</p>`, adimlar: [h`Açıkken: girişten akım akmaz, giriş 3,3 V (1)`, h`Basılıyken: giriş toprağa bağlı, 0 V (0)`, h`Basılıyken akım: 3,3 / 10k = 0,33 mA`], sonuc: 'Açık 3,3 V, basılı 0 V; 0,33 mA' },
-          { soru: h`<p>5 V'luk bir sensör çıkışı 3,3 V'luk bir girişe 1,8 kΩ ve 3,3 kΩ'luk bölücüyle bağlanıyor. Giriş ne görür?</p>`, adimlar: [h`5 · 3,3 / (1,8 + 3,3) = 5 · 0,647 = 3,24 V`, h`3,3 V'un altında ve V<sub>IH</sub> (2,31 V) değerinin üstünde: güvenli 1`], sonuc: '3,24 V' },
-          { soru: h`<p>Şemadaki seviye dönüştürücüde iki anahtar da açıkken iki taraf ne görür? S1 kapanınca ne olur?</p>`, adimlar: [h`İkisi de açıkken: 3,3 V tarafı R1 ile 3,3 V'ta, 5 V tarafı R2 ile 5 V'ta. V<sub>GS</sub> = 3,3 − 3,3 = 0, MOSFET kapalı`, h`S1 kapanınca source 0 V'a iner, V<sub>GS</sub> = 3,3 V olur, MOSFET açılır`, h`Drain de toprağa çekilir: 5 V tarafı da 0 okur`], sonuc: 'Düşük seviye iki yöne de aktarılır' },
+          { soru: h`<p>في متحكّم دقيق 3.3 V زر موصول بمقاومة رفع 10 kΩ. ما جهد الدخل والتيار حين يكون الزر غير مضغوط وحين يُضغط؟</p>`, adimlar: [h`غير مضغوط: لا يجري تيار من الدخل، والدخل 3.3 V (1)`, h`مضغوط: الدخل موصول بالأرضي، 0 V (0)`, h`التيار والزر مضغوط: 3.3 / 10k = 0.33 mA`], sonuc: 'غير مضغوط 3.3 V، ومضغوط 0 V؛ و0.33 mA' },
+          { soru: h`<p>يوصل خرج حسّاس 5 V بدخل 3.3 V عبر مقسّم 1.8 kΩ و3.3 kΩ. ماذا يرى الدخل؟</p>`, adimlar: [h`5 · 3.3 / (1.8 + 3.3) = 5 · 0.647 = 3.24 V`, h`تحت 3.3 V وفوق قيمة V<sub>IH</sub> (2.31 V): منطق 1 آمن`], sonuc: '3.24 V' },
+          { soru: h`<p>في محوّل المستوى المرسوم، ماذا ترى الجهتان حين يكون المفتاحان مفتوحين؟ وماذا يحدث عند إغلاق S1؟</p>`, adimlar: [h`والمفتاحان مفتوحان: جهة 3.3 V عند 3.3 V عبر R1، وجهة 5 V عند 5 V عبر R2. وV<sub>GS</sub> = 3.3 − 3.3 = 0، فالموسفت مطفأ`, h`عند إغلاق S1 ينزل المنبع إلى 0 V، فيصبح V<sub>GS</sub> = 3.3 V ويعمل الموسفت`, h`ويُسحب المصرف أيضًا إلى الأرضي: فتقرأ جهة 5 V أيضًا 0`], sonuc: 'المستوى المنخفض يُنقل في الاتجاهين' },
         ],
         odevler: [
-          { soru: h`<p>5 V'luk bir sistemde 4,7 kΩ yukarı çekme direncine bağlı buton basılıyken ne kadar akım akar?</p>`, cevap: 'Yaklaşık 1,06 mA', cozum: [h`I = 5 / 4700 = 1,06 mA`], zorluk: 'kolay' },
-          { soru: h`<p>5 V'luk bir sensörün çıkışını 3,3 V'luk bir girişe bağlamak için 10 kΩ ve 20 kΩ kullanılıyor. Hangisi üstte, giriş ne görür?</p>`, cevap: '10 kΩ üstte, 20 kΩ altta; yaklaşık 3,33 V', cozum: [h`Çıkışın 2/3'ü isteniyor: alttaki direnç büyük olmalı`, h`5 · 20 / 30 = 3,33 V`], zorluk: 'kolay' },
-          { soru: h`<p>10 kΩ ve 1 µF ile bir sıçrama filtresi kuruluyor. Zaman sabiti nedir? Bu değer bir buton için uygun mu?</p>`, cevap: '10 ms; uygun (biraz yavaş ama güvenli)', cozum: [h`τ = 10 000 · 10<sup>−6</sup> = 10 ms`, h`Buton sıçraması çoğu zaman birkaç ms sürer; 10 ms bunu fazlasıyla bastırır. Çok hızlı basışlar için 100 nF (1 ms) da yeterlidir.`], zorluk: 'kolay' },
-          { soru: h`<p>Bir 3,3 V girişine kablo ucunda yanlışlıkla 12 V geliyor. Girişte 1 kΩ ve 10 kΩ seri direnç varken iç koruma diyotundan geçen akım yaklaşık ne olur? (Diyot iletimi 0,3 V kabul et.)</p>`, cevap: '1 kΩ ile yaklaşık 8,4 mA; 10 kΩ ile 0,84 mA', cozum: [h`Giriş 3,3 + 0,3 = 3,6 V'ta sınırlanır; direnç üzerinde 12 − 3,6 = 8,4 V kalır`, h`1 kΩ: 8,4 mA, çoğu mikrodenetleyici için fazla`, h`10 kΩ: 0,84 mA; çoğu zaman güvenli sınırda. Daha iyisi bir zener ya da TVS diyotla korumak`], zorluk: 'zor' },
+          { soru: h`<p>في نظام 5 V، كم التيار الذي يجري حين يُضغط زر موصول بمقاومة رفع 4.7 kΩ؟</p>`, cevap: 'نحو 1.06 mA', cozum: [h`I = 5 / 4700 = 1.06 mA`], zorluk: 'kolay' },
+          { soru: h`<p>لوصل خرج حسّاس 5 V بدخل 3.3 V تُستخدم 10 kΩ و20 kΩ. أيهما في الأعلى، وماذا يرى الدخل؟</p>`, cevap: '10 kΩ في الأعلى و20 kΩ في الأسفل؛ ونحو 3.33 V', cozum: [h`المطلوب 2/3 الخرج: فيجب أن تكون المقاومة السفلى هي الكبيرة`, h`5 · 20 / 30 = 3.33 V`], zorluk: 'kolay' },
+          { soru: h`<p>يُبنى مرشح ارتداد بـ 10 kΩ و1 µF. ما الثابت الزمني؟ وهل هذه القيمة مناسبة لزر؟</p>`, cevap: '10 ms؛ مناسبة (بطيئة قليلًا لكنها آمنة)', cozum: [h`τ = 10 000 · 10<sup>−6</sup> = 10 ms`, h`ارتداد الزر يدوم غالبًا بضعة ms؛ و10 ms تخمده وزيادة. وللضغطات السريعة جدًا يكفي 100 nF (1 ms) أيضًا.`], zorluk: 'kolay' },
+          { soru: h`<p>يصل خطأً جهد 12 V من طرف سلك إلى دخل 3.3 V. كم التيار التقريبي المارّ في ثنائي الحماية الداخلي حين يكون على الدخل مقاومة على التوالي 1 kΩ، ثم 10 kΩ؟ (خذ جهد توصيل الثنائي 0.3 V.)</p>`, cevap: 'مع 1 kΩ نحو 8.4 mA؛ ومع 10 kΩ نحو 0.84 mA', cozum: [h`يُحدّ الدخل عند 3.3 + 0.3 = 3.6 V؛ فيبقى على المقاومة 12 − 3.6 = 8.4 V`, h`1 kΩ: 8.4 mA، وهذا كثير لمعظم المتحكّمات الدقيقة`, h`10 kΩ: 0.84 mA؛ آمن غالبًا وعلى الحد. والأفضل الحماية بزينر أو بثنائي TVS`], zorluk: 'zor' },
         ],
         test: [
-          { s: 'Yukarı çekme dirençli bir butona basıldığında giriş ne okur?', c: ['1', '0', 'Belirsiz', 'Besleme yarısı'], d: 1, a: 'Buton girişi toprağa bağlar.' },
-          { s: 'Hiçbir yere bağlı olmayan bir giriş ne okur?', c: ['Hep 0', 'Hep 1', 'Rastgele değerler', 'Besleme gerilimi'], d: 2, a: 'Boşta giriş parazitlerden etkilenir; mutlaka bir yere çekilmelidir.' },
-          { s: '5 V\'luk tek yönlü bir sinyali 3,3 V girişe indirmenin en basit yolu nedir?', c: ['Doğrudan bağlamak', 'Gerilim bölücü', 'Kondansatör', 'Röle'], d: 1, a: 'İki dirençle 5 V güvenli bir seviyeye iner.' },
+          { s: 'ماذا يقرأ الدخل حين يُضغط زر موصول بمقاومة رفع؟', c: ['1', '0', 'غير محدد', 'نصف التغذية'], d: 1, a: 'الزر يصل الدخل بالأرضي.' },
+          { s: 'ماذا يقرأ دخل غير موصول بأي شيء؟', c: ['0 دائمًا', '1 دائمًا', 'قيمًا عشوائية', 'جهد التغذية'], d: 2, a: 'الدخل العائم يتأثر بالتشويش؛ ويجب أن يُسحب إلى مستوى ما حتمًا.' },
+          { s: 'ما أبسط طريقة لإنزال إشارة 5 V باتجاه واحد إلى دخل 3.3 V؟', c: ['الوصل المباشر', 'مقسّم الجهد', 'مكثّف', 'مرحّل'], d: 1, a: 'بمقاومتين تنزل 5 V إلى مستوى آمن.' },
         ],
       },
       {
-        id: 'mcu-cikislari', ad: 'Mikrodenetleyici çıkışları ve yük sürme', sure: 35, kisa: 'Pin sınırları, açık drain, doğru sürücü seçimi ve PWM',
-        hedefler: ['Pin akım sınırlarını ve toplam akım sınırını bilmek', 'Push-pull ve açık drain çıkışları ayırt etmek', 'Her yük türü için doğru sürücüyü seçmek', 'PWM, ortak toprak ve gürültü konularını uygulamaya geçirmek'],
+        id: 'mcu-cikislari', ad: 'مخارج المتحكّم الدقيق وتشغيل الأحمال', sure: 35, kisa: 'حدود الأطراف، والمصرف المفتوح، واختيار دارة القيادة الصحيحة، وPWM',
+        hedefler: ['معرفة حدود تيار الطرف وحد التيار الكلي', 'التمييز بين مخارج push-pull والمصرف المفتوح', 'اختيار دارة القيادة الصحيحة لكل نوع من الأحمال', 'تطبيق PWM والأرضي المشترك ومسائل الضجيج'],
         anlatim: h`
-<h3>Pin ne kadar akım verebilir?</h3>
-<p>Mikrodenetleyici pinleri küçük sinyaller için tasarlanmıştır. Datasheet'te pin başına bir mutlak sınır, bir de önerilen çalışma akımı verilir (çoğu zaman pin başına birkaç mA ile 20 mA arası). Ayrıca bütün pinlerin toplamı ve besleme bacaklarından geçen toplam akım için de bir sınır vardır. Pin akım verirken çıkış gerilimi de düşer; datasheet'teki \(V_{OH}\) değeri belirli bir akım için verilir.</p>
-<h3>Push-pull ve açık drain</h3>
-<ul><li><b>Push-pull</b> (varsayılan): pin hem beslemeye hem toprağa çekebilir.</li><li><b>Açık drain</b> (open-drain): pin yalnızca toprağa çeker, 1 için dışarıdan bir yukarı çekme direnci gerekir. Aynı hatta birden fazla cihaz bağlanabilir ve yukarı çekme başka bir gerilime yapılabilir. I2C hattı böyle çalışır.</li></ul>
-<h3>Hangi yük, hangi sürücü?</h3>
-<table><thead><tr><th>Yük</th><th>Önerilen sürüş</th></tr></thead><tbody>
-<tr><td>Gösterge LED'i (birkaç mA)</td><td>Doğrudan pin ve ön direnç</td></tr>
-<tr><td>Aktif buzzer (20 ile 30 mA)</td><td>NPN ya da küçük N-MOSFET</td></tr>
-<tr><td>Röle bobini</td><td>NPN ya da N-MOSFET, bobine ters paralel diyot</td></tr>
-<tr><td>DC motor, fan, LED şerit</td><td>Logic level N-MOSFET, diyot, PWM</td></tr>
-<tr><td>Motorun yönünü değiştirmek</td><td>H köprüsü sürücü (DRV8833, TB6612)</td></tr>
-<tr><td>Step motor</td><td>Step motor sürücüsü (A4988, TMC2209)</td></tr>
-<tr><td>Servo motor</td><td>Sinyal doğrudan pinden, besleme ayrı bir kaynaktan</td></tr>
-<tr><td>Şebeke (230 V) yükleri</td><td>Röle modülü ya da katı hal rölesi; yalıtım şart</td></tr></tbody></table>
-<figure data-devre="led-mcu" data-yazi="En basit çıkış: 3,3 V pin, 220 Ω, LED, yaklaşık 6 mA."></figure>
-<figure data-devre="mosfet-motor" data-yazi="Büyük yük: pin yalnızca MOSFET kapısını sürer, motor akımı MOSFET'ten geçer."></figure>
+<h3>كم التيار الذي يعطيه الطرف؟</h3>
+<p>أطراف المتحكّم الدقيق مصمّمة للإشارات الصغيرة. وتعطي ورقة البيانات لكل طرف حدًا مطلقًا وتيار تشغيل موصى به (غالبًا بين بضعة mA و20 mA لكل طرف). وهناك فوق ذلك حد لمجموع كل الأطراف وللتيار الكلي المارّ في أطراف التغذية. وعندما يعطي الطرف تيارًا ينخفض جهد الخرج أيضًا؛ فقيمة \(V_{OH}\) في ورقة البيانات معطاة لتيار معيّن.</p>
+<h3>push-pull والمصرف المفتوح</h3>
+<ul><li><b>push-pull</b> (الافتراضي): يستطيع الطرف السحب إلى التغذية وإلى الأرضي معًا.</li><li><b>المصرف المفتوح</b> (open-drain): لا يسحب الطرف إلا إلى الأرضي، ويلزم للمنطق 1 مقاومة رفع خارجية. ويمكن وصل أكثر من جهاز بالخط نفسه، ويمكن أن يكون الرفع إلى جهد آخر. وخط I2C يعمل هكذا.</li></ul>
+<h3>أي حمل وأي دارة قيادة؟</h3>
+<table><thead><tr><th>الحمل</th><th>طريقة القيادة الموصى بها</th></tr></thead><tbody>
+<tr><td>LED بيان (بضعة mA)</td><td>الطرف مباشرة مع مقاومة حماية</td></tr>
+<tr><td>طنّان فعّال (20 إلى 30 mA)</td><td>NPN أو موسفت N صغير</td></tr>
+<tr><td>ملف مرحّل</td><td>NPN أو موسفت N، وثنائي على التوازي مع الملف ومعكوس</td></tr>
+<tr><td>محرك DC، مروحة، شريط LED</td><td>موسفت N بمستوى منطقي، وثنائي، وPWM</td></tr>
+<tr><td>عكس اتجاه المحرك</td><td>دارة قيادة بجسر H (DRV8833، TB6612)</td></tr>
+<tr><td>محرك خطوي</td><td>دارة قيادة المحرك الخطوي (A4988، TMC2209)</td></tr>
+<tr><td>محرك سيرفو</td><td>الإشارة مباشرة من الطرف، والتغذية من مصدر منفصل</td></tr>
+<tr><td>أحمال الشبكة (230 V)</td><td>وحدة مرحّل أو مرحّل حالة صلبة؛ والعزل ضروري</td></tr></tbody></table>
+<figure data-devre="led-mcu" data-yazi="أبسط خرج: طرف 3.3 V، و220 Ω، وLED، ونحو 6 mA."></figure>
+<figure data-devre="mosfet-motor" data-yazi="حمل كبير: الطرف يقود بوابة الموسفت فقط، وتيار المحرك يمرّ في الموسفت."></figure>
 <h3>PWM</h3>
-<p>Pin hızla açılıp kapatılarak ortalama güç ayarlanır. LED parlaklığı, motor hızı ve ısıtıcı gücü böyle kontrol edilir. LED için birkaç yüz Hz ile birkaç kHz, motor için duyulmayan 20 kHz civarı seçilir. MOSFET'li sürüşte yüksek frekansta kapı sürme hızı ve anahtarlama kaybı önem kazanır (Paket 6).</p>
-<h3>Ortak toprak ve gürültü</h3>
-<ul><li>Yük ayrı bir güç kaynağından besleniyorsa, o kaynağın eksi ucu mikrodenetleyicinin toprağıyla <b>birleştirilmelidir</b>. Aksi hâlde kapı ya da beyz sinyalinin bir referansı olmaz.</li><li>Motor ve röle gibi yüklerin büyük akımı, mikrodenetleyicinin toprak yolu üzerinden dönmemeli; güç ve sinyal toprakları tek bir noktada birleştirilir.</li><li>Her entegrenin yanına 100 nF dekuplaj kondansatörü, motor uçlarına da 100 nF konur. Motor ilk kalktığında besleme çökerse mikrodenetleyici sıfırlanabilir; büyük bir elektrolitik kondansatör ve ayrı besleme bu sorunu çözer.</li></ul>`,
+<p>بتشغيل الطرف وإطفائه بسرعة يُضبط متوسط القدرة. وهكذا يُتحكم في سطوع الـ LED وسرعة المحرك وقدرة السخّان. ويُختار للـ LED من بضع مئات Hz إلى بضعة kHz، وللمحرك نحو 20 kHz غير المسموعة. وفي القيادة بالموسفت تزداد عند الترددات العالية أهمية سرعة قيادة البوابة وفقد التبديل (الحزمة 6).</p>
+<h3>الأرضي المشترك والضجيج</h3>
+<ul><li>إذا كان الحمل يتغذى من مزوّد طاقة منفصل فيجب <b>وصل</b> الطرف السالب لذلك المزوّد بأرضي المتحكّم الدقيق. وإلا فلن يكون لإشارة البوابة أو القاعدة مرجع.</li><li>يجب ألا يعود التيار الكبير لأحمال مثل المحرك والمرحّل عبر مسار الأرضي الخاص بالمتحكّم الدقيق؛ ويُوصل أرضيا القدرة والإشارة في نقطة واحدة.</li><li>يوضع مكثّف فصل 100 nF بجانب كل دائرة متكاملة، و100 nF على طرفي المحرك أيضًا. وإذا انهارت التغذية عند بدء دوران المحرك فقد يُعاد تشغيل المتحكّم الدقيق؛ ومكثّف كهرلي كبير وتغذية منفصلة يحلّان هذه المشكلة.</li></ul>`,
         formuller: [
-          { ad: 'Pin akımı (LED)', tex: h`I = \frac{V_{OH} - V_F}{R}`, degiskenler: [['V_{OH}', 'pinin yüksek seviyedeki çıkış gerilimi', 'V'], ['V_F', 'LED iletim gerilimi', 'V']] },
-          { ad: 'Toplam akım kontrolü', tex: h`\sum I_{pin} \le I_{toplam,maks}`, degiskenler: [['I_{toplam,maks}', 'datasheet\'teki toplam akım sınırı', 'A']] },
-          { ad: 'PWM ortalaması', tex: h`P_{ort} = D \cdot P_{tam}`, degiskenler: [['D', 'görev oranı', ''], ['P_{tam}', 'yük sürekli açıkken güç', 'W']], not: 'Direnç gibi davranan yüklerde güç görev oranıyla orantılıdır.' },
+          { ad: 'تيار الطرف (LED)', tex: h`I = \frac{V_{OH} - V_F}{R}`, degiskenler: [['V_{OH}', 'جهد خرج الطرف في المستوى المرتفع', 'V'], ['V_F', 'جهد توصيل الـ LED', 'V']] },
+          { ad: 'التحقق من التيار الكلي', tex: h`\sum I_{pin} \le I_{total,max}`, degiskenler: [['I_{total,max}', 'حد التيار الكلي في ورقة البيانات', 'A']] },
+          { ad: 'متوسط PWM', tex: h`P_{avg} = D \cdot P_{full}`, degiskenler: [['D', 'نسبة التشغيل', ''], ['P_{full}', 'القدرة والحمل في التشغيل الدائم', 'W']], not: 'في الأحمال التي تتصرف كمقاومة تتناسب القدرة مع نسبة التشغيل.' },
         ],
         ornekler: [
-          { soru: h`<p>3,3 V pin, 220 Ω ve kırmızı LED (2 V). Akım nedir? Pin sınırı 8 mA ise uygun mu?</p>`, adimlar: [h`I = (3,3 − 2) / 220 = 5,9 mA`, h`8 mA sınırının altında: uygun`], sonuc: '5,9 mA, güvenli' },
-          { soru: h`<p>Aynı porttan sekiz LED 10'ar mA ile sürülürse toplam akım nedir? Neye dikkat edilmeli?</p>`, adimlar: [h`Toplam: 8 · 10 = 80 mA`, h`Pin başına sınır sağlansa bile port ya da besleme bacağı için toplam sınır aşılabilir`, h`Datasheet'teki toplam sınıra bak; gerekirse akımı düşür ya da bir sürücü entegresi (ULN2803, 74HC595 ve transistörler) kullan`], sonuc: '80 mA; toplam sınırı kontrol et' },
-          { soru: h`<p>12 V, 0,2 A'lik bir fan PWM ile hız kontrol edilecek. Hangi devreyi kurarsın?</p>`, adimlar: [h`Akım pin için büyük: logic level bir N-MOSFET (3,3 V için AO3400, 5 V için IRLZ44N)`, h`Fan bir motor: ters paralel Schottky diyot`, h`Kapı direnci 100 Ω, aşağı çekme 10 kΩ, PWM yaklaşık 25 kHz (bilgisayar fanı standardı)`], sonuc: 'N-MOSFET, diyot ve PWM' },
+          { soru: h`<p>طرف 3.3 V، و220 Ω، وLED أحمر (2 V). كم التيار؟ وإذا كان حد الطرف 8 mA فهل هذا مناسب؟</p>`, adimlar: [h`I = (3.3 − 2) / 220 = 5.9 mA`, h`تحت حد 8 mA: مناسب`], sonuc: '5.9 mA، آمن' },
+          { soru: h`<p>إذا شُغّلت ثمانية LED من المنفذ نفسه بتيار 10 mA لكلٍّ منها فكم التيار الكلي؟ وإلامَ يجب الانتباه؟</p>`, adimlar: [h`المجموع: 8 · 10 = 80 mA`, h`حتى لو تحقق حد كل طرف فقد يُتجاوز الحد الكلي للمنفذ أو لطرف التغذية`, h`انظر إلى الحد الكلي في ورقة البيانات؛ وإن لزم فأنزل التيار أو استخدم دائرة قيادة (ULN2803، أو 74HC595 مع ترانزستورات)`], sonuc: '80 mA؛ تحقّق من الحد الكلي' },
+          { soru: h`<p>سيُتحكم بسرعة مروحة 12 V و0.2 A بـ PWM. أي دائرة تبني؟</p>`, adimlar: [h`التيار كبير على الطرف: موسفت N بمستوى منطقي (AO3400 لـ 3.3 V، وIRLZ44N لـ 5 V)`, h`المروحة محرك: ثنائي شوتكي على التوازي ومعكوس`, h`مقاومة بوابة 100 Ω، ومقاومة خفض 10 kΩ، وPWM نحو 25 kHz (معيار مراوح الحاسوب)`], sonuc: 'موسفت N وثنائي وPWM' },
         ],
         odevler: [
-          { soru: h`<p>Pin akımı 8 mA ile sınırlı. 3,3 V'tan kırmızı LED (2 V) sürerken direnç en az kaç olmalı? E12'den seç.</p>`, cevap: '180 Ω', cozum: [h`R ≥ (3,3 − 2) / 0,008 = 162,5 Ω`, h`E12'de bir üstteki 180 Ω → I = 7,2 mA`], zorluk: 'kolay' },
-          { soru: h`<p>3,3 V ile çalışan bir mikrodenetleyicinin açık drain çıkışıyla, 5 V ile çalışan bir devreye sinyal göndermek istiyorsun. Ne yaparsın?</p>`, cevap: 'Hattı 5 V\'a bir yukarı çekme direnciyle bağla (pin 5 V toleranslıysa)', cozum: [h`Açık drain pin yalnızca toprağa çeker; 1 seviyesini dış yukarı çekme direnci belirler.`, h`Yukarı çekme 5 V'a yapılırsa hat 0 ile 5 V arasında değişir.`, h`Dikkat: pin kapalıyken bile hat 5 V'ta olur; pinin 5 V toleranslı olduğu datasheet'te yazmalı. Değilse araya bir transistör ya da MOSFET koy.`], zorluk: 'orta' },
-          { soru: h`<p>24 V, 2 A çeken bir selenoid valf açılıp kapatılacak. Hangi sürücüyü ve korumayı seçersin?</p>`, cevap: 'Logic level N-MOSFET ve ters paralel diyot', cozum: [h`Selenoid bir bobindir: ters paralel diyot şart.`, h`2 A için düşük RDS(on)'lu bir N-MOSFET (V<sub>DS</sub> en az 40 ile 60 V) alçak taraf anahtar olarak kullanılır.`, h`Kayıp: RDS(on) = 25 mΩ ise 2² · 0,025 = 0,1 W; soğutucu gerekmez.`], zorluk: 'orta' },
-          { soru: h`<p>Bir servo motoru mikrodenetleyici kartının 5 V çıkışından beslemek neden sorun çıkarabilir?</p>`, cevap: 'Servo kalkışta yüksek akım çeker; besleme çöker ve kart sıfırlanabilir.', cozum: [h`Servo hareket başlarken birkaç yüz mA ile 1 A arası anlık akım çekebilir.`, h`Kartın regülatörü ya da USB bu akımı veremez; gerilim düşer, mikrodenetleyici sıfırlanır.`, h`Servoyu ayrı bir 5 ile 6 V kaynaktan besle, toprakları birleştir, sinyali pinden ver.`], zorluk: 'kolay' },
+          { soru: h`<p>تيار الطرف محدود بـ 8 mA. عند تشغيل LED أحمر (2 V) من 3.3 V كم يجب أن تكون المقاومة على الأقل؟ اخترها من E12.</p>`, cevap: '180 Ω', cozum: [h`R ≥ (3.3 − 2) / 0.008 = 162.5 Ω`, h`القيمة الأعلى التالية في E12 هي 180 Ω → I = 7.2 mA`], zorluk: 'kolay' },
+          { soru: h`<p>تريد إرسال إشارة من مخرج بمصرف مفتوح لمتحكّم دقيق يعمل بـ 3.3 V إلى دائرة تعمل بـ 5 V. ماذا تفعل؟</p>`, cevap: 'صِل الخط بـ 5 V عبر مقاومة رفع (إذا كان الطرف يتحمل 5 V)', cozum: [h`طرف المصرف المفتوح لا يسحب إلا إلى الأرضي؛ ومستوى 1 تحدده مقاومة الرفع الخارجية.`, h`إذا كان الرفع إلى 5 V تغيّر الخط بين 0 و5 V.`, h`انتبه: حتى والطرف مطفأ يكون الخط عند 5 V؛ فيجب أن يكون مكتوبًا في ورقة البيانات أن الطرف يتحمل 5 V. وإلا فضع بينهما ترانزستورًا أو موسفت.`], zorluk: 'orta' },
+          { soru: h`<p>سيُشغَّل صمام لولبي يسحب 2 A عند 24 V ويُطفأ. أي دارة قيادة وأي حماية تختار؟</p>`, cevap: 'موسفت N بمستوى منطقي وثنائي على التوازي ومعكوس', cozum: [h`الصمام اللولبي ملف: والثنائي على التوازي ومعكوسًا ضروري.`, h`لـ 2 A يُستخدم موسفت N قيمة RDS(on) فيه منخفضة (V<sub>DS</sub> بين 40 و60 V على الأقل) مفتاحًا في الجانب المنخفض.`, h`الفقد: إذا كانت RDS(on) = 25 mΩ فهو 2² · 0.025 = 0.1 W؛ ولا يلزم مبدّد.`], zorluk: 'orta' },
+          { soru: h`<p>لماذا قد يسبب تغذية محرك سيرفو من خرج 5 V في لوحة المتحكّم الدقيق مشكلة؟</p>`, cevap: 'السيرفو يسحب تيارًا عاليًا عند البدء؛ فتنهار التغذية وقد يُعاد تشغيل اللوحة.', cozum: [h`عند بدء الحركة قد يسحب السيرفو تيارًا لحظيًا بين بضع مئات mA و1 A.`, h`منظّم اللوحة أو USB لا يستطيع إعطاء هذا التيار؛ فينخفض الجهد ويُعاد تشغيل المتحكّم الدقيق.`, h`غذِّ السيرفو من مصدر منفصل بين 5 و6 V، وصِل الأرضيين، وأعطِ الإشارة من الطرف.`], zorluk: 'kolay' },
         ],
         test: [
-          { s: 'Bir röleyi doğrudan mikrodenetleyici pininden sürmek uygun mudur?', c: ['Evet, her zaman', 'Hayır; bobin akımı pin için çok büyüktür ve diyot gerekir', 'Yalnızca 3,3 V\'ta', 'Yalnızca PWM ile'], d: 1, a: 'Transistör ya da MOSFET ve serbest geçiş diyotu kullanılır.' },
-          { s: 'Açık drain bir çıkış ne yapabilir?', c: ['Yalnızca beslemeye çeker', 'Yalnızca toprağa çeker', 'Hem beslemeye hem toprağa çeker', 'Hiçbir şey'], d: 1, a: '1 seviyesi dış yukarı çekme direncinden gelir.' },
-          { s: 'Yük ayrı bir güç kaynağından besleniyorsa topraklar için ne yapılmalı?', c: ['Ayrı tutulmalı', 'Birleştirilmeli', 'Yük toprağı beslemenin artısına bağlanmalı', 'Fark etmez'], d: 1, a: 'Kontrol sinyalinin bir referansı olması için ortak toprak gerekir.' },
+          { s: 'هل يناسب تشغيل مرحّل مباشرة من طرف المتحكّم الدقيق؟', c: ['نعم، دائمًا', 'لا؛ فتيار الملف كبير جدًا على الطرف، ويلزم ثنائي', 'فقط عند 3.3 V', 'فقط بـ PWM'], d: 1, a: 'يُستخدم ترانزستور أو موسفت وثنائي إخماد.' },
+          { s: 'ماذا يستطيع مخرج بمصرف مفتوح أن يفعل؟', c: ['يسحب إلى التغذية فقط', 'يسحب إلى الأرضي فقط', 'يسحب إلى التغذية وإلى الأرضي', 'لا شيء'], d: 1, a: 'مستوى 1 يأتي من مقاومة الرفع الخارجية.' },
+          { s: 'إذا كان الحمل يتغذى من مزوّد طاقة منفصل فماذا يجب أن يُفعل بالأرضيات؟', c: ['يجب إبقاؤها منفصلة', 'يجب وصلها', 'يجب وصل أرضي الحمل بموجب التغذية', 'لا فرق'], d: 1, a: 'يلزم أرضي مشترك كي يكون لإشارة التحكم مرجع.' },
         ],
       },
     ],
