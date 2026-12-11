@@ -164,6 +164,9 @@
     grupla(e, gruplar);
     gruplar.forEach(diziYalit);
   };
+  /* Yüzde: Türkçede %5, Arapçada 5% */
+  DA.yuzde = (t) => (DA.ar ? t + '%' : '%' + t);
+
   DA.oku = function (s) {
     if (typeof s === 'number') return s;
     if (s === null || s === undefined) return NaN;

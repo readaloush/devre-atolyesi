@@ -142,7 +142,7 @@
       const uy = [];
       if (poz(g.RL)) {
         const R2p = (g.R2 * g.RL) / (g.R2 + g.RL), VL = (g.Vin * R2p) / (g.R1 + R2p);
-        son.push({ ad: 'جهد الخرج (مع الحمل)', deger: S(VL, 'V'), ana: true, alt: 'أقل من القيمة بلا حمل بنسبة %' + N(((Vout - VL) / Vout) * 100, 2) + ' düşük' });
+        son.push({ ad: 'جهد الخرج (مع الحمل)', deger: S(VL, 'V'), ana: true, alt: `أقل من القيمة بلا حمل بنسبة ${N(((Vout - VL) / Vout) * 100, 2)}%` });
         ad.push('يصبح الحمل على التوازي مع R2: R2 ∥ RL = ' + S(R2p, 'Ω'), 'الخرج مع الحمل = V<sub>in</sub> · (R2 ∥ RL) / (R1 + R2 ∥ RL) = ' + S(VL, 'V'));
         if ((Vout - VL) / Vout > 0.05) uy.push('الحمل يخفض الخرج بأكثر من 5%. اختر مقاومات المقسّم أصغر من الحمل بعشر مرات على الأقل، أو ضع عازلًا (تابع جهد) عند الخرج.');
       }
@@ -208,9 +208,9 @@
       const ad = [
         'حلقات الأرقام: ' + rakamlar.map((r) => renkAd(+r) + ' = ' + r).join(', ') + ' → ' + taban,
         'المضاعف: ' + renkAd(c) + ' = 10^' + c + ' → ' + taban + ' × ' + N(Math.pow(10, c), 6) + ' = ' + S(R, 'Ω'),
-        'السماحية ±' + N(tol) + '%: القيمة الحقيقية قد تكون بين ' + S(R * (1 - tol / 100), 'Ω', 4) + ' و' + S(R * (1 + tol / 100), 'Ω', 4) + '.',
+        'السماحية ±' + DA.yuzde(N(tol)) + '%: القيمة الحقيقية قد تكون بين ' + S(R * (1 - tol / 100), 'Ω', 4) + ' و' + S(R * (1 + tol / 100), 'Ω', 4) + '.',
       ];
-      const son = [{ ad: 'المقاومة', deger: R > 0 ? S(R, 'Ω', 4) : '0 Ω', ana: true, alt: '±%' + N(tol) + ' سماحية' }, { ad: 'المدى', deger: S(R * (1 - tol / 100), 'Ω', 4) + ' و' + S(R * (1 + tol / 100), 'Ω', 4) }];
+      const son = [{ ad: 'المقاومة', deger: R > 0 ? S(R, 'Ω', 4) : '0 Ω', ana: true, alt: '±' + DA.yuzde(N(tol)) + ' سماحية' }, { ad: 'المدى', deger: S(R * (1 - tol / 100), 'Ω', 4) + ' و' + S(R * (1 + tol / 100), 'Ω', 4) }];
       let ekstra = DA.direncSvg(bantlar, bes);
       if (poz(g.ters)) {
         const yaz = (b, hane) => b.rakam.map((r) => '<span class="renk-noktasi" style="background:' + DA.renkKodu[r].hex + '"></span>' + DA.renkKodu[r].ad).join(', ') +
@@ -251,7 +251,7 @@
     hesapla(g) {
       if (!poz(g.x)) return { hata: 'أدخل قيمة موجبة.' };
       const r = DA.eSeri(g.x, g.seri);
-      const hata = (v) => (v ? (v >= g.x ? '+' : '−') + '%' + N(Math.abs((v - g.x) / g.x) * 100, 2) : '');
+      const hata = (v) => (v ? (v >= g.x ? '+' : '−') + DA.yuzde(N(Math.abs((v - g.x) / g.x) * 100, 2)) : '');
       return {
         sonuclar: [
           { ad: 'الأقرب', deger: S(r.yakin, 'Ω', 4), ana: true, alt: 'الفرق ' + hata(r.yakin) },
@@ -358,7 +358,7 @@
       const ad = ['τ = R · C = ' + S(g.R, 'Ω') + ' · ' + S(g.C, 'F') + ' = ' + S(tau, 's'),
         sarj ? 'أثناء الشحن v(t) = V · (1 − e^(−t/τ)). بعد τ واحدة يبلغ الجهد 63.2% من قيمته النهائية.' : 'أثناء التفريغ v(t) = V · e^(−t/τ). بعد τ واحدة يهبط الجهد إلى 36.8% من قيمته الابتدائية.',
         'بعد 5τ يصبح الفرق أقل من 1%؛ وعمليًا يُعدّ المكثّف مشحونًا (أو مفرّغًا).'];
-      const noktalar = [1, 2, 3, 4, 5].map((k) => [k, v(k * tau), '%' + N((v(k * tau) / g.V) * 100, 3)]);
+      const noktalar = [1, 2, 3, 4, 5].map((k) => [k, v(k * tau), DA.yuzde(N((v(k * tau) / g.V) * 100, 3))]);
       if (ok(g.t) && g.t >= 0) {
         son.splice(1, 0, { ad: `الجهد عند ${S(g.t, 's')}`, deger: S(v(g.t), 'V'), ana: true });
         ad.push('t = ' + S(g.t, 's') + ': t/τ = ' + N(g.t / tau) + ', v = ' + S(v(g.t), 'V'));
@@ -473,9 +473,9 @@
       if (Tj > 125) uy.push({ metin: 'ستصبح درجة حرارة الوصلة ' + N(Tj, 3) + ' °C؛ معظم المنظّمات تُطفئ نفسها قرب 125 °C. استخدم مبدّدًا حراريًا، أو اخفض الدخل، أو انتقل إلى محوّل تبديلي (buck).', kirmizi: true });
       else if (Tj > 85) uy.push('سيسخن المنظّم كثيرًا (' + N(Tj, 3) + ' °C). يُستحسن مبدّد حراري صغير.');
       return {
-        sonuclar: [{ ad: 'القدرة المتحولة إلى حرارة', deger: S(P, 'W'), ana: true }, { ad: 'الكفاءة', deger: '%' + N(verim * 100, 3) }, { ad: 'درجة حرارة الوصلة التقديرية', deger: N(Tj, 3) + ' °C', ana: true }],
+        sonuclar: [{ ad: 'القدرة المتحولة إلى حرارة', deger: S(P, 'W'), ana: true }, { ad: 'الكفاءة', deger: DA.yuzde(N(verim * 100, 3)) }, { ad: 'درجة حرارة الوصلة التقديرية', deger: N(Tj, 3) + ' °C', ana: true }],
         adimlar: ['P = (V<sub>in</sub> − V<sub>out</sub>) · I + V<sub>in</sub> · Iq = (' + S(g.Vin, 'V') + ' − ' + S(g.Vout, 'V') + ') · ' + S(g.I, 'A') + ' + ' + S(g.Vin, 'V') + ' · ' + S(Iq, 'A') + ' = ' + S(P, 'W'),
-          'الكفاءة = P<sub>out</sub> / P<sub>in</sub> = ' + S(g.Vout * g.I, 'W') + ' / ' + S(g.Vin * (g.I + Iq), 'W') + ' = %' + N(verim * 100, 3),
+          'الكفاءة = P<sub>out</sub> / P<sub>in</sub> = ' + S(g.Vout * g.I, 'W') + ' / ' + S(g.Vin * (g.I + Iq), 'W') + ' = ' + DA.yuzde(N(verim * 100, 3)),
           'Tj = T<sub>amb</sub> + P · RθJA = ' + N(g.Ta) + ' + ' + N(P) + ' · ' + N(g.Rth) + ' = ' + N(Tj, 3) + ' °C',
           'في المنظّم الخطي يتحوّل الجهد الزائد دائمًا إلى حرارة. وإن كان فرق الجهد كبيرًا فالمنظّم التبديلي أكفأ بكثير.'],
         uyarilar: uy,
@@ -652,8 +652,8 @@
       const per = []; for (let k = 0; k < 2; k++) { const b = k * T; per.push([b, 0], [b, 1], [b + tH, 1], [b + tH, 0], [b + T, 0]); }
       const ekstra = grafik({ xmax: 2 * T, ymax: 1.25, ymin: -0.15, etiket: 'شكل موجة خرج 555', seriler: [{ noktalar: per }], xIsaret: [[0, '0'], [tH, 'tH'], [T, 'T'], [2 * T, '2T']], yIsaret: [[0, '0'], [1, 'VCC']] });
       return {
-        sonuclar: [{ ad: 'التردد', deger: S(f, 'Hz'), ana: true }, { ad: 'دورة العمل (مدة البقاء مرتفعًا)', deger: '%' + N(d * 100, 3), ana: true }, { ad: 'المدة المرتفعة / المدة المنخفضة', deger: S(tH, 's') + ' / ' + S(tL, 's') }, { ad: 'الدور', deger: S(T, 's') }],
-        adimlar: ['tH = 0.693 · (R1 + R2) · C = ' + S(tH, 's'), 'tL = 0.693 · R2 · C = ' + S(tL, 's'), 'f = 1 / (tH + tL) = 1.44 / ((R1 + 2·R2) · C) = ' + S(f, 'Hz'), 'دورة العمل = tH / T = %' + N(d * 100, 3) + '. في هذا التوصيل تكون دائمًا فوق 50%؛ وتقترب من 50% كلما صغرت R1.'],
+        sonuclar: [{ ad: 'التردد', deger: S(f, 'Hz'), ana: true }, { ad: 'دورة العمل (مدة البقاء مرتفعًا)', deger: DA.yuzde(N(d * 100, 3)), ana: true }, { ad: 'المدة المرتفعة / المدة المنخفضة', deger: S(tH, 's') + ' / ' + S(tL, 's') }, { ad: 'الدور', deger: S(T, 's') }],
+        adimlar: ['tH = 0.693 · (R1 + R2) · C = ' + S(tH, 's'), 'tL = 0.693 · R2 · C = ' + S(tL, 's'), 'f = 1 / (tH + tL) = 1.44 / ((R1 + 2·R2) · C) = ' + S(f, 'Hz'), 'دورة العمل = tH / T = ' + DA.yuzde(N(d * 100, 3)) + '. في هذا التوصيل تكون دائمًا فوق 50%؛ وتقترب من 50% كلما صغرت R1.'],
         ekstra,
       };
     },
