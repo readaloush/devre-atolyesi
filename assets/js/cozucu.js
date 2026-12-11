@@ -375,6 +375,112 @@
     return { tamam: true, yakinsadi, gerilim, parca, uyarilar, ag };
   };
 
+  /* ---------- Akım akışı: pinlerden parçaya giren akımlar ---------- */
+  /* Her pin için parçanın İÇİNE akan akım (A). toprak: akımın toprağa dönen kısmı (VCC ve op-amp çıkışı için) */
+  DA.pinAkim = function (p, r) {
+    if (!r) return null;
+    const z = (n) => (isFinite(n) ? n : 0);
+    switch (p.t) {
+      case 'R': case 'L': case 'S': case 'LAMBA': case 'MOTOR': case 'I': return { 1: z(r.I), 2: -z(r.I) };
+      case 'POT': return { 1: z(r.I1w), w: z(r.Iw2) - z(r.I1w), 2: -z(r.Iw2) };
+      case 'V': return { '+': -z(r.I), '-': z(r.I) };
+      case 'AC': return { 1: -z(r.I), 2: z(r.I) };
+      case 'VCC': return { 1: -z(r.I), toprak: z(r.I) };
+      case 'D': case 'LED': case 'Z': return { A: z(r.I), K: -z(r.I) };
+      case 'NPN': return { B: z(r.IB), C: z(r.IC), E: -z(r.IE) };
+      case 'PNP': return { B: -z(r.IB), C: -z(r.IC), E: z(r.IE) };
+      case 'NMOS': return { D: z(r.ID), S: -z(r.ID), G: 0 };
+      case 'PMOS': return { S: z(r.ID), D: -z(r.ID), G: 0 };
+      case 'OP': case 'OPAMP': return { o: -z(r.Io), toprak: z(r.Io) };
+      case 'REG': return { IN: z(r.I), OUT: -z(r.I), GND: 0 };
+      default: return null;
+    }
+  };
+
+  /* Kablo parçalarındaki akımlar. Her düğümün kabloları küçük bir direnç ağı gibi çözülür;
+     böylece dallanan kablolarda akımın nereden nereye gittiği bulunur. Sonuç ızgara birimindedir. */
+  DA.kabloAkimlari = function (devre, sonuc) {
+    if (!sonuc || !sonuc.tamam) return [];
+    const ag = sonuc.ag;
+    const A = (x, y) => x + ',' + y;
+    const noktalar = new Map();
+    const kablolar = (devre.kablolar || []).filter((w) => !(w[0] === w[2] && w[1] === w[3]));
+    for (const w of kablolar) { noktalar.set(A(w[0], w[1]), [w[0], w[1]]); noktalar.set(A(w[2], w[3]), [w[2], w[3]]); }
+    for (const q of ag.pinler) noktalar.set(q.k, [q.x, q.y]);
+    const kenar = [];
+    for (const w of kablolar) {
+      const [x1, y1, x2, y2] = w;
+      const L = Math.abs(x2 - x1) + Math.abs(y2 - y1);
+      const uzerinde = [];
+      for (const [k, [x, y]] of noktalar) {
+        if ((x2 - x1) * (y - y1) - (y2 - y1) * (x - x1) !== 0) continue;
+        if (x < Math.min(x1, x2) || x > Math.max(x1, x2) || y < Math.min(y1, y2) || y > Math.max(y1, y2)) continue;
+        uzerinde.push({ k, x, y, t: (Math.abs(x - x1) + Math.abs(y - y1)) / L });
+      }
+      uzerinde.sort((a, b) => a.t - b.t);
+      for (let i = 0; i + 1 < uzerinde.length; i++) {
+        const a = uzerinde[i], b = uzerinde[i + 1];
+        if (a.k === b.k) continue;
+        kenar.push({ a: a.k, b: b.k, g: 1 / Math.max(0.05, Math.abs(b.x - a.x) + Math.abs(b.y - a.y)), x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+      }
+    }
+    /* Toprak sembolleri kablosuz da birbirine bağlıdır: hepsini sanal bir T noktasına bağla */
+    const enj = new Map();
+    const ekle = (k, d) => enj.set(k, (enj.get(k) || 0) + d);
+    for (const q of ag.pinler) {
+      if (q.p.t === 'GND') { kenar.push({ a: 'T', b: q.k, g: 1e3, sanal: true }); continue; }
+      const pa = DA.pinAkim(q.p, sonuc.parca[q.p.id]);
+      if (pa && pa[q.ad]) ekle(q.k, -pa[q.ad]);
+    }
+    for (const p of devre.parcalar) {
+      const pa = DA.pinAkim(p, sonuc.parca[p.id]);
+      if (pa && pa.toprak) ekle('T', -pa.toprak);
+    }
+    /* Bağlı bileşenler */
+    const komsu = new Map();
+    const bag = (u, v, e) => { if (!komsu.has(u)) komsu.set(u, []); komsu.get(u).push([v, e]); };
+    kenar.forEach((e) => { bag(e.a, e.b, e); bag(e.b, e.a, e); });
+    const gorulen = new Set();
+    for (const bas of komsu.keys()) {
+      if (gorulen.has(bas)) continue;
+      const bilesen = [];
+      const yigin = [bas];
+      gorulen.add(bas);
+      while (yigin.length) {
+        const u = yigin.pop();
+        bilesen.push(u);
+        for (const [v] of komsu.get(u)) if (!gorulen.has(v)) { gorulen.add(v); yigin.push(v); }
+      }
+      if (bilesen.length < 2) continue;
+      const ref = bilesen.indexOf('T') >= 0 ? 'T' : bilesen[0];
+      const dizin = new Map();
+      bilesen.filter((k) => k !== ref).forEach((k, i) => dizin.set(k, i));
+      const n = dizin.size;
+      const M = Array.from({ length: n }, () => new Float64Array(n));
+      const b = new Float64Array(n);
+      const ekenar = new Set();
+      for (const u of bilesen) for (const [, e] of komsu.get(u)) ekenar.add(e);
+      for (const e of ekenar) {
+        const i = dizin.has(e.a) ? dizin.get(e.a) : -1, j = dizin.has(e.b) ? dizin.get(e.b) : -1;
+        if (i >= 0) M[i][i] += e.g;
+        if (j >= 0) M[j][j] += e.g;
+        if (i >= 0 && j >= 0) { M[i][j] -= e.g; M[j][i] -= e.g; }
+      }
+      for (const [k, i] of dizin) b[i] = enj.get(k) || 0;
+      const phi = n ? gauss(M, b) : new Float64Array(0);
+      if (!phi) continue;
+      const fi = (k) => (dizin.has(k) ? phi[dizin.get(k)] : 0);
+      for (const e of ekenar) e.I = e.g * (fi(e.a) - fi(e.b));
+    }
+    const sonucListe = [];
+    for (const e of kenar) {
+      if (e.sanal || !isFinite(e.I)) continue;
+      if (e.I >= 0) sonucListe.push({ x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, I: e.I });
+      else sonucListe.push({ x1: e.x2, y1: e.y2, x2: e.x1, y2: e.y1, I: -e.I });
+    }
+    return sonucListe;
+  };
+
   /* Parça durumlarının Türkçe adları */
   DA.durumAdi = {
     kesim: 'kesimde', iletim: 'iletimde', kirilma: 'kırılmada', aktif: 'aktif bölgede', doyum: 'doyumda',

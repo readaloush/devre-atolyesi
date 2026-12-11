@@ -7,6 +7,47 @@
   let sayac = 0;
   const yaziGen = (m) => String(m).length * 6.7;
 
+  /* ---------- Akım akışı ---------- */
+  /* Noktalar 20 px aralıklı (ızgara adımı): kablo parçaları birleşince dizi kesintisiz görünür */
+  const AKIM_ADIM = 20, AKIM_ESIK = 5e-7;
+  /* Hız akımla büyür (1 mA için saniyede 40 px); üs 0,35 küçük ve büyük akımları aynı ekranda ayırt ettirir */
+  const akimStil = (I) => {
+    const hiz = Math.max(5, Math.min(220, 40 * Math.pow(Math.abs(I) / 1e-3, 0.35)));
+    const sure = AKIM_ADIM / hiz;
+    const t = (typeof performance !== 'undefined' && performance.now ? performance.now() : 0) / 1000;
+    /* Gecikme ortak saatten hesaplanır: şema yeniden çizilse de noktalar zıplamaz */
+    return 'animation-duration:' + sure.toFixed(3) + 's;animation-delay:-' + (t % sure).toFixed(3) + 's';
+  };
+  /* Parçanın içinden geçen akım yolları (yerel piksel koordinatı, akımın pozitif yönünde) */
+  const YATAY = [[-40, 0], [40, 0]];
+  const BJT_CE = [[20, -40], [20, -21], [-9, -7], [-9, 7], [20, 21], [20, 40]];
+  const FET_DS = [[20, -40], [20, -12], [-5, -12], [-5, 12], [20, 12], [20, 40]];
+  function icYollar(p, r) {
+    switch (p.t) {
+      case 'R': case 'L': case 'LAMBA': case 'MOTOR': case 'I': case 'D': case 'LED': case 'Z': return [[YATAY, r.I]];
+      case 'S': return p.kapali ? [[YATAY, r.I]] : [];
+      case 'V': case 'AC': return [[[[40, 0], [-40, 0]], r.I]];
+      case 'POT': return [[[[-40, 0], [0, 0], [0, -40]], r.I1w], [[[0, -40], [0, 0], [40, 0]], r.Iw2]];
+      case 'NPN': return [[BJT_CE, r.IC], [[[-40, 0], [-9, 0], [-9, 7], [20, 21], [20, 40]], r.IB]];
+      case 'PNP': return [[BJT_CE, r.IC], [[[20, -40], [20, -21], [-9, -7], [-9, 0], [-40, 0]], r.IB]];
+      case 'NMOS': case 'PMOS': return [[FET_DS, r.ID]];
+      case 'REG': return [[[[-60, 0], [60, 0]], r.I]];
+      default: return [];
+    }
+  }
+  /* Fare üstüne gelince görünen kısa bilgi */
+  function akimBilgi(p, r) {
+    const A = (x) => DA.si(Math.abs(x || 0), 'A'), V = (x) => DA.si(x || 0, 'V');
+    switch (p.t) {
+      case 'NPN': case 'PNP': return 'IB = ' + A(r.IB) + ', IC = ' + A(r.IC) + ', VCE = ' + V(r.VCE) + ' (' + DA.durumAdi[r.durum] + ')';
+      case 'NMOS': case 'PMOS': return 'ID = ' + A(r.ID) + ', VGS = ' + V(r.VGS) + ', VDS = ' + V(r.VDS) + ' (' + DA.durumAdi[r.durum] + ')';
+      case 'OPAMP': return 'Vo = ' + V(r.Vo) + ', Io = ' + A(r.Io);
+      case 'REG': return 'Vin = ' + V(r.Vin) + ', Vout = ' + V(r.Vout) + ', I = ' + A(r.I);
+      case 'POT': return 'P = ' + DA.si(Math.abs(r.P || 0), 'W');
+      default: return r.I === undefined ? '' : 'I = ' + A(r.I) + ', V = ' + V(r.V) + ', P = ' + DA.si(Math.abs(r.P || 0), 'W');
+    }
+  }
+
   /* Parça etiketlerinin konumu: etiket yönüne göre sola, sağa, üste ya da alta yaslanır */
   DA.etiketler = function (p, o) {
     o = o || {};
@@ -41,7 +82,8 @@
     const id = 'sm' + (++sayac);
     let bx1 = Infinity, by1 = Infinity, bx2 = -Infinity, by2 = -Infinity;
     const genis = (a, b, c, d) => { if (a < bx1) bx1 = a; if (b < by1) by1 = b; if (c > bx2) bx2 = c; if (d > by2) by2 = d; };
-    const arka = [], parcalar = [], yazilar = [];
+    const arka = [], parcalar = [], yazilar = [], akimIc = [], ustler = [];
+    const akis = !!(o.akim && sonuc);
     const dolu = [];
 
     for (const p of devre.parcalar) {
@@ -61,7 +103,8 @@
         dolu.push([p.x * G - w / 2, p.y * G - 12, p.x * G + w / 2, p.y * G + 12]);
       }
       const ipucu = tik && p.t === 'S' ? '<rect class="anahtar-ipucu" x="-24" y="-22" width="48" height="32" rx="6"/>' : '';
-      parcalar.push('<g class="parca' + (sec ? ' secili' : '') + (tik ? ' tiklanir' : '') + '" data-id="' + DA.esc(p.id) + '" transform="' + don + '">' + alan + ipucu + s.ciz(p) + '</g>');
+      const bilgi = akis && sonuc.parca[p.id] ? akimBilgi(p, sonuc.parca[p.id]) : '';
+      parcalar.push('<g class="parca' + (sec ? ' secili' : '') + (tik ? ' tiklanir' : '') + '" data-id="' + DA.esc(p.id) + '" transform="' + don + '">' + (bilgi ? '<title>' + DA.esc(p.id + ': ' + bilgi) + '</title>' : '') + alan + ipucu + s.ciz(p) + '</g>');
       if (s.icYazi) yazilar.push('<text class="ic" x="' + p.x * G + '" y="' + (p.y * G + 5.5) + '" text-anchor="middle">' + s.icYazi + '</text>');
       if (s.icMetin) yazilar.push('<text class="ic" x="' + p.x * G + '" y="' + (p.y * G + 5) + '" text-anchor="middle">' + DA.esc(s.icMetin(p)) + '</text>');
       if (p.t === 'NOT') yazilar.push('<text class="not-metin" x="' + p.x * G + '" y="' + (p.y * G + 4.5) + '" text-anchor="middle">' + DA.esc(p.metin || '') + '</text>');
@@ -78,6 +121,30 @@
           const op = Math.min(1, Math.abs(r.P) / pn);
           if (op > 0.03) arka.push('<circle class="parlama" cx="' + p.x * G + '" cy="' + p.y * G + '" r="26" fill="#FFD54A" opacity="' + f(0.25 + 0.65 * op) + '" filter="url(#' + id + '-p)"/>');
         }
+        if (akis) {
+          const cx = p.x * G, cy = p.y * G;
+          /* Direnç ısınması: harcanan gücün direncin güç değerine oranı */
+          if (p.t === 'R' || p.t === 'POT') {
+            const op = Math.min(1, Math.abs(r.P || 0) / (DA.oku(p.p) || 0.25));
+            if (op > 0.04) arka.push('<circle class="parlama" cx="' + cx + '" cy="' + cy + '" r="24" fill="#FF6A1F" opacity="' + f(0.15 + 0.6 * op) + '" filter="url(#' + id + '-p)"/>');
+          }
+          /* Transistörün durumu: iletimde ya da doyumda yeşil, aktif bölgede sarı */
+          if (p.t === 'NMOS' || p.t === 'PMOS' || p.t === 'NPN' || p.t === 'PNP') {
+            const renk = r.durum === 'iletim' || r.durum === 'doyum' ? '#21B36B' : r.durum === 'aktif' ? '#E8B33A' : '';
+            if (renk) arka.push('<circle class="parlama" cx="' + cx + '" cy="' + cy + '" r="24" fill="' + renk + '" opacity="0.4" filter="url(#' + id + '-p)"/>');
+          }
+          /* Motor döner: hız akımla, yön akımın işaretiyle */
+          if (p.t === 'MOTOR' && Math.abs(r.I) > 1e-4) {
+            const tur = Math.min(2.5, 0.25 + Math.abs(r.I) * 2);
+            ustler.push('<circle class="motor-don" cx="' + cx + '" cy="' + cy + '" r="10" style="animation-duration:' + (1 / tur).toFixed(2) + 's' + (r.I < 0 ? ';animation-direction:reverse' : '') + '"/>');
+          }
+          for (const [yol, I] of icYollar(p, r)) {
+            if (!(Math.abs(I) > AKIM_ESIK)) continue;
+            const nk = yol.map(([x, y]) => { const [dx, dy] = DA.don(x, y, p.r, p.m); return f(cx + dx) + ' ' + f(cy + dy); });
+            if (I < 0) nk.reverse();
+            akimIc.push('<path class="akim ic" d="M' + nk.join('L') + '" style="' + akimStil(I) + '"/>');
+          }
+        }
       }
       for (const e of DA.etiketler(p, o)) {
         const w = yaziGen(e.metin);
@@ -89,13 +156,29 @@
     }
 
     const kablolar = [];
+    let vmaks = 0;
+    if (akis) for (let i = 1; i < sonuc.gerilim.length; i++) vmaks = Math.max(vmaks, Math.abs(sonuc.gerilim[i]));
     (devre.kablolar || []).forEach((w, i) => {
       const [x1, y1, x2, y2] = w.map((n) => n * G);
       genis(Math.min(x1, x2), Math.min(y1, y2), Math.max(x1, x2), Math.max(y1, y2));
       const sec = o.seciliKablo && o.seciliKablo.has(i);
-      kablolar.push('<line class="kablo' + (sec ? ' secili' : '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
+      /* Akış açıkken kablo rengi gerilimi gösterir: artı kırmızıya, eksi maviye çalar, 0 V nötr kalır */
+      let vrenk = '';
+      if (akis && vmaks > 1e-6 && !sec) {
+        const n = ag.noktaDugum.get(w[0] + ',' + w[1]);
+        const g = n ? sonuc.gerilim[n] / vmaks : 0;
+        if (Math.abs(g) > 0.01) vrenk = ' v-' + (g > 0 ? 'arti' : 'eksi') + '" style="--g:' + f(0.3 + Math.abs(g) * 0.6);
+      }
+      kablolar.push('<line class="kablo' + (sec ? ' secili' : '') + vrenk + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
       if (o.editor) kablolar.push('<line class="kablo-isabet" data-k="' + i + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
     });
+    const akimKablo = [];
+    if (akis) {
+      for (const e of DA.kabloAkimlari(devre, sonuc)) {
+        if (!(e.I > AKIM_ESIK)) continue;
+        akimKablo.push('<line class="akim" x1="' + e.x1 * G + '" y1="' + e.y1 * G + '" x2="' + e.x2 * G + '" y2="' + e.y2 * G + '" style="' + akimStil(e.I) + '"/>');
+      }
+    }
     const dugumler = ag.kavsak.map(([x, y]) => '<circle class="dugum" cx="' + x * G + '" cy="' + y * G + '" r="3.4"/>').join('');
     const bosPin = o.bosGoster ? ag.bosPinler.filter((q) => q.p.t !== 'NOT').map((q) => '<circle class="pin-bos" cx="' + q.x * G + '" cy="' + q.y * G + '" r="3.2"/>').join('') : '';
 
@@ -163,7 +246,7 @@
       izgara = '<rect class="izgara-zemin" x="0" y="0" width="' + vb[2] + '" height="' + vb[3] + '" fill="url(#' + id + '-iz)"/>';
     }
     const boyut = o.izgara ? ' width="' + f(vb[2] * olcek) + '" height="' + f(vb[3] * olcek) + '"' : ' width="' + f(vb[2] * olcek) + '"';
-    return '<svg class="sema' + (o.sinif ? ' ' + o.sinif : '') + (o.editor ? ' editor' : '') + '" xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.map(f).join(' ') + '"' + boyut + ' role="img" aria-label="' + DA.esc(o.etiket || 'Devre şeması') + '"><defs>' + defs + '</defs>' + izgara + arka.join('') + kablolar.join('') + parcalar.join('') + dugumler + bosPin + yazilar.join('') + (o.ekstra || '') + '</svg>';
+    return '<svg class="sema' + (o.sinif ? ' ' + o.sinif : '') + (o.editor ? ' editor' : '') + (akis ? ' akisli' : '') + '" xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.map(f).join(' ') + '"' + boyut + ' role="img" aria-label="' + DA.esc(o.etiket || 'Devre şeması') + '"><defs>' + defs + '</defs>' + izgara + arka.join('') + kablolar.join('') + akimKablo.join('') + parcalar.join('') + akimIc.join('') + ustler.join('') + dugumler + bosPin + yazilar.join('') + (o.ekstra || '') + '</svg>';
   };
 
   /* Dışa aktarma için CSS değişkenlerinden bağımsız stil */

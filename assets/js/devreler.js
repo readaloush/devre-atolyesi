@@ -111,16 +111,16 @@
   });
   ekle('role', {
     ad: 'Röle sürme ve serbest geçiş diyotu', aciklama: 'Bobin akımı yaklaşık 69 mA; D1 bobin kesildiğinde oluşan ters gerilimi söndürür.',
-    p: [['VCC', 'VCC1', 9, 3, 0, '5'], ['L', 'K1', 9, 5, 1, { v: '100m', rdc: '70' }], ['D', 'D1', 13, 5, 3, { model: '1N4007' }], ['NPN', 'Q1', 8, 9, 0],
-      ['GND', 'GND1', 9, 11, 0], ['R', 'R1', 4, 9, 0, '1k'], ['S', 'S1', 2, 7, 1, true], ['VCC', 'VCC2', 2, 5, 0, '3.3']],
-    w: [[9, 3, 13, 3], [9, 7, 13, 7]],
+    p: [['VCC', 'VCC1', 9, 3, 0, '5'], ['L', 'K1', 9, 5, 1, { v: '100m', rdc: '70' }], ['D', 'D1', 17, 5, 3, { model: '1N4007' }], ['NPN', 'Q1', 8, 9, 0],
+      ['GND', 'GND1', 9, 11, 0], ['R', 'R1', 4, 9, 0, '1k'], ['S', 'S1', 2, 7, 3, true], ['VCC', 'VCC2', 2, 5, 0, '3.3']],
+    w: [[9, 3, 17, 3], [9, 7, 17, 7]],
   });
   ekle('mosfet-motor', {
     ad: 'N-MOSFET ile motor sürme', aciklama: 'Alçak taraf anahtar: 5 V kapı sinyali 1 A motor akımını açıp kapatır.',
-    p: [['VCC', 'VCC1', 9, 3, 0, '12'], ['MOTOR', 'M1', 9, 5, 1, '12'], ['D', 'D1', 13, 5, 3, { model: '1N5819', vf: '0.4' }], ['NMOS', 'Q1', 8, 9, 0],
+    p: [['VCC', 'VCC1', 9, 3, 0, '12'], ['MOTOR', 'M1', 9, 5, 1, '12'], ['D', 'D1', 15, 5, 3, { model: '1N5819', vf: '0.4' }], ['NMOS', 'Q1', 8, 9, 0],
       ['GND', 'GND1', 9, 11, 0], ['R', 'R1', 4, 9, 0, '100'], ['R', 'R2', 6, 13, 1, '10k'], ['GND', 'GND2', 6, 15, 0],
-      ['S', 'S1', 2, 7, 1, true], ['VCC', 'VCC2', 2, 5, 0, '5']],
-    w: [[9, 3, 13, 3], [9, 7, 13, 7], [6, 9, 6, 11]],
+      ['S', 'S1', 2, 7, 3, true], ['VCC', 'VCC2', 2, 5, 0, '5']],
+    w: [[9, 3, 15, 3], [9, 7, 15, 7], [6, 9, 6, 11]],
   });
   ekle('pmos-yuksek', {
     ad: 'P-MOSFET ile yüksek taraf anahtarlama', aciklama: 'NPN, P-MOSFET kapısını toprağa çeker; 3,3 V sinyal 12 V yükü kontrol eder.',

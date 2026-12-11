@@ -68,7 +68,7 @@
     DA.baslik('Devre çizimi');
     const st = {
       devre: null, mod: 'sec', yerTip: null, hayalet: { r: 0, m: false }, secili: new Set(), seciliKablo: new Set(), kabloBas: null, imlec: [0, 0],
-      surukle: null, kaydirma: null, gecmis: [], ileri: [], sonuc: null, canli: DA.depo.al('da-editor-canli', true), gerilimler: DA.depo.al('da-editor-gerilim', true),
+      surukle: null, kaydirma: null, gecmis: [], ileri: [], sonuc: null, canli: DA.depo.al('da-editor-canli', true), gerilimler: DA.depo.al('da-editor-gerilim', true), akim: DA.depo.al('da-editor-akim', true),
       izgara: { w: 56, h: 36 }, olcek: 1, gorev: null,
     };
     const odevAnahtar = q.get('odev');
@@ -104,6 +104,7 @@
       '<button type="button" class="arac-dugme" data-is="kucult" aria-label="Uzaklaştır" title="Uzaklaştır">−</button><button type="button" class="arac-dugme" data-is="buyut" aria-label="Yakınlaştır" title="Yakınlaştır">+</button><span class="ayrac"></span>' +
       '<label class="arac-dugme"><input type="checkbox" id="ed-canli"' + (st.canli ? ' checked' : '') + '> Canlı çözüm</label>' +
       '<label class="arac-dugme"><input type="checkbox" id="ed-gerilim"' + (st.gerilimler ? ' checked' : '') + '> Düğüm gerilimleri</label>' +
+      '<label class="arac-dugme" title="Kablolarda akımın yönünü ve büyüklüğünü hareketli noktalarla göster"><input type="checkbox" id="ed-akim"' + (st.akim ? ' checked' : '') + '> Akım akışı</label>' +
       '<button type="button" class="arac-dugme coz" data-is="coz">' + DA.ikon.oynat + 'Çöz</button><span class="ayrac"></span>' +
       '<button type="button" class="arac-dugme" data-is="svg">' + DA.ikon.indir + 'SVG</button><button type="button" class="arac-dugme" data-is="png">' + DA.ikon.indir + 'PNG</button>' +
       '<button type="button" class="arac-dugme" data-is="json" title="Devreyi dosya olarak kaydet">' + DA.ikon.kaydet + 'Kaydet</button>' +
@@ -162,7 +163,7 @@
     function ciz() {
       tuval.innerHTML = DA.cizimSvg(st.devre, {
         editor: true, izgara: st.izgara, olcek: st.olcek, secili: st.secili, seciliKablo: st.seciliKablo, sonuc: st.canli ? st.sonuc : null,
-        gerilimler: st.gerilimler, bosGoster: true, ekstra: onizleme(), etiket: 'Devre çizim alanı',
+        gerilimler: st.gerilimler, akim: st.akim, bosGoster: true, ekstra: onizleme(), etiket: 'Devre çizim alanı',
       });
       const ipucu = {
         sec: 'Seç: elemana tıkla ve sürükle. Boş alanı sürükleyerek kaydır. Çift tıklama anahtarı açıp kapatır.',
@@ -256,6 +257,7 @@
         if (bos.length) h += '<p class="panel-mesaj">' + bos.length + ' boşta kalan uç var (kırmızı halkalar). Bağlı olmayan uçlardan akım geçmez.</p>';
         const sec = st.secili.size === 1 ? Array.from(st.secili)[0] : null;
         const sirali = st.devre.parcalar.filter((p) => s.parca[p.id] && p.t !== 'GND' && p.t !== 'NOT').sort((a, b) => (a.id === sec ? -1 : b.id === sec ? 1 : String(a.id).localeCompare(String(b.id), DA.dil, { numeric: true })));
+        if (st.akim) h += '<p class="akis-aciklama"><span><i class="n"></i>Akım (artıdan eksiye); hızlı nokta büyük akım</span><span><i style="background:#D63B2A"></i>Yüksek gerilim</span><span><i style="background:currentColor;opacity:.6"></i>0 V</span><span><i style="background:#2F6BDE"></i>Eksi gerilim</span></p>';
         h += '<table class="sonuc-tablo"><thead><tr><th>Eleman</th><th>Değerler</th><th>Durum</th></tr></thead><tbody>' +
           sirali.map((p) => { const [a, b] = satir(p, s.parca[p.id]); return '<tr' + (p.id === sec ? ' style="background:var(--vurgu-zemin)"' : '') + '><td><b>' + esc(p.id) + '</b></td><td>' + a + '</td><td class="dur">' + b + '</td></tr>'; }).join('') + '</tbody></table>';
       }
@@ -444,6 +446,7 @@
       DA.bildir(DA.devreler[id].ad + ' yüklendi');
     });
     DA.$('#ed-canli', kok).addEventListener('change', (e) => { st.canli = e.target.checked; DA.depo.yaz('da-editor-canli', st.canli); if (st.canli) coz(); ciz(); sonucCiz(); });
+    DA.$('#ed-akim', kok).addEventListener('change', (e) => { st.akim = e.target.checked; DA.depo.yaz('da-editor-akim', st.akim); ciz(); sonucCiz(); });
     DA.$('#ed-gerilim', kok).addEventListener('change', (e) => { st.gerilimler = e.target.checked; DA.depo.yaz('da-editor-gerilim', st.gerilimler); ciz(); });
     DA.$('#ed-dosya', kok).addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return;

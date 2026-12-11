@@ -154,7 +154,7 @@
     const dugme = document.getElementById('s1-dugme');
     function ciz() {
       const s = DA.coz(devre);
-      kap.innerHTML = DA.cizimSvg(devre, { sonuc: s, sinif: 'pcb kahraman-sema', tiklanir: ['S'], gerilimler: true, etiket: 'NPN transistörle LED sürme devresi' });
+      kap.innerHTML = DA.cizimSvg(devre, { sonuc: s, sinif: 'pcb kahraman-sema', tiklanir: ['S'], gerilimler: true, akim: true, etiket: 'NPN transistörle LED sürme devresi' });
       const q = s.parca.Q1, led = s.parca.D1;
       document.getElementById('canli-okuma').innerHTML =
         '<div><dt>Beyz akımı</dt><dd>' + (q.IB > 1e-9 ? DA.si(q.IB, 'A') : '0 A') + '</dd></div>' +
