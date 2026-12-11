@@ -169,7 +169,7 @@
         kablo: st.kabloBas ? 'Kablo: köşe için tıkla. Bir uca ya da kabloya ulaşınca biter. Esc ya da çift tıklama bitirir.' : 'Kablo: başlangıç noktasına tıkla. Kablolar ızgara noktalarına oturur.',
         yerlestir: (st.yerTip ? DA.semboller[st.yerTip].ad : '') + ': yerleştirmek için tıkla. R döndürür, F aynalar, Esc iptal eder.',
       }[st.mod];
-      durum.innerHTML = '<span>' + ipucu + '</span><span style="margin-left:auto">x ' + st.imlec[0] + ', y ' + st.imlec[1] + '</span>';
+      durum.innerHTML = '<span>' + ipucu + '</span><span style="margin-inline-start:auto">x ' + st.imlec[0] + ', y ' + st.imlec[1] + '</span>';
       DA.$$('[data-mod]', kok).forEach((b) => b.classList.toggle('aktif', b.dataset.mod === st.mod));
       DA.$$('.palet-oge', kok).forEach((b) => b.classList.toggle('aktif', st.mod === 'yerlestir' && b.dataset.tip === st.yerTip));
     }
@@ -250,12 +250,12 @@
       else if (!st.sonuc.tamam) h += '<p class="panel-mesaj hata">' + st.sonuc.hata + '</p>';
       else {
         const s = st.sonuc;
-        const uy = s.uyarilar.filter((u) => u.tur !== 'bilgi' || !/ucu hiçbir yere/.test(u.metin));
-        const bos = s.uyarilar.filter((u) => /ucu hiçbir yere/.test(u.metin));
+        const uy = s.uyarilar.filter((u) => !u.bos);
+        const bos = s.uyarilar.filter((u) => u.bos);
         h += uy.map((u) => '<p class="panel-mesaj ' + (u.tur === 'hata' ? 'hata' : u.tur === 'uyari' ? 'uyari' : '') + '">' + esc(u.metin) + '</p>').join('');
         if (bos.length) h += '<p class="panel-mesaj">' + bos.length + ' boşta kalan uç var (kırmızı halkalar). Bağlı olmayan uçlardan akım geçmez.</p>';
         const sec = st.secili.size === 1 ? Array.from(st.secili)[0] : null;
-        const sirali = st.devre.parcalar.filter((p) => s.parca[p.id] && p.t !== 'GND' && p.t !== 'NOT').sort((a, b) => (a.id === sec ? -1 : b.id === sec ? 1 : String(a.id).localeCompare(String(b.id), 'tr', { numeric: true })));
+        const sirali = st.devre.parcalar.filter((p) => s.parca[p.id] && p.t !== 'GND' && p.t !== 'NOT').sort((a, b) => (a.id === sec ? -1 : b.id === sec ? 1 : String(a.id).localeCompare(String(b.id), DA.dil, { numeric: true })));
         h += '<table class="sonuc-tablo"><thead><tr><th>Eleman</th><th>Değerler</th><th>Durum</th></tr></thead><tbody>' +
           sirali.map((p) => { const [a, b] = satir(p, s.parca[p.id]); return '<tr' + (p.id === sec ? ' style="background:var(--vurgu-zemin)"' : '') + '><td><b>' + esc(p.id) + '</b></td><td>' + a + '</td><td class="dur">' + b + '</td></tr>'; }).join('') + '</tbody></table>';
       }

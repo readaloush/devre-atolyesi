@@ -71,10 +71,10 @@
     const Vs = [3.3, 5, 9, 12, 24], Rs = [100, 220, 330, 470, 1000, 2200, 4700, 10000], Is = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05];
     const tur = DA.sec(['I', 'R', 'V', 'P']);
     let soru, dogru, ac, birim;
-    if (tur === 'I') { const V = DA.sec(Vs), R = DA.sec(Rs); dogru = V / R; birim = 'A'; soru = 'V = ' + S(V, 'V') + ', R = ' + S(R, 'Ω') + ' olduğuna göre akım kaçtır?'; ac = 'I = V / R = ' + S(V, 'V') + ' / ' + S(R, 'Ω') + ' = ' + S(dogru, 'A'); }
-    else if (tur === 'R') { const V = DA.sec(Vs), I = DA.sec(Is); dogru = V / I; birim = 'Ω'; soru = 'V = ' + S(V, 'V') + ' gerilimde ' + S(I, 'A') + ' akım geçiyorsa direnç kaçtır?'; ac = 'R = V / I = ' + S(V, 'V') + ' / ' + S(I, 'A') + ' = ' + S(dogru, 'Ω'); }
-    else if (tur === 'V') { const I = DA.sec(Is), R = DA.sec(Rs.slice(0, 6)); dogru = I * R; birim = 'V'; soru = S(R, 'Ω') + ' dirençten ' + S(I, 'A') + ' geçiyor. Üzerindeki gerilim kaçtır?'; ac = 'V = I · R = ' + S(I, 'A') + ' · ' + S(R, 'Ω') + ' = ' + S(dogru, 'V'); }
-    else { const V = DA.sec(Vs), I = DA.sec(Is); dogru = V * I; birim = 'W'; soru = S(V, 'V') + ' ile ' + S(I, 'A') + ' çeken bir devrenin gücü kaçtır?'; ac = 'P = V · I = ' + S(V, 'V') + ' · ' + S(I, 'A') + ' = ' + S(dogru, 'W'); }
+    if (tur === 'I') { const V = DA.sec(Vs), R = DA.sec(Rs); dogru = V / R; birim = 'A'; soru = `V = ${S(V, 'V')}, R = ${S(R, 'Ω')} olduğuna göre akım kaçtır?`; ac = 'I = V / R = ' + S(V, 'V') + ' / ' + S(R, 'Ω') + ' = ' + S(dogru, 'A'); }
+    else if (tur === 'R') { const V = DA.sec(Vs), I = DA.sec(Is); dogru = V / I; birim = 'Ω'; soru = `V = ${S(V, 'V')} gerilimde ${S(I, 'A')} akım geçiyorsa direnç kaçtır?`; ac = 'R = V / I = ' + S(V, 'V') + ' / ' + S(I, 'A') + ' = ' + S(dogru, 'Ω'); }
+    else if (tur === 'V') { const I = DA.sec(Is), R = DA.sec(Rs.slice(0, 6)); dogru = I * R; birim = 'V'; soru = `${S(R, 'Ω')} dirençten ${S(I, 'A')} geçiyor. Üzerindeki gerilim kaçtır?`; ac = 'V = I · R = ' + S(I, 'A') + ' · ' + S(R, 'Ω') + ' = ' + S(dogru, 'V'); }
+    else { const V = DA.sec(Vs), I = DA.sec(Is); dogru = V * I; birim = 'W'; soru = `${S(V, 'V')} ile ${S(I, 'A')} çeken bir devrenin gücü kaçtır?`; ac = 'P = V · I = ' + S(V, 'V') + ' · ' + S(I, 'A') + ' = ' + S(dogru, 'W'); }
     const sk = secenekKur(S(dogru, birim), [S(dogru * 10, birim), S(dogru / 10, birim), S(dogru * 2, birim), S(dogru / 2, birim), S(dogru * 100, birim)]);
     return { soru, secenekler: sk.secenekler, dogru: sk.dogru, aciklama: ac };
   }
@@ -154,9 +154,9 @@
     function yeni() {
       soru = t.uret(i);
       cevaplandi = false;
-      kutu.innerHTML = '<div class="oyun-bas"><span>Soru <b>' + (i + 1) + '</b> / ' + t.toplam + '</span><span>Puan <b>' + puan + '</b></span><span>Doğru serisi <b>' + seri + '</b></span></div>' +
+      kutu.innerHTML = '<div class="oyun-bas"><span>Soru <span class="ltr"><b>' + (i + 1) + '</b> / ' + t.toplam + '</span></span><span>Puan <b>' + puan + '</b></span><span>Doğru serisi <b>' + seri + '</b></span></div>' +
         (soru.sahne ? '<div class="oyun-sahne">' + soru.sahne + '</div>' : '') + '<div class="oyun-soru">' + soru.soru + '</div><div class="oyun-secenekler">' +
-        soru.secenekler.map((s, j) => '<button class="secenek-dugme" type="button" data-j="' + j + '"><small style="color:var(--metin-3);margin-right:8px">' + (j + 1) + '</small>' + s + '</button>').join('') +
+        soru.secenekler.map((s, j) => '<button class="secenek-dugme" type="button" data-j="' + j + '"><small style="color:var(--metin-3);margin-inline-end:8px">' + (j + 1) + '</small>' + s + '</button>').join('') +
         '</div><p class="oyun-aciklama" aria-live="polite"></p><div class="oyun-alt"><small>Klavyeden 1 ile ' + soru.secenekler.length + ' arasındaki tuşlarla da seçebilirsin.</small><button class="dugme" type="button" id="oyun-sonraki" hidden>' + (i + 1 < t.toplam ? 'Sonraki soru' : 'Sonucu gör') + '</button></div>';
     }
     function sec(j) {
@@ -167,13 +167,13 @@
       DA.$$('.secenek-dugme', kutu).forEach((b, x) => { b.disabled = true; if (x === soru.dogru) b.classList.add('dogru'); else if (x === j) b.classList.add('yanlis'); });
       DA.$('.oyun-aciklama', kutu).innerHTML = '<b style="color:var(--' + (dogru ? 'basari' : 'hata') + ')">' + (dogru ? 'Doğru.' : 'Yanlış.') + '</b> ' + soru.aciklama;
       const n = DA.$('#oyun-sonraki', kutu); n.hidden = false; n.focus();
-      DA.$('.oyun-bas', kutu).innerHTML = '<span>Soru <b>' + (i + 1) + '</b> / ' + t.toplam + '</span><span>Puan <b>' + puan + '</b></span><span>Doğru serisi <b>' + seri + '</b></span>';
+      DA.$('.oyun-bas', kutu).innerHTML = '<span>Soru <span class="ltr"><b>' + (i + 1) + '</b> / ' + t.toplam + '</span></span><span>Puan <b>' + puan + '</b></span><span>Doğru serisi <b>' + seri + '</b></span>';
     }
     function bitir() {
       const eski = DA.ilerleme.oyunRekor(t.id);
       DA.ilerleme.oyunRekor(t.id, puan);
       const yorum = puan === t.toplam ? 'Hepsi doğru. Harika.' : puan >= t.toplam * 0.7 ? 'Çok iyi. Yanlış yaptıklarının açıklamalarına bir daha göz at.' : 'İlgili dersleri tekrar edip yeniden dene; ikinci turda fark edeceksin.';
-      kutu.innerHTML = '<div class="oyun-soru">' + t.toplam + ' sorudan ' + puan + ' doğru</div><p>' + yorum + ' En uzun doğru serin: ' + enSeri + '.' + (puan > eski ? ' Yeni rekor!' : eski ? ' En iyi puanın: ' + eski + '.' : '') + '</p>' +
+      kutu.innerHTML = '<div class="oyun-soru">' + `${t.toplam} sorudan ${puan} doğru` + '</div><p>' + yorum + ' En uzun doğru serin: ' + enSeri + '.' + (puan > eski ? ' Yeni rekor!' : eski ? ' En iyi puanın: ' + eski + '.' : '') + '</p>' +
         '<div class="dugme-sira"><button class="dugme" type="button" id="tekrar">Tekrar oyna</button><a class="dugme ikincil" href="#/etkinlikler">Etkinliklere dön</a></div>';
       DA.$('#tekrar', kutu).addEventListener('click', () => { i = 0; puan = 0; seri = 0; enSeri = 0; yeni(); });
     }

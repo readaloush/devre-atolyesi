@@ -422,7 +422,7 @@
         const V1 = c.r(p).V || 0, V2 = t.r(t.bul(p.id)).V || 0;
         return [Math.abs(V1) > 1 && yakin(V2, V1, 0.05), 'pozitifte ' + DA.si(V1, 'V', 3) + ', negatifte ' + DA.si(V2, 'V', 3)];
       } },
-      { ad: 'Her yarım dalgada iki diyot iletimde', f: (c) => { const t = c.ters(); const n1 = c.tip('D').filter((p) => c.r(p).durum === 'iletim').length, n2 = t.tip('D').filter((p) => t.r(p).durum === 'iletim').length; return [n1 === 2 && n2 === 2, n1 + ' ve ' + n2 + ' diyot']; } },
+      { ad: 'Her yarım dalgada iki diyot iletimde', f: (c) => { const t = c.ters(); const n1 = c.tip('D').filter((p) => c.r(p).durum === 'iletim').length, n2 = t.tip('D').filter((p) => t.r(p).durum === 'iletim').length; return [n1 === 2 && n2 === 2, `${n1} ve ${n2} diyot`]; } },
     ],
     cozum: { p: [['AC', 'V1', 8, 6, 0, { v: '12' }], ['D', 'D1', 5, 4, 3, { degerGizle: true }], ['D', 'D3', 5, 8, 3, { degerGizle: true }],
       ['D', 'D2', 11, 4, 3, { degerGizle: true }], ['D', 'D4', 11, 8, 3, { degerGizle: true }], ['CE', 'C1', 14, 6, 1, '1000u'],
@@ -679,7 +679,7 @@
       { ad: 'Besleme, iki direnç ve bir kondansatör var', f: (c) => kaynaklar(c).length >= 1 && c.say('R') >= 2 && c.say('C', 'CE') >= 1 },
       { ad: 'Zincir doğru: besleme, R1, R2, kondansatör, toprak', f: (c) => !!zincir555(c) },
       { ad: 'Frekans 950 ile 1050 Hz arası', f: (c) => { const z = zincir555(c); if (!z) return false; const f = 1.44 / ((z.R1 + 2 * z.R2) * z.C); return [arasi(f, 950, 1050), olc(f, 'Hz')]; } },
-      { ad: "Görev oranı %60'ın altında", f: (c) => { const z = zincir555(c); if (!z) return false; const D = (z.R1 + z.R2) / (z.R1 + 2 * z.R2); return [D < 0.6, 'şu an %' + DA.sayi(D * 100, 3)]; } },
+      { ad: "Görev oranı %60'ın altında", f: (c) => { const z = zincir555(c); if (!z) return false; const D = (z.R1 + z.R2) / (z.R1 + 2 * z.R2); return [D < 0.6, `şu an %${DA.sayi(D * 100, 3)}`]; } },
     ],
     cozum: { p: [['VCC', 'VCC1', 3, 1, 0, '5'], ['R', 'R1', 3, 4, 1, '1k'], ['R', 'R2', 3, 8, 1, '6.8k'], ['C', 'C1', 3, 12, 1, '100n'], ['GND', 'GND1', 3, 15, 0],
       ['NOT', 'N1', 9, 6, 0, '555: 7. bacak'], ['NOT', 'N2', 9, 10, 0, '555: 2. ve 6. bacak']],

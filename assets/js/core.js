@@ -11,7 +11,11 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   };
 
-  /* ---------- Sayı biçimlendirme (ondalık virgül) ---------- */
+  /* ---------- Dil: Türkçe (varsayılan) ya da Arapça; index.html <html lang> değerini ayarlar ---------- */
+  DA.dil = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang === 'ar' ? 'ar' : 'tr';
+  DA.ar = DA.dil === 'ar';
+
+  /* ---------- Sayı biçimlendirme (Türkçede ondalık virgül, Arapçada nokta) ---------- */
   DA.sayi = function (x, anlamli) {
     anlamli = anlamli || 3;
     if (x === null || x === undefined || Number.isNaN(x)) return '?';
@@ -28,14 +32,17 @@
     } else {
       s = a.toExponential(anlamli - 1).replace(/\.?0+e/, 'e').replace('e+', 'e').replace('e-', 'e−');
     }
-    s = s.replace('.', ',');
+    if (!DA.ar) s = s.replace('.', ',');
     if (s === '0') return '0';
     return (eksi ? '−' : '') + s;
   };
 
   const ONEKLER = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
   /* SI ön ekiyle yaz: 0.0047 F -> "4,7 mF" */
-  DA.si = function (x, birim, anlamli) {
+  /* Arapça (sağdan sola) metinde "4,7 kΩ" gibi değerler soldan sağa kalsın diye yalıtılır */
+  const yalit = (t) => (DA.ar ? '\u2066' + t + '\u2069' : t);
+  DA.si = function (x, birim, anlamli) { return yalit(siHam(x, birim, anlamli)); };
+  function siHam(x, birim, anlamli) {
     birim = birim || '';
     anlamli = anlamli || 3;
     if (x === null || x === undefined || Number.isNaN(x)) return '?';
@@ -48,15 +55,119 @@
     const yuv = Number(Math.abs(m).toPrecision(anlamli));
     if (yuv >= 1000 && i > 0) { i -= 1; m = x / ONEKLER[i][0]; }
     return DA.sayi(m, anlamli) + ' ' + ONEKLER[i][1] + birim;
-  };
+  }
   DA.yuzde = (x, b) => DA.sayi(x * 100, b || 3) + ' %';
 
   /* ---------- Birimli sayı okuma: "4,7k", "4k7", "100n", "10uF", "2.2M" ---------- */
   const CARPAN = { p: 1e-12, n: 1e-9, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6, G: 1e9 };
+  /* ---------- Arapça: formülleri ve değer dizilerini soldan sağa yalıt ----------
+     Sağdan sola akan metinde "VCE = 4,66 V" ya da "−1 V" gibi diziler karışmasın diye
+     metin düğümlerindeki bu diziler görünmez LRI ... PDI işaretleri arasına alınır. */
+  const BH = 'A-Za-z0-9\\u00b0\\u00b2\\u00b3\\u00b5\\u00b9\\u0370-\\u03ff\\u2070-\\u209f\\u221a\\u221e%\\u2032\\u2033';
+  const B_BAS = '[' + BH + '\\u2066(+\\u2212\\u00b1\\u00d7]';
+  const B_SON = '[' + BH + '\\u2069)]';
+  const B_IC = '[' + BH + '\\u2066-\\u2069()\\[\\] \\u00a0\\u2009\\u202f=+\\-\\u2212\\u00b7\\u00d7/^_.,:;\\u2248\\u2264\\u2265<>|\\u00b1\\u2192\\u2190\\u2194\']';
+  const B_RE = new RegExp(B_BAS + '(?:' + B_IC + '*' + B_SON + ')?', 'g');
+  const B_ATLA = 'svg,.katex,script,style,textarea,select,pre,.ltr,[dir="ltr"],[contenteditable],[data-bidi="yok"]';
+  function yalitikMi(s) {
+    let d = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c >= 0x2066 && c <= 0x2068) d++;
+      else if (c === 0x2069) { d--; if (d < 0) return null; if (d === 0 && i < s.length - 1 && s.charCodeAt(0) === 0x2066) return false; }
+    }
+    if (d !== 0) return null;
+    return s.charCodeAt(0) === 0x2066 && s.charCodeAt(s.length - 1) === 0x2069;
+  }
+  const B_BAS1 = new RegExp(B_BAS), B_SON1 = new RegExp(B_SON);
+  /* Bir dizi içinde yalıtılacak aralıkları [başlangıç, bitiş) olarak verir; cümle sonlarında böler */
+  function bidiAraliklar(m) {
+    const r = [];
+    let i = 0;
+    m.split(/([.;]\s+)/).forEach((p, k) => {
+      if (k % 2 === 0) { const a = kenarAralik(p); if (a) r.push([i + a[0], i + a[1]]); }
+      i += p.length;
+    });
+    return r;
+  }
+  function kenarAralik(m) {
+    let a = 0, b = m.length;
+    const kirp = () => {
+      while (a < b && !B_BAS1.test(m[a])) a++;
+      while (b > a && !B_SON1.test(m[b - 1])) b--;
+    };
+    kirp();
+    for (let i = 0; i < 6 && a < b; i++) {
+      const s = m.slice(a, b), ac = s.split('(').length, ka = s.split(')').length;
+      if (s[0] === '(' && ac > ka) a++;
+      else if (s[s.length - 1] === ')' && ka > ac) b--;
+      else break;
+      kirp();
+    }
+    const s = m.slice(a, b);
+    if (!s || !/[A-Za-z0-9\u0370-\u03ff]/.test(s)) return null;
+    if (!/[ \u00a0=+\-\u2212\u00b7\u00d7/^_:,<>\u2248\u2264\u2265\u00b1]/.test(s.replace(/\u2066[^\u2066-\u2069]*\u2069/g, 'x'))) return null;
+    if (yalitikMi(s) !== false) return null;
+    return [a, b];
+  }
+  /* Satır içi öğeler (alt simge, kalın yazı...) metni bölmesin diye ardışık metin düğümleri birlikte ele alınır */
+  /* Sayı ile birimi arasındaki boşluk satır sonunda kırılmasın */
+  const B_BIRIM = /(\d) (?=[pnumkMG\u00b5]?(?:\u03a9|Hz|Wh|V|A|W|F|H|s|C|J)(?![A-Za-z]))/g;
+  const B_SATIR = /^(?:B|STRONG|I|EM|SUB|SUP|VAR|CODE|KBD|MARK|U|ABBR|A|BDI|Q|S|TT)$/;
+  const B_BAKILACAK = /^(?:SPAN|SMALL|LABEL)$/;
+  function satirIci(e) {
+    if (B_SATIR.test(e.tagName)) return true;
+    return B_BAKILACAK.test(e.tagName) && getComputedStyle(e).display === 'inline';
+  }
+  function grupla(kok, gruplar) {
+    let dizi = [];
+    const bitir = () => { if (dizi.length) gruplar.push(dizi); dizi = []; };
+    const gez = (e) => {
+      for (let c = e.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) dizi.push(c);
+        else if (c.nodeType === 1) {
+          if (c.matches(B_ATLA)) bitir();
+          else if (satirIci(c)) gez(c);
+          else { bitir(); grupla(c, gruplar); }
+        }
+      }
+    };
+    gez(kok);
+    bitir();
+  }
+  function diziYalit(dz) {
+    let s = '';
+    const bas = dz.map((t) => { const b = s.length; s += t.data; return b; });
+    if (!/[A-Za-z0-9]/.test(s)) return;
+    const ekle = dz.map(() => []);
+    const bul = (g) => { let j = dz.length - 1; while (j > 0 && bas[j] > g) j--; return j; };
+    s.replace(B_RE, (m, o) => {
+      for (const [a, b] of bidiAraliklar(m)) {
+        const j = bul(o + a); ekle[j].push([o + a - bas[j], '\u2066']);
+        const k = bul(o + b - 1); ekle[k].push([o + b - bas[k], '\u2069']);
+      }
+      return m;
+    });
+    dz.forEach((t, j) => {
+      let d = t.data;
+      ekle[j].sort((x, y) => y[0] - x[0]).forEach(([o, c]) => { d = d.slice(0, o) + c + d.slice(o); });
+      d = d.replace(B_BIRIM, '$1\u00a0');
+      if (d !== t.data) t.data = d;
+    });
+  }
+  DA.bidiDuzelt = function (n) {
+    if (!DA.ar || !n) return;
+    let e = n.nodeType === 1 ? n : n.parentElement;
+    if (!e || e.closest(B_ATLA)) return;
+    while (e.parentElement && satirIci(e)) e = e.parentElement;
+    const gruplar = [];
+    grupla(e, gruplar);
+    gruplar.forEach(diziYalit);
+  };
   DA.oku = function (s) {
     if (typeof s === 'number') return s;
     if (s === null || s === undefined) return NaN;
-    s = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/Ω|ohm|Ohm/g, '');
+    s = String(s).replace(/[\u2066-\u2069\u200e\u200f]/g, '').trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/Ω|ohm|Ohm/g, '');
     if (!s) return NaN;
     let m = s.match(/^(\d+)([RrkKMGmunpµμ])(\d+)([A-Za-z]*)$/);
     if (m) {

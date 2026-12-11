@@ -369,7 +369,7 @@
     }
     for (const q of ag.bosPinler) {
       if (q.p.t === 'NOT') continue;
-      uyarilar.push({ tur: 'bilgi', id: q.p.id, metin: q.p.id + ' elemanının ' + q.ad + ' ucu hiçbir yere bağlı değil.' });
+      uyarilar.push({ tur: 'bilgi', bos: true, id: q.p.id, metin: q.p.id + ' elemanının ' + q.ad + ' ucu hiçbir yere bağlı değil.' });
     }
 
     return { tamam: true, yakinsadi, gerilim, parca, uyarilar, ag };

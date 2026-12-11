@@ -128,7 +128,7 @@
       for (const [n, liste] of adaylar) {
         liste.sort((a, b) => b.puan - a.puan);
         const metin = DA.si(sonuc.gerilim[n], 'V', 3);
-        const w = metin.length * 6.1 + 10;
+        const w = metin.replace(/[\u2066-\u2069]/g, '').length * 6.1 + 10;
         let sec = null;
         for (const e of liste) {
           const mx = e.x, my = e.y;

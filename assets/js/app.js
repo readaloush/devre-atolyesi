@@ -236,7 +236,7 @@
     if (odevler.length) {
       h += '<section class="ders-bolum" id="b-odevler"><h2>Ödevler</h2><p>Önce kendin çöz, sonra çözümü açıp karşılaştır. Çözdüğün ödevleri işaretleyebilirsin.</p>' + odevler.map((o, i) => {
         const ok = k + '/' + i;
-        return '<div class="odev"><div class="odev-bas"><h3>Ödev ' + (i + 1) + (o.zorluk ? ' <small class="rozet' + (o.zorluk === 'zor' ? ' kirmizi' : o.zorluk === 'orta' ? ' sari' : ' yesil') + '">' + o.zorluk + '</small>' : '') + '</h3>' +
+        return '<div class="odev"><div class="odev-bas"><h3>Ödev ' + (i + 1) + (o.zorluk ? ' <small class="rozet' + (o.zorluk === 'zor' ? ' kirmizi' : o.zorluk === 'orta' ? ' sari' : ' yesil') + '">' + ({ kolay: 'Kolay', orta: 'Orta', zor: 'Zor' }[o.zorluk] || o.zorluk) + '</small>' : '') + '</h3>' +
           '<label class="cozdum"><input type="checkbox" data-odev="' + esc(ok) + '"' + (DA.ilerleme.odevCozuldu(ok) ? ' checked' : '') + '> Çözdüm</label></div>' +
           '<div class="odev-soru">' + o.soru + '</div><details class="cozum"><summary>Çözümü göster</summary>' + (o.cevap ? '<p class="cevap">' + o.cevap + '</p>' : '') +
           (o.cozum && o.cozum.length ? '<ol class="cozum-adim">' + o.cozum.map((a) => '<li>' + a + '</li>').join('') + '</ol>' : '') + '</details></div>';
@@ -338,9 +338,9 @@
   /* ---------- Sözlük ---------- */
   function sozlukSayfa(kok) {
     DA.baslik('Sözlük');
-    const liste = (DA.sozluk || []).slice().sort((a, b) => a.t.localeCompare(b.t, 'tr'));
+    const liste = (DA.sozluk || []).slice().sort((a, b) => a.t.localeCompare(b.t, DA.dil));
     const gruplar = new Map();
-    for (const x of liste) { const h = x.t.charAt(0).toLocaleUpperCase('tr'); if (!gruplar.has(h)) gruplar.set(h, []); gruplar.get(h).push(x); }
+    for (const x of liste) { const h = x.t.charAt(0).toLocaleUpperCase(DA.dil).replace(/[أإآ]/, 'ا'); if (!gruplar.has(h)) gruplar.set(h, []); gruplar.get(h).push(x); }
     let h = '<div class="kap sayfa"><div class="sayfa-bas"><h1>Sözlük</h1><p>Derslerde geçen terimlerin kısa açıklamaları. İngilizce karşılıkları datasheet okurken işine yarar.</p></div>' +
       '<div class="harf-dizin">' + Array.from(gruplar.keys()).map((x) => '<button type="button" data-harf="' + x + '">' + x + '</button>').join('') + '</div>';
     for (const [harf, xs] of gruplar) {
@@ -351,7 +351,7 @@
     kok.innerHTML = h;
     DA.$$('.harf-dizin button', kok).forEach((b) => b.addEventListener('click', () => document.getElementById('harf-' + b.dataset.harf).scrollIntoView()));
   }
-  const slug = (s) => s.toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = (s) => s.toLocaleLowerCase(DA.dil).replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9\u0621-\u064A]+/g, '-').replace(/^-|-$/g, '');
   DA.slug = slug;
 
   /* ---------- Arama ---------- */
@@ -367,7 +367,7 @@
     for (const id of DA.ornekSira) { const t = DA.devreler[id]; dizin.push({ tur: 'Örnek devre', ad: t.ad, alt: t.aciklama, url: '#/cizim?ornek=' + id, metin: t.ad + ' ' + t.aciklama }); }
     for (const { paket, ders } of DA.tumDersler()) { const k = paket.id + '/' + ders.id, o = (DA.cizimOdevleri || {})[k]; if (o) dizin.push({ tur: 'Çizim ödevi', ad: o.ad, alt: ders.ad, url: '#/cizim?odev=' + k, metin: o.ad + ' ' + temiz(o.metin) }); }
   }
-  const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/[ıi̇]/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const norm = (s) => String(s).toLocaleLowerCase(DA.dil).replace(/[ıi̇]/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ً-ْ]/g, '');
   function ara(sorgu) {
     if (!dizin) dizinKur();
     const kelimeler = norm(sorgu).split(/\s+/).filter(Boolean);
@@ -446,7 +446,59 @@
     document.getElementById('menu-dugme').setAttribute('aria-expanded', acik ? 'true' : 'false');
   });
   document.getElementById('atla').addEventListener('click', (e) => { e.preventDefault(); main.focus(); });
+
+  /* index.html içindeki sabit metinler (Arapça sürümde bu satırlar Arapça üretilir) */
+  function statikMetinler() {
+    const yaz = (secici, metin, ozellik) => DA.$$(secici).forEach((el) => {
+      if (ozellik === 'html') el.innerHTML = metin; else if (ozellik) el.setAttribute(ozellik, metin); else el.textContent = metin;
+    });
+    yaz('#atla', 'İçeriğe geç');
+    yaz('.logo', 'Devre Atölyesi ana sayfa', 'aria-label');
+    yaz('.logo span, .alt-ic b', 'Devre Atölyesi');
+    yaz('#menu', 'Ana menü', 'aria-label');
+    yaz('[data-bolum="paketler"], .alt-ic nav a[href="#/paketler"]', 'Dersler');
+    yaz('[data-bolum="hesapla"], .alt-ic nav a[href="#/hesapla"]', 'Hesaplayıcılar');
+    yaz('[data-bolum="cizim"], .alt-ic nav a[href="#/cizim"]', 'Devre çizimi');
+    yaz('[data-bolum="elemanlar"]', 'Elemanlar');
+    yaz('[data-bolum="etkinlikler"]', 'Etkinlikler');
+    yaz('[data-bolum="formuller"]', 'Formüller');
+    yaz('[data-bolum="sozluk"]', 'Sözlük');
+    yaz('.dil-sec', 'Dil', 'aria-label');
+    yaz('#ara-ac', 'Sitede ara', 'aria-label');
+    yaz('#ara-ac', 'Ara (/)', 'title');
+    yaz('#tema-dugme', 'Koyu ya da açık temaya geç', 'aria-label');
+    yaz('#tema-dugme', 'Tema', 'title');
+    yaz('#menu-dugme', 'Menüyü aç', 'aria-label');
+    yaz('.alt-ic p:first-of-type', 'Elektroniği paket paket öğrenmek için hazırlandı. Hazırlayan: <a href="https://readaloush.com">Read Aloush</a>', 'html');
+    yaz('.alt-ic p small', 'İlerlemen yalnızca bu tarayıcıda saklanır.');
+    yaz('.alt-ic nav', 'Alt menü', 'aria-label');
+    yaz('.alt-ic nav a[href*="github.com"]', 'GitHub deposu');
+    yaz('.arama-kutu', 'Sitede ara', 'aria-label');
+    yaz('#arama-girdi', 'Ders, hesaplayıcı, eleman ya da terim ara', 'placeholder');
+    yaz('#arama-girdi', 'Aranacak kelime', 'aria-label');
+    yaz('#arama-ipucu', 'Örneğin: zener, MOSFET, renk kodu, Kirchhoff');
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', 'Direnç, kondansatör, diyot, NPN ve PNP transistör, MOSFET ve op-amp için dersler: konu anlatımı, formüller, çözümlü örnekler, ödevler ve çözümleri. Hesaplayıcılar ve tarayıcıda çalışan devre çizim aracı.');
+  }
+  statikMetinler();
+
+  /* Dil seçimi: TR / AR */
+  DA.$$('.dil-sec [data-dil]').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.dil === DA.dil ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      if (b.dataset.dil === DA.dil) return;
+      try { localStorage.setItem('da-dil', b.dataset.dil); } catch (e) { /* yoksay */ }
+      location.reload();
+    });
+  });
+
   aramaKur();
   window.addEventListener('hashchange', yonlendir);
   yonlendir();
+  document.documentElement.classList.remove('yukleniyor');
+  if (DA.ar && window.MutationObserver) {
+    DA.bidiDuzelt(document.body);
+    new MutationObserver((ks) => ks.forEach((k) => (k.type === 'characterData' ? DA.bidiDuzelt(k.target) : k.addedNodes.forEach((n) => DA.bidiDuzelt(n)))))
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
 })();

@@ -294,9 +294,9 @@
       return {
         sonuclar: [
           { ad: 'Hesaplanan direnç', deger: S(R, 'Ω', 4) },
-          { ad: 'Kullanılacak standart direnç', deger: S(Rs, 'Ω'), ana: true, alt: g.seri + ' serisinde bir üstteki değer' },
+          { ad: 'Kullanılacak standart direnç', deger: S(Rs, 'Ω'), ana: true, alt: `${g.seri} serisinde bir üstteki değer` },
           { ad: 'Gerçek LED akımı', deger: S(I, 'A') },
-          { ad: 'Direnç gücü', deger: S(P, 'W'), alt: gs ? gucYaz(gs) + ' direnç yeterli' : 'Çok büyük güç' },
+          { ad: 'Direnç gücü', deger: S(P, 'W'), alt: gs ? `${gucYaz(gs)} direnç yeterli` : 'Çok büyük güç' },
         ],
         adimlar: [
           'Direnç üzerindeki gerilim = V<sub>kaynak</sub> − n · Vf = ' + S(g.Vs, 'V') + ' − ' + n + ' · ' + S(g.Vf, 'V') + ' = ' + S(kalan, 'V'),
@@ -360,7 +360,7 @@
         '5τ sonra fark %1\'in altına iner; pratikte kondansatör dolmuş (ya da boşalmış) kabul edilir.'];
       const noktalar = [1, 2, 3, 4, 5].map((k) => [k, v(k * tau), '%' + N((v(k * tau) / g.V) * 100, 3)]);
       if (ok(g.t) && g.t >= 0) {
-        son.splice(1, 0, { ad: S(g.t, 's') + ' anındaki gerilim', deger: S(v(g.t), 'V'), ana: true });
+        son.splice(1, 0, { ad: `${S(g.t, 's')} anındaki gerilim`, deger: S(v(g.t), 'V'), ana: true });
         ad.push('t = ' + S(g.t, 's') + ' için t/τ = ' + N(g.t / tau) + ', v = ' + S(v(g.t), 'V'));
         if (g.t / tau <= 6) noktalar.push([g.t / tau, v(g.t), '']);
       }
@@ -412,7 +412,7 @@
           { ad: 'Kullanılacak direnç (E24, bir alttaki)', deger: S(st, 'Ω'), ana: true },
           { ad: 'En kötü durumda zener akımı', deger: S(Izmax, 'A'), alt: 'En yüksek girişte ve yük yokken' },
           { ad: 'Zener gücü (en kötü)', deger: S(PzMax, 'W') },
-          { ad: 'Seri direnç gücü (en kötü)', deger: S(PR, 'W'), alt: (gucOner(PR) ? gucYaz(gucOner(PR)) + ' direnç seç' : '') },
+          { ad: 'Seri direnç gücü (en kötü)', deger: S(PR, 'W'), alt: (gucOner(PR) ? `${gucYaz(gucOner(PR))} direnç seç` : '') },
         ],
         adimlar: [
           'En zor durum: giriş en düşük, yük akımı en büyük. Direnç hem yükü hem zenerin en az akımını beslemeli.',
@@ -448,7 +448,7 @@
         son.push({ ad: 'Dalgalanma (tepeden tepeye)', deger: S(dV, 'V'), ana: true }, { ad: 'Ortalama DC çıkış', deger: S(Vpk - dV / 2, 'V') });
         ad.push('ΔV ≈ I / (f · C) = ' + S(g.IL, 'A') + ' / (' + S(fr, 'Hz') + ' · ' + S(g.C, 'F') + ') = ' + S(dV, 'V'));
       }
-      if (poz(g.hedef) && g.IL > 0) { const Cg = g.IL / (fr * g.hedef); son.push({ ad: S(g.hedef, 'V') + ' dalgalanma için kondansatör', deger: S(Cg, 'F'), alt: 'Çalışma gerilimi en az ' + S(Vp * 1.25, 'V') + ' olmalı' }); ad.push('Gerekli C = I / (f · ΔV) = ' + S(Cg, 'F')); }
+      if (poz(g.hedef) && g.IL > 0) { const Cg = g.IL / (fr * g.hedef); son.push({ ad: `${S(g.hedef, 'V')} dalgalanma için kondansatör`, deger: S(Cg, 'F'), alt: 'Çalışma gerilimi en az ' + S(Vp * 1.25, 'V') + ' olmalı' }); ad.push('Gerekli C = I / (f · ΔV) = ' + S(Cg, 'F')); }
       son.push({ ad: 'Diyot ters gerilim dayanımı (en az)', deger: S(g.tip === 'kopru' ? Vp : 2 * Vp, 'V'), alt: 'Pratikte bunun iki katı seçilir; 1N4007: 1000 V' });
       return { sonuclar: son, adimlar: ad };
     },
