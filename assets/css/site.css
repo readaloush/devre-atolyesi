@@ -504,6 +504,24 @@ select.duz,input.duz{font:500 1rem var(--yazi-metin);color:var(--metin);backgrou
 .sema .imlec{fill:none;stroke:var(--sema-secim);stroke-width:1.5}
 .sema .parlama{pointer-events:none}
 .sema .tiklanir{cursor:pointer}
+/* Akım akışı: kablolarda ve parçaların içinde ilerleyen noktalar (geleneksel akım yönü) */
+.sema .akim{fill:none;stroke:var(--akim-renk,#EB9A00);stroke-width:5.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 20;animation:akim-ak 1s linear infinite;pointer-events:none}
+.sema .akim.ic{stroke-width:4.6}
+@keyframes akim-ak{to{stroke-dashoffset:-20}}
+[data-tema="koyu"] .sema{--akim-renk:#FFD25E}
+.sema.pcb{--akim-renk:#FFE08A}
+.sema.akisli .kablo{stroke-width:2.6}
+.sema.akisli .kablo.v-arti{stroke:color-mix(in srgb,#D63B2A calc(var(--g) * 100%),currentColor)}
+.sema.akisli .kablo.v-eksi{stroke:color-mix(in srgb,#2F6BDE calc(var(--g) * 100%),currentColor)}
+[data-tema="koyu"] .sema.akisli .kablo.v-arti{stroke:color-mix(in srgb,#FF6B57 calc(var(--g) * 100%),currentColor)}
+[data-tema="koyu"] .sema.akisli .kablo.v-eksi{stroke:color-mix(in srgb,#6E9BFF calc(var(--g) * 100%),currentColor)}
+.sema .motor-don{fill:none;stroke:var(--akim-renk,#EB9A00);stroke-width:2.4;stroke-dasharray:5 4.4;transform-box:fill-box;transform-origin:center;animation:motor-don 1s linear infinite;pointer-events:none}
+@keyframes motor-don{to{transform:rotate(360deg)}}
+.akis-aciklama{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--metin-2);margin:0 0 10px}
+.akis-aciklama span{display:inline-flex;align-items:center;gap:6px}
+.akis-aciklama i{display:inline-block;width:18px;height:4px;border-radius:2px}
+.akis-aciklama .n{width:7px;height:7px;border-radius:50%;background:var(--akim-renk,#E39A00)}
+[data-tema="koyu"] .akis-aciklama{--akim-renk:#FFD25E}
 /* PCB görünümü (ana sayfa) */
 .sema.pcb{color:var(--ipek)}
 .sema.pcb text{fill:#D7E7DB}
