@@ -8,7 +8,7 @@ Elektroniği paket paket öğrenmek için Türkçe ve Arapça bir site. Her ders
 
 Sağ üstteki **TR / AR** düğmesiyle dil değişir. Arapça sürüm sağdan sola dizilir; terimler Arapça yazılır ve gerektiği yerde İngilizce karşılıkları parantez içinde verilir. Sayılar 1, 2, 3 rakamlarıyla ve ondalık noktayla yazılır, formüller soldan sağa kalır.
 
-Çeviri paket paket ilerliyor. Arayüz, hesaplayıcılar, devre çizim aracı, elemanlar, sözlük, etkinlikler, bütün devre çizimi ödevleri ve 1. paket Arapça; diğer paketlerin çevirisi sürüyor.
+Sitenin tamamı Arapçadır: arayüz, hesaplayıcılar, devre çizim aracı, elemanlar, sözlük, etkinlikler, 8 paketin bütün dersleri, örnekleri, ödevleri, çözümleri, testleri ve devre çizimi ödevleri.
 
 ## İçindekiler
 
