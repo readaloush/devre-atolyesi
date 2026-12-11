@@ -142,7 +142,7 @@
       const uy = [];
       if (poz(g.RL)) {
         const R2p = (g.R2 * g.RL) / (g.R2 + g.RL), VL = (g.Vin * R2p) / (g.R1 + R2p);
-        son.push({ ad: 'Çıkış gerilimi (yükle)', deger: S(VL, 'V'), ana: true, alt: 'Yüksüz değerden %' + N(((Vout - VL) / Vout) * 100, 2) + ' düşük' });
+        son.push({ ad: 'Çıkış gerilimi (yükle)', deger: S(VL, 'V'), ana: true, alt: `Yüksüz değerden %${N(((Vout - VL) / Vout) * 100, 2)} düşük` });
         ad.push('Yük R2 ile paralel olur: R2 ∥ RL = ' + S(R2p, 'Ω'), 'Yüklü çıkış = V<sub>giriş</sub> · (R2 ∥ RL) / (R1 + R2 ∥ RL) = ' + S(VL, 'V'));
         if ((Vout - VL) / Vout > 0.05) uy.push('Yük, çıkışı %5\'ten fazla düşürüyor. Bölücü dirençlerini yükten en az 10 kat küçük seç ya da çıkışa bir tampon (gerilim izleyici) koy.');
       }
@@ -208,9 +208,9 @@
       const ad = [
         'Rakam bantları: ' + rakamlar.map((r) => renkAd(+r) + ' = ' + r).join(', ') + ' → ' + taban,
         'Çarpan: ' + renkAd(c) + ' = 10^' + c + ' → ' + taban + ' × ' + N(Math.pow(10, c), 6) + ' = ' + S(R, 'Ω'),
-        'Tolerans ±%' + N(tol) + ': gerçek değer ' + S(R * (1 - tol / 100), 'Ω', 4) + ' ile ' + S(R * (1 + tol / 100), 'Ω', 4) + ' arasında olabilir.',
+        'Tolerans ±' + DA.yuzde(N(tol)) + ': gerçek değer ' + S(R * (1 - tol / 100), 'Ω', 4) + ' ile ' + S(R * (1 + tol / 100), 'Ω', 4) + ' arasında olabilir.',
       ];
-      const son = [{ ad: 'Direnç', deger: R > 0 ? S(R, 'Ω', 4) : '0 Ω', ana: true, alt: '±%' + N(tol) + ' tolerans' }, { ad: 'Aralık', deger: S(R * (1 - tol / 100), 'Ω', 4) + ' ile ' + S(R * (1 + tol / 100), 'Ω', 4) }];
+      const son = [{ ad: 'Direnç', deger: R > 0 ? S(R, 'Ω', 4) : '0 Ω', ana: true, alt: '±' + DA.yuzde(N(tol)) + ' tolerans' }, { ad: 'Aralık', deger: S(R * (1 - tol / 100), 'Ω', 4) + ' ile ' + S(R * (1 + tol / 100), 'Ω', 4) }];
       let ekstra = DA.direncSvg(bantlar, bes);
       if (poz(g.ters)) {
         const yaz = (b, hane) => b.rakam.map((r) => '<span class="renk-noktasi" style="background:' + DA.renkKodu[r].hex + '"></span>' + DA.renkKodu[r].ad).join(', ') +
@@ -251,7 +251,7 @@
     hesapla(g) {
       if (!poz(g.x)) return { hata: 'Pozitif bir değer gir.' };
       const r = DA.eSeri(g.x, g.seri);
-      const hata = (v) => (v ? (v >= g.x ? '+' : '−') + '%' + N(Math.abs((v - g.x) / g.x) * 100, 2) : '');
+      const hata = (v) => (v ? (v >= g.x ? '+' : '−') + DA.yuzde(N(Math.abs((v - g.x) / g.x) * 100, 2)) : '');
       return {
         sonuclar: [
           { ad: 'En yakın', deger: S(r.yakin, 'Ω', 4), ana: true, alt: 'Fark ' + hata(r.yakin) },
@@ -358,7 +358,7 @@
       const ad = ['τ = R · C = ' + S(g.R, 'Ω') + ' · ' + S(g.C, 'F') + ' = ' + S(tau, 's'),
         sarj ? 'Dolarken v(t) = V · (1 − e^(−t/τ)). Bir τ sonra gerilim son değerin %63,2\'sine ulaşır.' : 'Boşalırken v(t) = V · e^(−t/τ). Bir τ sonra gerilim başlangıcın %36,8\'ine düşer.',
         '5τ sonra fark %1\'in altına iner; pratikte kondansatör dolmuş (ya da boşalmış) kabul edilir.'];
-      const noktalar = [1, 2, 3, 4, 5].map((k) => [k, v(k * tau), '%' + N((v(k * tau) / g.V) * 100, 3)]);
+      const noktalar = [1, 2, 3, 4, 5].map((k) => [k, v(k * tau), DA.yuzde(N((v(k * tau) / g.V) * 100, 3))]);
       if (ok(g.t) && g.t >= 0) {
         son.splice(1, 0, { ad: `${S(g.t, 's')} anındaki gerilim`, deger: S(v(g.t), 'V'), ana: true });
         ad.push('t = ' + S(g.t, 's') + ' için t/τ = ' + N(g.t / tau) + ', v = ' + S(v(g.t), 'V'));
@@ -473,9 +473,9 @@
       if (Tj > 125) uy.push({ metin: 'Eklem sıcaklığı ' + N(Tj, 3) + ' °C olur; çoğu regülatör 125 °C civarında kendini kapatır. Soğutucu kullan, girişi düşür ya da anahtarlamalı (buck) dönüştürücüye geç.', kirmizi: true });
       else if (Tj > 85) uy.push('Regülatör çok ısınacak (' + N(Tj, 3) + ' °C). Küçük bir soğutucu iyi olur.');
       return {
-        sonuclar: [{ ad: 'Isıya dönüşen güç', deger: S(P, 'W'), ana: true }, { ad: 'Verim', deger: '%' + N(verim * 100, 3) }, { ad: 'Tahmini eklem sıcaklığı', deger: N(Tj, 3) + ' °C', ana: true }],
+        sonuclar: [{ ad: 'Isıya dönüşen güç', deger: S(P, 'W'), ana: true }, { ad: 'Verim', deger: DA.yuzde(N(verim * 100, 3)) }, { ad: 'Tahmini eklem sıcaklığı', deger: N(Tj, 3) + ' °C', ana: true }],
         adimlar: ['P = (V<sub>giriş</sub> − V<sub>çıkış</sub>) · I + V<sub>giriş</sub> · Iq = (' + S(g.Vin, 'V') + ' − ' + S(g.Vout, 'V') + ') · ' + S(g.I, 'A') + ' + ' + S(g.Vin, 'V') + ' · ' + S(Iq, 'A') + ' = ' + S(P, 'W'),
-          'Verim = P<sub>çıkış</sub> / P<sub>giriş</sub> = ' + S(g.Vout * g.I, 'W') + ' / ' + S(g.Vin * (g.I + Iq), 'W') + ' = %' + N(verim * 100, 3),
+          'Verim = P<sub>çıkış</sub> / P<sub>giriş</sub> = ' + S(g.Vout * g.I, 'W') + ' / ' + S(g.Vin * (g.I + Iq), 'W') + ' = ' + DA.yuzde(N(verim * 100, 3)),
           'Tj = T<sub>ortam</sub> + P · RθJA = ' + N(g.Ta) + ' + ' + N(P) + ' · ' + N(g.Rth) + ' = ' + N(Tj, 3) + ' °C',
           'Lineer regülatörde fazla gerilim her zaman ısıya dönüşür. Gerilim farkı büyükse anahtarlamalı regülatör çok daha verimlidir.'],
         uyarilar: uy,
@@ -652,8 +652,8 @@
       const per = []; for (let k = 0; k < 2; k++) { const b = k * T; per.push([b, 0], [b, 1], [b + tH, 1], [b + tH, 0], [b + T, 0]); }
       const ekstra = grafik({ xmax: 2 * T, ymax: 1.25, ymin: -0.15, etiket: '555 çıkış dalga şekli', seriler: [{ noktalar: per }], xIsaret: [[0, '0'], [tH, 'tH'], [T, 'T'], [2 * T, '2T']], yIsaret: [[0, '0'], [1, 'VCC']] });
       return {
-        sonuclar: [{ ad: 'Frekans', deger: S(f, 'Hz'), ana: true }, { ad: 'Görev oranı (yüksekte kalma)', deger: '%' + N(d * 100, 3), ana: true }, { ad: 'Yüksek süre / düşük süre', deger: S(tH, 's') + ' / ' + S(tL, 's') }, { ad: 'Periyot', deger: S(T, 's') }],
-        adimlar: ['tH = 0,693 · (R1 + R2) · C = ' + S(tH, 's'), 'tL = 0,693 · R2 · C = ' + S(tL, 's'), 'f = 1 / (tH + tL) = 1,44 / ((R1 + 2·R2) · C) = ' + S(f, 'Hz'), 'Görev oranı = tH / T = %' + N(d * 100, 3) + '. Bu bağlantıda her zaman %50\'nin üstündedir; R1 küçüldükçe %50\'ye yaklaşır.'],
+        sonuclar: [{ ad: 'Frekans', deger: S(f, 'Hz'), ana: true }, { ad: 'Görev oranı (yüksekte kalma)', deger: DA.yuzde(N(d * 100, 3)), ana: true }, { ad: 'Yüksek süre / düşük süre', deger: S(tH, 's') + ' / ' + S(tL, 's') }, { ad: 'Periyot', deger: S(T, 's') }],
+        adimlar: ['tH = 0,693 · (R1 + R2) · C = ' + S(tH, 's'), 'tL = 0,693 · R2 · C = ' + S(tL, 's'), 'f = 1 / (tH + tL) = 1,44 / ((R1 + 2·R2) · C) = ' + S(f, 'Hz'), 'Görev oranı = tH / T = ' + DA.yuzde(N(d * 100, 3)) + '. Bu bağlantıda her zaman %50\'nin üstündedir; R1 küçüldükçe %50\'ye yaklaşır.'],
         ekstra,
       };
     },

@@ -45,7 +45,7 @@
       varsayilan: { v: '10k', k: 0.5 },
       ozellikler: [{ k: 'v', ad: 'Toplam direnç', birim: 'Ω' }, { k: 'k', ad: 'Sürgü konumu', tip: 'surgu' }],
       ciz: () => direncGovde() + yol('M0 -40V-14') + okBasi(0, -30, 0, -9, 1, 8, 5),
-      deger: (p) => si(p.v, 'Ω') + ', %' + Math.round((+p.k || 0) * 100),
+      deger: (p) => si(p.v, 'Ω') + ', ' + DA.yuzde(Math.round((+p.k || 0) * 100)),
     },
     C: {
       ad: 'Kondansatör', on: 'C', grup: 'Pasif', pinler: { 1: [-2, 0], 2: [2, 0] }, kutu: [-40, -16, 40, 16], etiketYer: [0, -20],
